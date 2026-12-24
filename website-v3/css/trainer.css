@@ -290,3 +290,31 @@ body.dark .trainer-formula {
     padding: 14px 24px;
     border-radius: 999px;
 }
+
+/* Приглашение в тренажёр на странице товара. */
+
+.trainer-cta {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    border: 1px dashed rgba(0, 113, 227, .4);
+    background: rgba(0, 113, 227, .06);
+}
+
+.trainer-cta strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+.trainer-cta p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.trainer-cta .ghost-button {
+    padding: 10px 18px;
+    font-size: 14px;
+}
