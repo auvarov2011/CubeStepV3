@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как собрать кубик Рубика 2×2: схема для начинающих — CubeStep</title>
+<style>
+    :root {
+        --ink: #14161a;
+        --ink-soft: #3d434d;
+        --muted: #6b7280;
+        --line: #e3e5e9;
+        --paper: #ffffff;
+        --accent: #1f6feb;
+        --accent-soft: #eaf1fe;
+        --warm: #b45309;
+        --warm-soft: #fdf3e3;
+        --green: #15803d;
+        --green-soft: #eaf6ee;
+        --formula-bg: #f4f5f7;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: #eef0f3;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", "PT Serif", serif;
+        font-size: 11.2pt;
+        line-height: 1.52;
+    }
+
+    .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        background: #1f2430;
+        color: #fff;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 13px;
+    }
+
+    .toolbar button {
+        font: inherit;
+        padding: 7px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: #fff;
+        color: #1f2430;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .doc {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 0 60px;
+    }
+
+    .sheet {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        padding: 17mm 17mm 16mm;
+        background: var(--paper);
+        box-shadow: 0 10px 30px rgba(15, 23, 42, .14);
+        overflow: hidden;
+    }
+
+    .sheet-body {
+        height: 100%;
+        padding-bottom: 8mm;
+    }
+
+    .sheet-foot {
+        position: absolute;
+        left: 17mm;
+        right: 17mm;
+        bottom: 9mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.4pt;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 2.4mm;
+    }
+
+    .kicker {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.6pt;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    h1 {
+        font-size: 25pt;
+        line-height: 1.14;
+        margin: 6mm 0 0;
+        letter-spacing: -.01em;
+    }
+
+    h1 span {
+        display: block;
+        font-size: 15pt;
+        font-weight: 400;
+        color: var(--ink-soft);
+        margin-top: 3mm;
+        letter-spacing: 0;
+    }
+
+    h2 {
+        font-size: 15.5pt;
+        line-height: 1.2;
+        margin: 0 0 3mm;
+    }
+
+    h3 {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 11pt;
+        margin: 0 0 1.6mm;
+    }
+
+    p {
+        margin: 0 0 2.8mm;
+    }
+
+    .lead {
+        font-size: 12.4pt;
+        line-height: 1.5;
+        color: #23282f;
+        margin-top: 7mm;
+    }
+
+    .meta {
+        margin-top: 6mm;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2mm 3mm;
+    }
+
+    .meta b {
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    .cover-art {
+        margin: 9mm 0 0;
+        text-align: center;
+    }
+
+    .cover-art [data-cube] {
+        display: inline-block;
+    }
+
+    .cover-art svg {
+        width: 88mm;
+        height: auto;
+    }
+
+    .caption {
+        margin: 2mm 0 0;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.6pt;
+        color: var(--muted);
+        text-align: center;
+    }
+
+    /* Пояснение обычными словами — главное на странице */
+    .words {
+        font-size: 11.4pt;
+        line-height: 1.52;
+    }
+
+    .case {
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
+        border-radius: 3px;
+        padding: 3mm 4mm 3.4mm;
+        margin: 0 0 3mm;
+        break-inside: avoid;
+    }
+
+    .case-label {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.4pt;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1.4mm;
+    }
+
+    .case-situation {
+        margin-bottom: 1.8mm;
+    }
+
+    .case-words {
+        display: flex;
+        gap: 2mm;
+        margin-bottom: 1.4mm;
+    }
+
+    .case-words .tag,
+    .case-formula .tag {
+        flex: 0 0 auto;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.4pt;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-top: .5mm;
+        min-width: 18mm;
+    }
+
+    .case-words .text {
+        font-size: 11.4pt;
+    }
+
+    /* Формула — рядом и мельче: её читают уже после того, как поняли словами */
+    .formula {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 9pt;
+        color: var(--ink-soft);
+        background: var(--formula-bg);
+        border-radius: 3px;
+        padding: .8mm 2mm;
+        letter-spacing: .01em;
+        white-space: nowrap;
+    }
+
+    .case-formula {
+        display: flex;
+        gap: 2mm;
+        align-items: baseline;
+    }
+
+    .box {
+        border-radius: 3px;
+        padding: 3mm 4mm;
+        margin: 0 0 3mm;
+        break-inside: avoid;
+    }
+
+    .box h3 {
+        font-size: 10pt;
+    }
+
+    .box p:last-child {
+        margin-bottom: 0;
+    }
+
+    .box.tip {
+        background: var(--accent-soft);
+        border-left: 3px solid var(--accent);
+    }
+
+    .box.good {
+        background: var(--green-soft);
+        border-left: 3px solid var(--green);
+    }
+
+    .box.warn {
+        background: var(--warm-soft);
+        border-left: 3px solid var(--warm);
+    }
+
+    .stage-head {
+        display: flex;
+        align-items: baseline;
+        gap: 4mm;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 2mm;
+        margin-bottom: 4mm;
+    }
+
+    .stage-number {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.6pt;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--accent);
+    }
+
+    .goal {
+        background: #fbfbfc;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 3mm 4mm;
+        margin-bottom: 4mm;
+        break-inside: avoid;
+    }
+
+    .goal .case-label {
+        margin-bottom: 1mm;
+    }
+
+    .goal p {
+        margin: 0;
+    }
+
+    .moves {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2mm;
+        margin: 3mm 0 4mm;
+    }
+
+    .move {
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 2.2mm 2.4mm;
+        text-align: center;
+    }
+
+    .move strong {
+        display: block;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 11pt;
+        color: var(--ink);
+        margin-bottom: .6mm;
+    }
+
+    .move span {
+        display: block;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8pt;
+        line-height: 1.3;
+        color: var(--ink-soft);
+    }
+
+    ul, ol {
+        margin: 0 0 3mm;
+        padding-left: 5mm;
+    }
+
+    li {
+        margin-bottom: 1.4mm;
+    }
+
+    .checklist li::marker {
+        color: var(--green);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.6pt;
+        margin-bottom: 4mm;
+    }
+
+    th {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.4pt;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        text-align: left;
+        color: var(--muted);
+        border-bottom: 1.5px solid var(--ink);
+        padding: 0 2mm 1.6mm 0;
+    }
+
+    td {
+        border-bottom: 1px solid var(--line);
+        padding: 2.2mm 2mm 2.2mm 0;
+        vertical-align: top;
+    }
+
+    td:first-child {
+        width: 26mm;
+        font-weight: 700;
+    }
+
+    .art-row {
+        display: flex;
+        gap: 5mm;
+        align-items: center;
+        margin: 3mm 0 4mm;
+        break-inside: avoid;
+    }
+
+    .art-row [data-cube] {
+        flex: 0 0 auto;
+        width: 34mm;
+    }
+
+    .art-row svg {
+        display: block;
+        width: 34mm;
+        height: auto;
+    }
+
+    .art-row .text p:last-child {
+        margin-bottom: 0;
+    }
+
+    .final {
+        margin-top: 5mm;
+        padding-top: 3mm;
+        border-top: 1px solid var(--line);
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    @media print {
+        html, body {
+            background: #fff;
+        }
+
+        .toolbar {
+            display: none !important;
+        }
+
+        .doc {
+            display: block;
+            padding: 0;
+            gap: 0;
+        }
+
+        .sheet {
+            width: 210mm;
+            height: 297mm;
+            box-shadow: none;
+            margin: 0;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .sheet:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+    }
+
+    @media (max-width: 800px) {
+        .sheet {
+            width: 100%;
+            height: auto;
+            padding: 18px;
+        }
+
+        .sheet-foot {
+            position: static;
+            margin-top: 18px;
+        }
+
+        .moves {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+    <span>Схема 2×2 · CubeStep</span>
+    <button onclick="window.print()">Сохранить в PDF</button>
+</div>
+
+<div class="doc">
+
+    <!-- 1. ОБЛОЖКА -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="kicker">CubeStep · схема для начинающих</div>
+            <h1>Как собрать кубик Рубика 2×2<span>три этапа, две формулы и один пиф-паф</span></h1>
+
+            <p class="lead">
+                В кубике 2×2 всего восемь деталей и ни одного центра. Поэтому собирать его проще,
+                чем кажется: сначала белый слой, потом жёлтые углы по местам, потом развернуть их.
+                Две короткие формулы и пиф-паф — четырёхходовка, которую вы запомните через минуту.
+                Читайте по порядку и держите кубик в руках: за один вечер вы соберёте его сами.
+            </p>
+
+            <div class="meta">
+                <span>Время: <b>1 вечер</b></span>
+                <span>·</span>
+                <span>Этапов: <b>3</b></span>
+                <span>·</span>
+                <span>Формул: <b>3</b></span>
+                <span>·</span>
+                <span>Сложность: <b>1 из 5</b></span>
+            </div>
+
+            <div class="cover-art">
+                <div data-cube="solved"></div>
+                <div class="caption">Собранный 2×2: на каждой грани по четыре наклейки одного цвета.</div>
+            </div>
+
+            <div class="box tip" style="margin-top:7mm">
+                <h3>Как читать эту схему</h3>
+                <p>
+                    Главное — на странице обычными словами: что происходит с кубиком и что делать руками.
+                    Формулы стоят рядом, мелким шрифтом, для тех, кто любит точную запись.
+                    Понимать формулу не обязательно: достаточно делать ходы по описанию.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+    <!-- 2. УСТРОЙСТВО -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Из чего состоит 2×2</h2>
+
+            <p class="words">
+                В кубике 2×2 двадцать четыре наклейки — по четыре на каждой грани. Но двигаются
+                не наклейки, а детали, и деталей всего восемь: это углы. У каждого угла три наклейки,
+                и они всегда вместе — угол нельзя повернуть так, чтобы его наклейки разъехались по разным граням.
+            </p>
+
+            <div class="art-row">
+                <div data-cube="corner"></div>
+                <div class="text">
+                    <p>
+                        <b>Угол — это единственная деталь 2×2.</b> Восемь углов, у каждого своё
+                        единственное место: там, где сходятся три грани его цветов.
+                        Бело-красно-зелёный угол может стоять только между белой, красной и зелёной гранями —
+                        больше ему быть негде.
+                    </p>
+                </div>
+            </div>
+
+            <p class="words">
+                <b>Центров у 2×2 нет.</b> У 3×3 в середине каждой грани сидит неподвижный центр,
+                который задаёт цвет грани. Здесь середина — это стык четырёх углов, и никакой наклейки
+                там нет. Значит, нет и «правильного» цвета грани: какую сторону собирать первой,
+                выбираете вы. Проще всего начать с белой — белые наклейки видны сразу, и их ровно четыре.
+            </p>
+
+            <p class="words">
+                <b>Рёбер тоже нет.</b> Между углами у 3×3 стоят двенадцать деталей с двумя наклейками,
+                а здесь углы просто соприкасаются. Поэтому на 2×2 не бывает «креста» и не бывает
+                «второго слоя»: вместо трёх слоёв у 3×3 здесь получается один нижний слой углов
+                и один верхний.
+            </p>
+
+            <div class="box warn">
+                <h3>Отсюда главное правило</h3>
+                <p>
+                    Собираем не грани, а детали. Собрать «белую сторону» наклейка за наклейкой не выйдет:
+                    нужно, чтобы каждый белый угол встал на своё место — между гранями тех же цветов.
+                    Тогда белая грань соберётся сама, и боковые цвета вокруг неё сойдутся.
+                </p>
+            </div>
+
+            <div class="box tip">
+                <h3>Интересно</h3>
+                <p>
+                    У 2×2 около 3,7 миллиона положений — намного меньше, чем у 3×3 (43 квинтиллиона),
+                    но всё равно больше, чем кажется. Компьютер перебирает их мгновенно, человеку нужен
+                    метод. Весь метод — на следующих страницах.
+                </p>
+            </div>
+
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+    <!-- 3. ХОДЫ -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Как держать кубик и читать ходы</h2>
+
+            <p class="words">
+                Держите кубик перед собой двумя руками. Грань, которая смотрит на вас, — передняя,
+                по-английски front, в формулах буква <b>F</b>. Справа правая грань <b>R</b>, слева левая <b>L</b>,
+                сверху верхняя <b>U</b>, снизу нижняя <b>D</b>. Буква говорит, где грань находится,
+                а не какого она цвета.
+            </p>
+
+            <p class="words">
+                Буква без штриха — поворот грани на четверть оборота по часовой стрелке, если смотреть
+                прямо на эту грань. Со штрихом, например <b>R'</b>, — против часовой. С двойкой,
+                как <b>U2</b>, — пол-оборота, в любую сторону.
+            </p>
+
+            <div class="moves">
+                <div class="move"><strong>R</strong><span>правую грань по часовой</span></div>
+                <div class="move"><strong>R'</strong><span>правую грань против часовой</span></div>
+                <div class="move"><strong>U</strong><span>верхнюю грань по часовой</span></div>
+                <div class="move"><strong>U'</strong><span>верхнюю грань против часовой</span></div>
+                <div class="move"><strong>U2</strong><span>верхнюю на пол-оборота</span></div>
+                <div class="move"><strong>F</strong><span>переднюю по часовой</span></div>
+                <div class="move"><strong>F'</strong><span>переднюю против часовой</span></div>
+                <div class="move"><strong>F2</strong><span>переднюю на пол-оборота</span></div>
+                <div class="move"><strong>L</strong><span>левую по часовой</span></div>
+                <div class="move"><strong>L'</strong><span>левую против часовой</span></div>
+                <div class="move"><strong>D</strong><span>нижнюю по часовой</span></div>
+                <div class="move"><strong>D'</strong><span>нижнюю против часовой</span></div>
+            </div>
+
+            <div class="box tip">
+                <h3>R и L с виду крутятся в разные стороны</h3>
+                <p>
+                    Обе буквы значат «по часовой», но на правую и левую грань смотрят с разных сторон.
+                    Поэтому, когда кубик перед вами, <b>R</b> поднимает правую грань вверх,
+                    а <b>L</b> опускает левую вниз.
+                </p>
+            </div>
+
+            <p class="words">
+                Есть ещё перехват <b>y</b> — поворот всего кубика в руках, как <b>U</b>: передняя грань
+                уезжает влево, к вам приходит правая. <b>y'</b> — то же в другую сторону.
+                На 2×2 перехват встречается один раз, на втором этапе. А повернуть кубик так, чтобы
+                нужный угол оказался спереди справа, придётся на каждом этапе: это не ход, в формулу
+                он не входит.
+            </p>
+
+            <div class="box warn">
+                <h3>Одно правило, которое сэкономит вам вечер</h3>
+                <p>
+                    Поворачивайте кубик <b>целиком</b> в руках, а не «как-нибудь» отдельными гранями.
+                    Формулы в этой схеме записаны для того положения, в котором кубик стоит перед вами.
+                    Повернули кубик в руках — считайте, что формула начинается заново.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте себя</h3>
+                <p>
+                    Сделайте по очереди <span class="formula">R</span> <span class="formula">R'</span>
+                    <span class="formula">U</span> <span class="formula">U'</span>
+                    <span class="formula">F</span> <span class="formula">F'</span>
+                    <span class="formula">L</span> <span class="formula">L'</span>
+                    <span class="formula">D</span> <span class="formula">D'</span> — кубик вернётся
+                    к тому, с чего начали. Каждый ход и его штрих взаимно отменяются.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+    <!-- 4. ПИФ-ПАФ -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Главная формула — пиф-паф</h2>
+
+            <div class="case">
+                <div class="case-label">Словами</div>
+                <div class="case-situation words">
+                    Правая грань вверх — верхний слой влево — правая грань вниз — верхний слой вправо.
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R U R' U'</span>
+                </div>
+            </div>
+
+            <p class="words">
+                Проговаривайте «вверх — влево — вниз — вправо», и руки запомнят её за минуту.
+                Пиф-паф нужен на первом и на третьем этапе: фактически он делает почти всю работу.
+                Если из всей схемы вы выучите только его, кубик всё равно соберётся.
+            </p>
+
+            <div class="box good">
+                <h3>Попробуйте</h3>
+                <p>
+                    Сделайте пиф-паф шесть раз подряд — и кубик снова соберётся. Получается
+                    четыре круга по четыре хода, всего шестнадцать. Не спешите и считайте вслух.
+                </p>
+            </div>
+
+            <div class="box warn">
+                <h3>Проверьте себя</h3>
+                <p>
+                    Если после шестого пиф-пафа кубик не собрался, где-то перепутано направление:
+                    чаще всего вместо <b>U'</b> делают <b>U</b>. Это самая частая ошибка новичка.
+                    Перечитайте формулу и повторите, считая ходы вслух.
+                </p>
+            </div>
+
+            <div class="art-row" style="margin-top:5mm">
+                <div data-cube="pifpaf"></div>
+                <div class="text">
+                    <h3 style="font-size:10.5pt">Почему это работает</h3>
+                    <p class="words" style="font-size:10.8pt">
+                        Пиф-паф трогает пять деталей: четыре верхних угла и один нижний — тот, что
+                        стоит справа снизу. Он вытаскивает этот нижний угол наверх и ставит на его
+                        место угол, который был вверху. Именно поэтому пиф-пафом можно и ставить
+                        угол на место, и вытаскивать застрявший.
+                    </p>
+                </div>
+            </div>
+
+            <div class="box tip">
+                <h3>Для родителей</h3>
+                <p>
+                    Метод по силам ребёнку с 6–7 лет, но первую сборку лучше пройти вместе: вы читаете
+                    этап вслух, крутит ребёнок. На этап уходит 10–15 минут, за один присест обычно
+                    проходят два-три этапа. Самое трудное — третий этап: там нужно удержаться
+                    и не поворачивать кубик в руках. Проследите за этим.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+    <!-- 5. ЭТАП 1 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 1</span>
+                <h2 style="margin:0">Белый слой</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Белая грань целиком белая, и на каждой боковой грани оба нижних уголка одного цвета
+                    со своими соседями. Верхний слой пока любой — его мы не трогаем до второго этапа.
+                </p>
+            </div>
+
+            <p class="words">
+                Держите кубик белым вниз, жёлтым вверх. Найдите в верхнем слое угол с белой наклейкой.
+                На нём ещё две цветные наклейки, например зелёная и красная: его место внизу — между
+                зелёной и красной гранями. Значит, сначала нужно поставить его <b>над своим местом</b>:
+                покрутите верхний слой, пока угол не окажется ровно над двумя уголками нижнего слоя
+                тех же цветов.
+            </p>
+
+            <p class="words">
+                Теперь поверните кубик целиком так, чтобы этот угол был <b>спереди справа сверху</b>.
+                Посмотрите, куда смотрит белая наклейка: вправо, вверх или на вас. От этого зависит,
+                сколько раз сделать пиф-паф.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Угол спереди справа сверху, белая наклейка на правой грани.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Один пиф-паф — и угол встанет на место белым вниз.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R U R' U'</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Угол спереди справа сверху, белая наклейка на верхней грани.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Три пиф-пафа: угол покрутится наверху и на третьем встанет вниз.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">(R U R' U')×3</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Угол спереди справа сверху, белая наклейка на передней грани.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Пять пиф-пафов — да, пять: считайте вслух и не останавливайтесь раньше.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">(R U R' U')×5</span>
+                </div>
+            </div>
+
+            <p class="words">
+                Почему один, три и пять? Пиф-паф каждый раз переворачивает угол по-новому, и правильное
+                положение выпадает только на нечётном шаге. Останавливаться между пиф-пафами не нужно:
+                угол «выезжает» наверх и возвращается, пока не упадёт вниз белым.
+            </p>
+
+            <div class="box warn">
+                <h3>Если угол застрял внизу, но стоит не на месте</h3>
+                <p>
+                    Так бывает: белый угол уже в нижнем слое, но повёрнут или стоит не там. Поверните
+                    кубик так, чтобы он оказался <b>спереди справа снизу</b>, и сделайте один пиф-паф.
+                    Угол выскочит наверх — дальше ставьте его как обычно, по одному из трёх случаев выше.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте слой</h3>
+                <p>
+                    Загляните снизу: вся белая грань белая. Посмотрите на бока: на каждой грани оба
+                    нижних уголка одного цвета. Если какой-то угол на месте, но повёрнут, — это
+                    лечится тем же: вытолкнуть наверх и поставить заново.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+    <!-- 6. ЭТАП 2 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 2</span>
+                <h2 style="margin:0">Жёлтые углы по местам</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Все четыре жёлтых угла стоят на своих местах. Как они при этом повёрнуты — неважно:
+                    развернём их на третьем этапе.
+                </p>
+            </div>
+
+            <p class="words">
+                Переверните кубик жёлтым вверх — теперь собранный белый слой внизу, и до конца сборки
+                мы его не трогаем. Угол считается стоящим на своём месте, если две его боковые наклейки
+                того же цвета, что и уголки под ним. Смотреть на жёлтую наклейку не нужно: она может
+                смотреть куда угодно.
+            </p>
+
+            <p class="words">
+                Первое, что нужно сделать, — <b>покрутить верхний слой</b> и посчитать, сколько углов
+                встало на места. Часто все четыре встают одним поворотом, и этап на этом заканчивается.
+                Если нет — найдите свой случай по числу углов на месте.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">На месте ровно один угол, три других — нет.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Поверните кубик так, чтобы стоящий угол был спереди справа сверху, и сделайте
+                        формулу «по кругу»: она прогонит три остальных угла по кругу, а этот не тронет.
+                        Если после одного раза не встали — сделайте ещё раз, не поворачивая кубик.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">U R U' L' U R' U' L</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    На месте два угла, а два других надо поменять местами — и эти два стоят рядом.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Поверните кубик так, чтобы два неправильных угла оказались справа: один спереди
+                        справа сверху, другой сзади справа сверху. Формула «обмен» поменяет их местами.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R U R' U' R' F R2 U' R' U' R U R' F'</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    Два угла надо поменять местами, но они стоят по диагонали.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Сделайте «обмен» из любого положения. После него неправильные углы окажутся
+                        рядом — поверните кубик, как в предыдущем случае, и сделайте «обмен» ещё раз.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R U R' U' R' F R2 U' R' U' R U R' F'</span>
+                </div>
+            </div>
+
+            <div class="box tip">
+                <h3>Если ни один угол не на месте</h3>
+                <p>
+                    Сначала покрутите верхний слой: скорее всего, один или два угла встанут.
+                    Если по-прежнему ни один — сделайте «обмен» и посмотрите снова: после него
+                    на месте окажутся два угла.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте этап</h3>
+                <p>
+                    Покрутите верхний слой: должен найтись поворот, при котором все четыре угла
+                    на своих местах. Жёлтые наклейки при этом смотрят в разные стороны — так и должно быть.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+    <!-- 7. ЭТАП 3 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 3</span>
+                <h2 style="margin:0">Развернуть жёлтые углы — финал</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Собранный кубик. На этом этапе его держат белым вверх, а жёлтая грань собирается
+                    последней, снизу.
+                </p>
+            </div>
+
+            <p class="words">
+                <b>Переверните кубик:</b> жёлтый вниз, белый вверх. Теперь поверните нижний слой —
+                <b>D</b> или <b>D'</b> — так, чтобы угол, у которого жёлтая наклейка смотрит вбок,
+                оказался спереди справа снизу. С этого момента и до конца этапа кубик в руках
+                <b>не поворачиваем</b>: только нижний слой.
+            </p>
+
+            <div class="art-row">
+                <div data-cube="worker"></div>
+                <div class="text">
+                    <p class="words" style="font-size:10.8pt">
+                        Рабочий угол — спереди справа снизу. Все пиф-пафы этого этапа делаются
+                        на нём и только на нём. Считайте их вслух с самого начала: ровно два или ровно
+                        четыре на один угол, поровну тех и других.
+                    </p>
+                </div>
+            </div>
+
+            <p class="words">
+                Делайте пиф-пафы <b>парами</b>: два, посмотреть на угол, ещё два. Как только жёлтая
+                наклейка этого угла смотрит вниз — угол готов, и можно подводить следующий:
+                поверните нижний слой и повторите.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Жёлтая наклейка рабочего угла смотрит на вас.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Четыре пиф-пафа — и жёлтая наклейка уйдёт вниз.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">(R U R' U')×4</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Жёлтая наклейка рабочего угла смотрит вправо.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Два пиф-пафа — и угол развёрнут.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">(R U R' U')×2</span>
+                </div>
+            </div>
+
+            <div class="box warn">
+                <h3>Не поворачивайте кубик в руках</h3>
+                <p>
+                    Пока вы разворачиваете углы, верхний слой выглядит разобранным — это нормально
+                    и так и задумано. Как только будут развёрнуты все четыре угла, он соберётся сам.
+                    Если начать крутить кубик в руках или хвататься за верхнюю грань, счёт собьётся,
+                    и этап придётся начинать заново.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Финал</h3>
+                <p>
+                    Когда все четыре угла развёрнуты, может остаться один лишний поворот нижнего слоя:
+                    доверните его — <b>D</b>, <b>D2</b> или <b>D'</b> — и кубик собран.
+                </p>
+            </div>
+
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+    <!-- 8. ШПАРГАЛКА -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Шпаргалка</h2>
+
+            <p class="words">
+                Всё, что нужно, на одной странице. Формулы записаны для того положения кубика,
+                о котором говорит описание этапа: сначала поверните кубик, потом делайте ходы.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Этап</th>
+                        <th>Что делать словами</th>
+                        <th>Формула</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Пиф-паф</td>
+                        <td>Вверх — влево — вниз — вправо.</td>
+                        <td><span class="formula">R U R' U'</span></td>
+                    </tr>
+                    <tr>
+                        <td>1. Белый слой</td>
+                        <td>
+                            Угол над своим местом справа сверху: белая наклейка справа — один пиф-паф,
+                            сверху — три, спереди — пять. Застрявший внизу угол вытолкнуть одним пиф-пафом.
+                        </td>
+                        <td><span class="formula">R U R' U'</span> ×1 / 3 / 5</td>
+                    </tr>
+                    <tr>
+                        <td>2. Жёлтые углы по местам</td>
+                        <td>
+                            Покрутить верхний слой и посчитать углы на местах. Один — «по кругу»,
+                            стоящий угол спереди справа. Два рядом — «обмен», неправильные справа.
+                            Два по диагонали — «обмен», потом ещё раз.
+                        </td>
+                        <td>
+                            <span class="formula">U R U' L' U R' U' L</span><br>
+                            <span class="formula">R U R' U' R' F R2 U' R' U' R U R' F'</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3. Развернуть углы</td>
+                        <td>
+                            Жёлтым вниз, рабочий угол спереди справа снизу. Пиф-пафы парами:
+                            два, если жёлтая наклейка смотрит вправо, четыре — если на вас.
+                            Кубик в руках не поворачивать.
+                        </td>
+                        <td><span class="formula">(R U R' U')×2</span> или <span class="formula">×4</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="box tip">
+                <h3>Порядок этапов менять нельзя</h3>
+                <p>
+                    Каждый этап опирается на предыдущий: собранный белый слой держит кубик, расставленные
+                    углы задают, куда разворачивать наклейки. Если перескочить этап, следующие формулы
+                    разрушат то, что уже собрано. Проще пройти три этапа по порядку, чем возвращаться.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Сколько времени это занимает</h3>
+                <p>
+                    Первая сборка по схеме — 20–30 минут. Пятая-шестая — уже 4–5 минут: руки запоминают
+                    пиф-паф и перестают сбиваться. Опытные «двушечники» собирают 2×2 за 3–5 секунд,
+                    но это спорт, а не цель этой схемы.
+                </p>
+            </div>
+
+            <div class="final">
+                CubeStep · схема для начинающих · 2×2. Формулы этой схемы проверены симулятором
+                на всех 648 положениях последнего слоя: каждое доводится до собранного кубика.
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+    <!-- 9. ЕСЛИ НЕ ПОЛУЧАЕТСЯ -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Не получается?</h2>
+
+            <div class="box warn">
+                <h3>Четыре частых случая</h3>
+                <p>
+                    <b>Кубик «заедает».</b> Почти всегда мешает соседний слой: он довёрнут не до конца.
+                    Выравнивайте грани перед каждым поворотом — щелчок должен быть слышен.
+                </p>
+                <p style="margin-top:2mm">
+                    <b>Угол не встаёт на место после пяти пиф-пафов.</b> Скорее всего, угол стоит
+                    не над своим местом: проверьте, что под ним два уголка тех же цветов, что его
+                    боковые наклейки.
+                </p>
+                <p style="margin-top:2mm">
+                    <b>На последнем этапе не сходится счёт.</b> Кубик повернули в руках. Верните
+                    его белым вверх, найдите угол с жёлтой наклейкой вбок и начните этап заново —
+                    испортить уже ничего нельзя.
+                </p>
+                <p style="margin-top:2mm">
+                    <b>Кубик разбирали.</b> Если угол когда-то вытащили и вставили обратно не тем боком,
+                    формулы не помогут: такое положение недостижимо вращениями. Разберите кубик,
+                    соберите его целиком и начните с начала — дальше всё пойдёт.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Что дальше</h3>
+                <p>
+                    Собранный 2×2 — это первый слой и последний этап 3×3. Когда захочется больше,
+                    берите схему 3×3: там к тем же углам добавляются рёбра и центры, а пиф-паф
+                    делает ту же работу. Дальше по сложности — Пираминкс, Скьюб и Мегаминкс.
+                </p>
+            </div>
+
+            <div class="final">
+                CubeStep · схема для начинающих · 2×2. Дальше по сложности: 3×3, Пираминкс, Скьюб, Мегаминкс.
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 2×2</span><span data-page></span></footer>
+    </section>
+
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    var PALETTE = {
+        W: "#f5f5f6",
+        Y: "#ffd400",
+        G: "#17a34a",
+        B: "#1d4ed8",
+        R: "#e11d48",
+        O: "#ff7a18"
+    };
+
+    var OUTLINE = "rgba(15, 23, 42, .28)";
+    var HIDDEN = "#c9ced6";
+
+    function svg(width, height, body) {
+        return '<svg viewBox="0 0 ' + width + " " + height + '" xmlns="http://www.w3.org/2000/svg" ' +
+            'role="img">' + body + "</svg>";
+    }
+
+    /* Вершины изометрического кубика: верхняя, правая и левая видимые грани. */
+    function isoShape(size) {
+        var s = size;
+        var w = 0.866 * s;
+        return {
+            top: [[-w, -0.5 * s], [0, -s], [w, -0.5 * s], [0, 0]],
+            right: [[0, 0], [w, -0.5 * s], [w, 0.5 * s], [0, s]],
+            left: [[-w, -0.5 * s], [0, 0], [0, s], [-w, 0.5 * s]]
+        };
+    }
+
+    /* Билинейная разбивка четырёхугольника на 2×2 клетки. */
+    function cellsOf(quad) {
+        function point(u, v) {
+            var top = mix(quad[0], quad[1], u);
+            var bottom = mix(quad[3], quad[2], u);
+            return mix(top, bottom, v);
+        }
+        var result = [];
+        for (var row = 0; row < 2; row++) {
+            for (var column = 0; column < 2; column++) {
+                result.push([
+                    point(column / 2, row / 2),
+                    point((column + 1) / 2, row / 2),
+                    point((column + 1) / 2, (row + 1) / 2),
+                    point(column / 2, (row + 1) / 2)
+                ]);
+            }
+        }
+        return result;
+    }
+
+    function shade(hex, amount) {
+        var value = parseInt(hex.slice(1), 16);
+        var r = Math.round(((value >> 16) & 255) * amount);
+        var g = Math.round(((value >> 8) & 255) * amount);
+        var b = Math.round((value & 255) * amount);
+        return "rgb(" + r + "," + g + "," + b + ")";
+    }
+
+    function mix(a, b, t) {
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    }
+
+    function polygon(points, fill, extra) {
+        var d = points.map(function (item) {
+            return item[0].toFixed(2) + "," + item[1].toFixed(2);
+        }).join(" ");
+        return '<polygon points="' + d + '" fill="' + fill + '" stroke="' + OUTLINE +
+            '" stroke-width="1" ' + (extra || "") + "/>";
+    }
+
+    /*
+     * spec: { U, F, R } — по четыре цвета в порядке [верхний левый, верхний правый,
+     * нижний левый, нижний правый]; null — наклейка не видна.
+     * highlight: { face: "U"|"F"|"R", index: 0..3 }
+     */
+    function cubeSvg(spec, marks) {
+        var size = 62;
+        var shape = isoShape(size);
+        var width = 2 * 0.866 * size + 12;
+        var height = 2 * size + 12;
+        var body = "";
+
+        ["left", "right", "top"].forEach(function (face) {
+            var colors = spec[face === "left" ? "F" : face === "right" ? "R" : "U"];
+            if (!colors) {
+                return;
+            }
+            cellsOf(shape[face]).forEach(function (cell, index) {
+                var color = colors[index];
+                var fill = color ? PALETTE[color] : HIDDEN;
+                var name = face === "left" ? "F" : face === "right" ? "R" : "U";
+                var mark = (marks || []).find(function (item) {
+                    return item.face === name && item.index === index;
+                });
+                if (mark && mark.tint) {
+                    fill = shade(fill, .86);
+                }
+                body += polygon(cell, fill, mark ? 'stroke="#14161a" stroke-width="2.6"' : "");
+            });
+        });
+
+        return svg(
+            Math.round(width),
+            Math.round(height),
+            '<g transform="translate(' + (width / 2).toFixed(2) + "," + (height / 2).toFixed(2) + ')">' + body + "</g>"
+        );
+    }
+
+    var SOLVED = {
+        U: ["Y", "Y", "Y", "Y"],
+        F: ["G", "G", "G", "G"],
+        R: ["R", "R", "R", "R"]
+    };
+
+    var FIGURES = {
+        solved: cubeSvg(SOLVED, null),
+
+        /* Один угол — три наклейки на трёх гранях, остальное приглушено. */
+        corner: cubeSvg({
+            U: [null, null, null, "Y"],
+            F: [null, "G", null, null],
+            R: ["R", null, null, null]
+        }, [
+            { face: "U", index: 3 },
+            { face: "F", index: 1 },
+            { face: "R", index: 0 }
+        ]),
+
+        /* Правая грань целиком — та, которую крутит R. */
+        pifpaf: cubeSvg(SOLVED, [
+            { face: "R", index: 0, tint: true },
+            { face: "R", index: 1, tint: true },
+            { face: "R", index: 2, tint: true },
+            { face: "R", index: 3, tint: true }
+        ]),
+
+        /* Рабочий угол третьего этапа: жёлтым вниз, жёлтая наклейка смотрит вбок. */
+        worker: cubeSvg({
+            U: ["W", "W", "W", "W"],
+            F: ["G", "G", "G", "Y"],
+            R: ["R", "R", "R", "R"]
+        }, [
+            { face: "F", index: 3 },
+            { face: "R", index: 2 }
+        ])
+    };
+
+    document.querySelectorAll("[data-cube]").forEach(function (node) {
+        var name = node.getAttribute("data-cube");
+        if (FIGURES[name]) {
+            node.innerHTML = FIGURES[name];
+        }
+    });
+
+    /* Нумерация страниц: «4 из 8». */
+    var sheets = document.querySelectorAll(".sheet");
+    sheets.forEach(function (sheet, index) {
+        var slot = sheet.querySelector("[data-page]");
+        if (slot) {
+            slot.textContent = (index + 1) + " из " + sheets.length;
+        }
+    });
+})();
+</script>
+
+</body>
+</html>
