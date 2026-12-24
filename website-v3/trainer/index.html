@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр 3×3 — соберите кубик по шагам — CubeStep</title>
+<meta name="description" content="Интерактивный тренажёр кубика 3×3: показывает кубик, называет этап и подсказывает следующий шаг обычными словами и формулой. Первые два этапа бесплатно.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/visual.css?v=31">
+<link rel="stylesheet" href="../css/ambient.css?v=34">
+<link rel="stylesheet" href="../css/tools.css?v=34">
+<link rel="stylesheet" href="../css/trainer.css?v=35">
+<script defer src="../js/app.js"></script>
+<script defer src="../js/visual.js?v=31"></script>
+<script defer src="../js/ambient.js?v=34"></script>
+<script defer src="../js/cube-engine.js?v=35"></script>
+<script defer src="../js/trainer-core.js?v=35"></script>
+<script defer src="../js/trainer-view.js?v=35"></script>
+<script defer src="../js/trainer-app.js?v=35"></script>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="../index.html">
+    CubeStep<span>.</span>
+  </a>
+
+  <nav>
+    <a href="../index.html">Главная</a>
+    <a href="../catalog/index.html">Каталог</a>
+    <a href="../timer/index.html">Таймер</a>
+    <a href="../algorithms/index.html">Формулы</a>
+    <a href="index.html" class="current">Тренажёр</a>
+  </nav>
+
+  <button id="theme" aria-label="Переключить тему">
+    ◐
+  </button>
+</header>
+
+<main>
+<section class="section">
+
+  <div class="eyebrow">CUBESTEP · ТРЕНАЖЁР</div>
+
+  <h1 class="page-title">Соберите кубик 3×3.<br>Тренажёр подскажет шаг.</h1>
+
+  <p class="tool-lead">
+    Не нужно держать в голове всю схему. Тренажёр смотрит на кубик,
+    называет этап и говорит, что делать прямо сейчас — словами, а формула
+    идёт рядом мелким шрифтом. Сделали шаг — нажмите «Сделал», и появится следующий.
+  </p>
+
+  <div class="trainer" data-trainer>
+
+    <div class="trainer-board">
+
+      <canvas class="trainer-canvas" data-trainer-canvas aria-label="Развёртка кубика 3×3"></canvas>
+
+      <div class="trainer-board-bar">
+        <button type="button" class="ghost-button" data-trainer-scramble>Перемешать</button>
+        <button type="button" class="ghost-button" data-trainer-undo>↶ Шаг назад</button>
+        <button type="button" class="ghost-button" data-trainer-y>↺ Повернуть кубик</button>
+        <button type="button" class="ghost-button" data-trainer-y-prime>↻ Повернуть обратно</button>
+      </div>
+
+      <p class="trainer-note">
+        Развёртка: всё, что видно на кубике, — шесть граней сразу.
+        Держите настоящий кубик так же: белый центр смотрит вниз,
+        жёлтый — вверх.
+      </p>
+
+    </div>
+
+    <div class="trainer-panel" data-trainer-panel>
+
+      <div class="trainer-stages" data-trainer-progress>
+        <span data-stage="1">Крест</span>
+        <span data-stage="2">Углы</span>
+        <span data-stage="3">Средний слой</span>
+        <span data-stage="4">Жёлтый крест</span>
+        <span data-stage="5">Углы по местам</span>
+        <span data-stage="6">Жёлтая сторона</span>
+        <span data-stage="7">Рёбра</span>
+      </div>
+
+      <div class="trainer-chip" data-trainer-stage>Этап 1 из 7</div>
+
+      <div class="trainer-advice">
+
+        <h2 class="trainer-title" data-trainer-title>Загружаем тренажёр…</h2>
+
+        <p class="trainer-words" data-trainer-words></p>
+
+        <pre class="trainer-formula" data-trainer-formula hidden></pre>
+
+        <p class="trainer-hint" data-trainer-hint hidden></p>
+
+        <div class="trainer-actions">
+          <button type="button" class="trainer-primary" data-trainer-step>Сделал</button>
+          <button type="button" class="ghost-button" data-trainer-hint-toggle>Не понял</button>
+          <button type="button" class="ghost-button" data-trainer-preview>Как должно стать</button>
+        </div>
+
+      </div>
+
+      <div class="trainer-gate" data-trainer-gate hidden>
+        <h3>Дальше начинается полная версия</h3>
+        <p>
+          Первые два этапа — белый крест и белые углы — бесплатны навсегда.
+          Второй и последний слой, разбор ошибок и схемы остальных головоломок
+          входят в полный набор CubeStep.
+        </p>
+        <div class="trainer-gate-actions">
+          <a class="button" href="../index.html#offer">Посмотреть полный набор</a>
+          <button type="button" class="ghost-button" data-trainer-demo>Продолжить знакомство</button>
+        </div>
+      </div>
+
+      <p class="trainer-message" data-trainer-message hidden></p>
+
+      <p class="trainer-stats" data-trainer-stats></p>
+
+    </div>
+
+  </div>
+
+  <div class="tool-cta">
+
+    <div>
+      <h3>Как заниматься</h3>
+      <p>
+        Держите кубик одинаково: белый центр вниз. Выполняйте шаг на настоящем
+        кубике и нажимайте «Сделал» — тренажёр пересчитает положение и подскажет
+        следующий ход. Застряли? «Не понял» объяснит проще, «Как должно стать»
+        покажет результат шага. Пробел повторяет шаг, «N» перемешивает кубик,
+        «Z» возвращает назад.
+      </p>
+    </div>
+
+    <a class="button" href="../algorithms/index.html">
+      Шпаргалка формул →
+    </a>
+
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <strong>CubeStep.</strong>
+  <p>Собери. Пойми. Повтори.</p>
+  <p>Цифровые инструкции в формате PDF и интерактивный тренажёр.</p>
+</footer>
+
+</body>
+</html>

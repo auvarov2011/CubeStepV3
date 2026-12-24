@@ -504,14 +504,17 @@
             "y2": "Поверните кубик на пол-оборота. ",
             "x2": "Переверните кубик: белый центр вверх, жёлтый вниз. "
         };
-        return map[rotation] || ("Поверните кубик: " + rotation + ". ");
+        if (rotation in map) {
+            return map[rotation];
+        }
+        return "Поверните кубик: " + rotation + ". ";
     }
 
     function moveWords(move) {
         var face = move[0];
         var suffix = move.slice(1);
         var names = { U: "верхнюю", D: "нижнюю", F: "переднюю", B: "заднюю", R: "правую", L: "левую" };
-        var how = suffix === "'" ? "по часовой" : suffix === "2" ? "два раза" : "против часовой";
+        var how = suffix === "'" ? "против часовой" : suffix === "2" ? "два раза" : "по часовой";
         return names[face] + " грань " + how;
     }
 
