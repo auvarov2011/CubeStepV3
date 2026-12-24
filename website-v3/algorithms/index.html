@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шпаргалка: формулы сборки 3×3 — CubeStep</title>
+<meta name="description" content="Бесплатная шпаргалка по сборке кубика Рубика 3×3: нотация движений и формулы всех семи этапов. Скопируй алгоритм в один клик.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/visual.css?v=31">
+<link rel="stylesheet" href="../css/ambient.css?v=34">
+<link rel="stylesheet" href="../css/tools.css?v=34">
+<script defer src="../js/app.js"></script>
+<script defer src="../js/visual.js?v=31"></script>
+<script defer src="../js/ambient.js?v=34"></script>
+<script defer src="../js/algorithms.js?v=34"></script>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="../index.html">
+    CubeStep<span>.</span>
+  </a>
+
+  <nav>
+    <a href="../index.html">Главная</a>
+    <a href="../catalog/index.html">Каталог</a>
+    <a href="../timer/index.html">Таймер</a>
+    <a href="index.html" class="current">Формулы</a>
+  </nav>
+
+  <button id="theme" aria-label="Переключить тему">
+    ◐
+  </button>
+</header>
+
+<main>
+<section class="section">
+
+  <div class="eyebrow">CUBESTEP · ИНСТРУМЕНТЫ</div>
+
+  <h1 class="page-title">Формулы 3×3.</h1>
+
+  <p class="tool-lead">
+    Шпаргалка по методу «слой за слоем»: нотация движений и все формулы
+    семи этапов. Нажми на формулу, чтобы скопировать её, или включи
+    режим тренировки и вспоминай алгоритмы сам.
+  </p>
+
+  <div class="tool-toolbar">
+    <div class="eyebrow" style="margin:0">НОТАЦИЯ</div>
+
+    <button type="button"
+            class="ghost-button"
+            data-toggle-formulas
+            aria-pressed="false">
+      Скрыть формулы
+    </button>
+  </div>
+
+  <div class="notation-grid">
+
+    <div class="notation">
+      <span class="notation-key">R</span>
+      <p>Правая грань по часовой стрелке.</p>
+    </div>
+
+    <div class="notation">
+      <span class="notation-key">R'</span>
+      <p>Та же грань против часовой. Штрих — всегда «наоборот».</p>
+    </div>
+
+    <div class="notation">
+      <span class="notation-key">U</span>
+      <p>Верхняя грань по часовой, если смотреть на кубик сверху.</p>
+    </div>
+
+    <div class="notation">
+      <span class="notation-key">F</span>
+      <p>Передняя грань по часовой, если смотреть на неё прямо.</p>
+    </div>
+
+    <div class="notation">
+      <span class="notation-key">L · D · B</span>
+      <p>Левая, нижняя и задняя грани. Задняя — по часовой, если
+         смотреть на неё сзади.</p>
+    </div>
+
+    <div class="notation">
+      <span class="notation-key">2</span>
+      <p>Поворот на 180°. Например, R2 — два поворота правой грани.</p>
+    </div>
+
+  </div>
+
+  <p class="alg-footnote">
+    Читай формулу слева направо: R U R' U' — правая по часовой,
+    верхняя по часовой, правая против часовой, верхняя против часовой.
+  </p>
+
+  <div class="alg-steps" data-alg-steps>
+
+    <article class="alg-step">
+      <div class="alg-step-head">
+        <span class="alg-step-number">01</span>
+        <h3>Белый крест</h3>
+      </div>
+      <p>
+        Собери «ромашку»: четыре белых ребра вокруг жёлтого центра,
+        затем разведи их к белым центрам сторон. Формулы не нужны —
+        только внимательность.
+      </p>
+    </article>
+
+    <article class="alg-step">
+      <div class="alg-step-head">
+        <span class="alg-step-number">02</span>
+        <h3>Углы первого слоя</h3>
+      </div>
+      <p>
+        Ставь белый уголок под нужное место и повторяй формулу,
+        пока он не встанет на своё место белым вниз.
+      </p>
+      <div class="formula-row">
+        <span class="formula-note">1–5 повторов</span>
+        <button type="button" class="alg" data-alg>R U R' U'</button>
+      </div>
+    </article>
+
+    <article class="alg-step">
+      <div class="alg-step-head">
+        <span class="alg-step-number">03</span>
+        <h3>Средний слой</h3>
+      </div>
+      <p>
+        Найди ребро без жёлтого цвета и подведи его под нужный центр.
+        Дальше выбери формулу: ребро уходит вправо или влево.
+      </p>
+      <div class="formula-row">
+        <span class="formula-note">Ребро вправо</span>
+        <button type="button" class="alg" data-alg>U R U' R' U' F' U F</button>
+      </div>
+      <div class="formula-row">
+        <span class="formula-note">Ребро влево</span>
+        <button type="button" class="alg" data-alg>U' L' U L U F U' F'</button>
+      </div>
+    </article>
+
+    <article class="alg-step">
+      <div class="alg-step-head">
+        <span class="alg-step-number">04</span>
+        <h3>Жёлтый крест</h3>
+      </div>
+      <p>
+        Держи кубик жёлтым сверху. Повторяй формулу, пока не соберётся
+        крест: из точки сначала получится уголок, затем полоса,
+        затем крест.
+      </p>
+      <div class="formula-row">
+        <span class="formula-note">Повторять</span>
+        <button type="button" class="alg" data-alg>F R U R' U' F'</button>
+      </div>
+    </article>
+
+    <article class="alg-step">
+      <div class="alg-step-head">
+        <span class="alg-step-number">05</span>
+        <h3>Жёлтая сторона</h3>
+      </div>
+      <p>
+        Поставь жёлтый «неправильный» уголок в позицию справа-спереди
+        и повторяй формулу по 2 или 4 раза. Кубик будет временно
+        разбираться — это нормально. Затем U и следующий уголок.
+      </p>
+      <div class="formula-row">
+        <span class="formula-note">2 или 4 раза</span>
+        <button type="button" class="alg" data-alg>R U R' U'</button>
+      </div>
+    </article>
+
+    <article class="alg-step">
+      <div class="alg-step-head">
+        <span class="alg-step-number">06</span>
+        <h3>Углы по местам</h3>
+      </div>
+      <p>
+        Найди уголок, который уже стоит на своём месте, и держи его
+        справа-спереди. Формула переставит три остальных уголка.
+      </p>
+      <div class="formula-row">
+        <span class="formula-note">Тройной цикл</span>
+        <button type="button" class="alg" data-alg>U R U' L' U R' U' L</button>
+      </div>
+    </article>
+
+    <article class="alg-step">
+      <div class="alg-step-head">
+        <span class="alg-step-number">07</span>
+        <h3>Рёбра по местам</h3>
+      </div>
+      <p>
+        Собранное ребро держи сзади. Формула меняет местами три ребра:
+        возможно, придётся выполнить её дважды.
+      </p>
+      <div class="formula-row">
+        <span class="formula-note">Тройной цикл</span>
+        <button type="button" class="alg" data-alg>R U' R U R U R U' R' U' R2</button>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="alg-footnote">
+    Формулы записаны для классической схемы «слой за слоем».
+    Если кубик развернулся — верни белую сторону вниз и продолжай с места,
+    на котором остановился.
+  </p>
+
+  <div class="tool-cta">
+
+    <div>
+      <h3>Формулы — это половина дела</h3>
+      <p>
+        В инструкции CubeStep 3×3 каждый этап разобран по картинкам:
+        что видно на кубике, куда смотреть и что делать, если не получилось.
+      </p>
+    </div>
+
+    <a class="button" href="../products/cube-3x3/index.html">
+      Открыть инструкцию →
+    </a>
+
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <strong>CubeStep.</strong>
+  <p>Собери. Пойми. Повтори.</p>
+  <p>Цифровые инструкции в формате PDF.</p>
+</footer>
+
+</body>
+</html>

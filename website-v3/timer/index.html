@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таймер спидкубера — CubeStep</title>
+<meta name="description" content="Бесплатный таймер для сборки головоломок: скрамблы для 3×3, 2×2, 4×4, пираминкса, скьюба и мегаминкса, инспекция, средние по WCA и история попыток.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/visual.css?v=31">
+<link rel="stylesheet" href="../css/ambient.css?v=34">
+<link rel="stylesheet" href="../css/tools.css?v=34">
+<script defer src="../js/app.js"></script>
+<script defer src="../js/visual.js?v=31"></script>
+<script defer src="../js/ambient.js?v=34"></script>
+<script defer src="../js/scramble.js?v=34"></script>
+<script defer src="../js/stats.js?v=34"></script>
+<script defer src="../js/timer.js?v=34"></script>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="../index.html">
+    CubeStep<span>.</span>
+  </a>
+
+  <nav>
+    <a href="../index.html">Главная</a>
+    <a href="../catalog/index.html">Каталог</a>
+    <a href="index.html" class="current">Таймер</a>
+    <a href="../algorithms/index.html">Формулы</a>
+  </nav>
+
+  <button id="theme" aria-label="Переключить тему">
+    ◐
+  </button>
+</header>
+
+<main>
+<section class="section">
+
+  <div class="eyebrow">CUBESTEP · ИНСТРУМЕНТЫ</div>
+
+  <h1 class="page-title">Таймер.</h1>
+
+  <p class="tool-lead">
+    Бесплатный таймер для сборки на скорость. Скрамблы, инспекция,
+    средние по правилам WCA и история попыток — всё сохраняется
+    в этом браузере.
+  </p>
+
+  <div class="tool-panel" data-timer-app>
+
+    <div class="tool-toolbar">
+
+      <div class="segmented"
+           data-puzzle-tabs
+           role="group"
+           aria-label="Выбор головоломки">
+        <button type="button" data-puzzle="3x3" class="selected">3×3</button>
+        <button type="button" data-puzzle="2x2">2×2</button>
+        <button type="button" data-puzzle="4x4">4×4</button>
+        <button type="button" data-puzzle="pyraminx">Пирамидка</button>
+        <button type="button" data-puzzle="skewb">Скьюб</button>
+        <button type="button" data-puzzle="megaminx">Мегаминкс</button>
+      </div>
+
+      <div class="tool-toolbar">
+        <label class="toggle">
+          <input type="checkbox" data-inspection-toggle>
+          Инспекция 15 с
+        </label>
+
+        <span class="toggle" style="cursor:default">
+          Серия:&nbsp;<strong data-stat="streak">—</strong>
+        </span>
+      </div>
+
+    </div>
+
+    <div class="scramble-box">
+
+      <p class="scramble-text" data-scramble aria-label="Скрамбл"></p>
+
+      <div class="scramble-actions">
+        <button type="button" class="ghost-button" data-new-scramble>
+          Новый скрамбл
+        </button>
+        <button type="button" class="ghost-button" data-copy-scramble>
+          Копировать
+        </button>
+      </div>
+
+    </div>
+
+    <div class="timer-stage"
+         data-timer-stage
+         data-mode="idle"
+         tabindex="0"
+         role="button"
+         aria-describedby="timerHelp">
+
+      <div class="timer-time" data-timer-time role="timer" aria-live="off">
+        0.000
+      </div>
+
+      <p class="timer-hint" data-timer-hint>
+        Пробел — старт
+      </p>
+
+    </div>
+
+    <div class="stats-grid" data-stats>
+
+      <div class="stat">
+        <span class="stat-label">Последняя</span>
+        <span class="stat-value" data-stat="last">—</span>
+      </div>
+
+      <div class="stat is-highlight">
+        <span class="stat-label">Лучшая</span>
+        <span class="stat-value" data-stat="best">—</span>
+      </div>
+
+      <div class="stat">
+        <span class="stat-label">ao5</span>
+        <span class="stat-value" data-stat="ao5">—</span>
+      </div>
+
+      <div class="stat">
+        <span class="stat-label">ao12</span>
+        <span class="stat-value" data-stat="ao12">—</span>
+      </div>
+
+      <div class="stat">
+        <span class="stat-label">Среднее</span>
+        <span class="stat-value" data-stat="mean">—</span>
+      </div>
+
+      <div class="stat">
+        <span class="stat-label">Попыток</span>
+        <span class="stat-value" data-stat="count">0</span>
+      </div>
+
+    </div>
+
+    <div class="chart-box">
+      <canvas data-chart
+              role="img"
+              aria-label="График последних попыток"></canvas>
+    </div>
+
+    <div class="history-block">
+
+      <div class="history-head">
+        <h2>Попытки</h2>
+        <span>Последние 40 из сессии</span>
+      </div>
+
+      <ul class="history" data-history></ul>
+
+      <p style="margin-top:14px">
+        <button type="button" class="ghost-button" data-reset-session>
+          Очистить сессию
+        </button>
+      </p>
+
+    </div>
+
+    <p id="timerHelp" class="visually-hidden">
+      Пробел: удержать — готовность, отпустить — старт,
+      нажать снова — остановка. Escape отменяет попытку.
+    </p>
+
+    <p class="visually-hidden" data-live aria-live="polite"></p>
+
+  </div>
+
+  <div class="tool-cta">
+
+    <div>
+      <h3>Как пользоваться таймером</h3>
+      <p>
+        Удерживай пробел (или палец на экране) до зелёной подсветки
+        и отпусти, чтобы начать. Нажми снова — время остановится,
+        а попытка попадёт в историю. Ошибся? Esc отменит попытку,
+        кнопки «+2» и «DNF» поправят штраф.
+      </p>
+    </div>
+
+    <a class="button" href="../catalog/index.html">
+      Инструкции по сборке →
+    </a>
+
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <strong>CubeStep.</strong>
+  <p>Собери. Пойми. Повтори.</p>
+  <p>Цифровые инструкции в формате PDF.</p>
+</footer>
+
+</body>
+</html>

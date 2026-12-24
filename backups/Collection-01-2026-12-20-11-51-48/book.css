@@ -1,0 +1,759 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #0071e3;
+    --ink: #182135;
+    --muted: #667085;
+}
+
+body {
+    margin: 0;
+    background: #e9edf4;
+    font-family: Arial, "Segoe UI", sans-serif;
+    color: var(--ink);
+}
+
+button,
+select {
+    font: inherit;
+}
+
+.toolbar {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(24px);
+    padding: 18px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    border-bottom: 1px solid #dfe4ed;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.3px;
+}
+
+.brand span {
+    color: #0071e3;
+}
+
+.brand small {
+    margin-left: 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #818da0;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.toolbar button,
+.toolbar select {
+    border: 1px solid #dce3ed;
+    background: white;
+    padding: 13px 17px;
+    border-radius: 13px;
+    cursor: pointer;
+}
+
+.toolbar .primary {
+    background: #0071e3;
+    color: white;
+    border-color: #0071e3;
+}
+
+.information {
+    width: min(210mm,calc(100% - 30px));
+    margin: 25px auto;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+
+    font-size: 14px;
+    color: #51617a;
+}
+
+.page {
+    width: 210mm;
+    height: 296mm;
+
+    padding: 15mm 17mm 13mm;
+
+    background: white;
+
+    position: relative;
+
+    margin: 0 auto 30px;
+
+    box-shadow: 0 15px 55px #16274b15;
+
+    display: flex;
+    flex-direction: column;
+
+    font-size: 12.5pt;
+    line-height: 1.52;
+}
+
+.page.overflow {
+    outline: 4px solid #ff4055;
+}
+
+.page-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #e6ebf1;
+
+    padding-bottom: 4mm;
+
+    margin-bottom: 7mm;
+
+    font-size: 10pt;
+}
+
+.page-brand {
+    font-weight: 800;
+    font-size: 17pt;
+    letter-spacing: -.8px;
+}
+
+.page-brand span {
+    color: var(--accent);
+}
+
+.page-category {
+    color: #77849a;
+    font-size: 9pt;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.page-body {
+    flex: 1;
+    min-height: 0;
+}
+
+.page-bottom {
+    border-top: 1px solid #e5ebf3;
+
+    padding-top: 4mm;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #7c889d;
+    font-size: 9.5pt;
+}
+
+.page-bottom strong {
+    color: var(--accent);
+}
+
+.kicker {
+    color: var(--accent);
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-weight: bold;
+    margin-bottom: 3mm;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 35pt;
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+    margin-bottom: 6mm;
+}
+
+h2 {
+    font-size: 26pt;
+    line-height: 1.12;
+    letter-spacing: -1px;
+    margin-bottom: 6mm;
+}
+
+h3 {
+    font-size: 15pt;
+    margin: 5mm 0 2mm;
+    line-height: 1.3;
+}
+
+p {
+    margin-bottom: 4mm;
+}
+
+.lead {
+    font-size: 14pt;
+    color: #586881;
+}
+
+.box {
+    padding: 5mm 6mm;
+    border-radius: 4mm;
+    margin: 5mm 0;
+    background: #edf5ff;
+    border-left: 1.2mm solid #0071e3;
+}
+
+.box strong {
+    display: block;
+    margin-bottom: 1.5mm;
+    color: #005cc2;
+}
+
+.box.good {
+    background: #e9f9f1;
+    border-color: #12ae70;
+}
+
+.box.good strong {
+    color: #087c4e;
+}
+
+.box.warn {
+    background: #fff6e1;
+    border-color: #e9a31b;
+}
+
+.box.warn strong {
+    color: #986100;
+}
+
+.box.error {
+    background: #fff0f1;
+    border-color: #e64757;
+}
+
+.box.error strong {
+    color: #ba2638;
+}
+
+.box.tip {
+    background: #f1ebff;
+    border-color: #8953ed;
+}
+
+.box.tip strong {
+    color: #6732c1;
+}
+
+.formula {
+    margin: 5mm 0;
+    border-radius: 5mm;
+    text-align: center;
+    padding: 5mm;
+
+    color: var(--accent);
+
+    background: color-mix(
+        in srgb,
+        var(--accent) 8%,
+        white
+    );
+
+    font-size: 21pt;
+    line-height: 1.45;
+    font-weight: 750;
+    letter-spacing: .5px;
+}
+
+.steps {
+    padding: 0;
+    display: grid;
+    gap: 3mm;
+    margin: 5mm 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    counter-increment: step;
+
+    display: flex;
+    gap: 4mm;
+    align-items: flex-start;
+
+    background: #f5f7fb;
+    padding: 4mm;
+    border-radius: 3mm;
+}
+
+.steps li::before {
+    content: counter(step);
+
+    flex-shrink: 0;
+    width: 8mm;
+    height: 8mm;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    color: white;
+    background: var(--accent);
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+.cover {
+    background:
+        radial-gradient(
+            circle at 70% 36%,
+            color-mix(in srgb,var(--accent) 16%,white),
+            transparent 49%
+        ),
+        linear-gradient(155deg,#fff,#f5f8ff);
+}
+
+.cover .page-top {
+    border-bottom: 0;
+}
+
+.cover h1 {
+    font-size: 39pt;
+}
+
+.cover-model {
+    width: 100%;
+    height: 95mm;
+    display: grid;
+    place-items: center;
+    margin: 4mm 0;
+}
+
+.cover-model canvas {
+    display: block;
+    max-height: 95mm;
+    max-width: 100%;
+}
+
+.cover-subtitle {
+    font-size: 17pt;
+    color: #61718b;
+}
+
+.cover-badges {
+    display: flex;
+    gap: 3mm;
+    flex-wrap: wrap;
+    margin: 6mm 0;
+}
+
+.cover-badge {
+    padding: 3mm 5mm;
+    border-radius: 20mm;
+    background: white;
+    border: 1px solid #dde5ef;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+.diagram {
+    margin: 5mm auto;
+    text-align: center;
+}
+
+.diagram svg {
+    max-width: 100%;
+    height: 48mm;
+}
+
+.diagram-label {
+    color: #72819a;
+    font-size: 10pt;
+    text-align: center;
+    margin-top: 2mm;
+}
+
+.diagram-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5pt;
+    margin: 5mm 0;
+}
+
+td,
+th {
+    text-align: left;
+    padding: 3.5mm;
+    border-bottom: 1px solid #e3e9f2;
+}
+
+th {
+    background: #eff4fa;
+}
+
+a {
+    color: #0071e3;
+}
+
+.checklist {
+    padding-left: 6mm;
+}
+
+.checklist li {
+    padding: 2mm 0;
+}
+
+.draft-note {
+    font-size: 10pt;
+    font-weight: bold;
+    color: #b46e00;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .toolbar,
+    .information {
+        display: none !important;
+    }
+
+    #book {
+        margin: 0;
+        padding: 0;
+    }
+
+    .page {
+        width: 210mm;
+        height: 296mm;
+
+        margin: 0;
+        box-shadow: none;
+
+        break-after: page;
+        page-break-after: always;
+
+        break-inside: avoid;
+    }
+
+    .page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .page.overflow {
+        outline: none;
+    }
+}
+
+/* CUBESTEP_BOOKS_11 */
+
+/* ОПТИМИЗАЦИЯ СТРАНИЦ */
+
+.page {
+    padding: 12mm 15mm 11mm;
+    font-size: 12pt;
+    line-height: 1.42;
+}
+
+.page-top {
+    flex-shrink: 0;
+    padding-bottom: 3mm;
+    margin-bottom: 5mm;
+}
+
+.page-bottom {
+    flex-shrink: 0;
+    padding-top: 3mm;
+    margin-top: 3mm;
+    font-size: 9pt;
+}
+
+.page-brand {
+    font-size: 16pt;
+}
+
+.page-category {
+    font-size: 8.5pt;
+}
+
+.page-body {
+    min-width: 0;
+    min-height: 0;
+    display: flow-root;
+}
+
+.page-body > :first-child {
+    margin-top: 0;
+}
+
+.page-body > :last-child {
+    margin-bottom: 0;
+}
+
+/* ЗАГОЛОВКИ */
+
+.kicker {
+    font-size: 9.5pt;
+    margin-bottom: 2.5mm;
+}
+
+.page:not(.cover) h2 {
+    font-size: 24pt;
+    line-height: 1.12;
+    margin-bottom: 4mm;
+}
+
+.page:not(.cover) h3 {
+    font-size: 14pt;
+    margin: 3.5mm 0 1.5mm;
+}
+
+.page:not(.cover) p {
+    margin-bottom: 3mm;
+}
+
+.lead {
+    font-size: 13pt;
+    line-height: 1.42;
+}
+
+/* ИНФОРМАЦИОННЫЕ БЛОКИ */
+
+.box {
+    padding: 3.7mm 4.5mm;
+    margin: 3.5mm 0;
+    border-radius: 3.5mm;
+    border-left-width: 1.1mm;
+    line-height: 1.4;
+}
+
+.box strong {
+    margin-bottom: 1mm;
+}
+
+/* ФОРМУЛЫ */
+
+.formula {
+    font-size: 19pt;
+    line-height: 1.35;
+    padding: 4mm;
+    margin: 3.5mm 0;
+    border-radius: 4mm;
+    overflow-wrap: anywhere;
+}
+
+/* ПОШАГОВЫЕ ДЕЙСТВИЯ */
+
+.steps {
+    gap: 2mm;
+    margin: 3.5mm 0;
+}
+
+.steps li {
+    padding: 3mm 3.5mm;
+    gap: 3mm;
+    line-height: 1.4;
+}
+
+.steps li::before {
+    width: 7mm;
+    height: 7mm;
+    font-size: 10pt;
+}
+
+/* ИЛЛЮСТРАЦИИ */
+
+.diagram {
+    margin: 3mm auto;
+}
+
+.diagram svg {
+    height: 43mm;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    margin: auto;
+}
+
+.diagram-grid {
+    margin: 3mm 0;
+    gap: 3mm 5mm;
+}
+
+.diagram-grid .diagram {
+    margin: 0;
+    padding: 2.5mm;
+    border-radius: 4mm;
+    background: #f7f9fc;
+    border: 1px solid #edf1f6;
+}
+
+.diagram-grid .diagram svg {
+    height: 36mm;
+}
+
+.diagram-label {
+    font-size: 9.5pt;
+    line-height: 1.25;
+    margin-top: 1.5mm;
+    color: #54657f;
+}
+
+/* ТАБЛИЦЫ */
+
+table {
+    font-size: 11pt;
+    margin: 3.5mm 0;
+}
+
+td,
+th {
+    padding: 3mm;
+}
+
+.checklist {
+    margin: 3mm 0;
+}
+
+.checklist li {
+    padding: 1.4mm 0;
+}
+
+/* АВТОМАТИЧЕСКАЯ КОМПАКТНАЯ ВЕРСТКА */
+
+.page.compact .page-body {
+    font-size: 11.5pt;
+    line-height: 1.36;
+}
+
+.page.compact .box {
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+}
+
+.page.compact .formula {
+    padding: 3mm;
+    margin: 3mm 0;
+    font-size: 18pt;
+}
+
+.page.compact .steps {
+    gap: 1.8mm;
+    margin: 3mm 0;
+}
+
+.page.compact .steps li {
+    padding: 2.5mm 3mm;
+}
+
+.page.compact .diagram-grid .diagram svg {
+    height: 32mm;
+}
+
+.page.compact .diagram svg {
+    height: 38mm;
+}
+
+.page.compact .page-body h2 {
+    font-size: 23pt;
+    margin-bottom: 3.5mm;
+}
+
+.page.compact .page-body p {
+    margin-bottom: 2.5mm;
+}
+
+/* ДОПОЛНИТЕЛЬНАЯ ПОДГОНКА */
+
+.page.extra-compact .page-body {
+    font-size: 11.2pt;
+    line-height: 1.33;
+}
+
+.page.extra-compact .box {
+    padding: 2.8mm 3.5mm;
+    margin: 2.5mm 0;
+}
+
+.page.extra-compact .diagram-grid .diagram svg {
+    height: 29mm;
+}
+
+.page.extra-compact .diagram svg {
+    height: 35mm;
+}
+
+.page.extra-compact .steps li {
+    padding: 2.2mm 3mm;
+}
+
+.page.extra-compact .formula {
+    font-size: 17pt;
+    padding: 2.8mm;
+}
+
+.page.extra-compact .page-body h2 {
+    font-size: 22pt;
+}
+
+/* ПЕЧАТЬ */
+
+@media print {
+
+    .page {
+        width: 210mm;
+        height: 296mm;
+        padding: 12mm 15mm 11mm;
+        margin: 0;
+        box-sizing: border-box;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .page-top,
+    .page-bottom {
+        flex-shrink: 0;
+    }
+}

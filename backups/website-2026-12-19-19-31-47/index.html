@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#f5f5f7">
+
+    <title>CubeStep — Собери свой первый кубик</title>
+
+    <meta name="description"
+          content="Пошаговые инструкции по сборке кубика Рубика 3×3 и мегаминкса. Простые объяснения, цветные схемы и бесплатные уроки.">
+
+    <link rel="stylesheet" href="css/style.css?v=3">
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/megaminx.js?v=1"></script>
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="navigation">
+        <a href="#" class="logo">
+            CubeStep<span>.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#catalog">Инструкции</a>
+            <a href="#lesson">Урок</a>
+            <a href="#timer">Таймер</a>
+            <a href="#faq">Вопросы</a>
+        </div>
+
+        <a href="#catalog" class="button small">
+            В каталог
+        </a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero container">
+
+    <div class="hero-text">
+
+        <div class="eyebrow">
+            <i></i> Новый навык начинается здесь
+        </div>
+
+        <h1>
+            Собери.<br>
+            Пойми.<br>
+            <span>Повтори.</span>
+        </h1>
+
+        <p class="hero-description">
+            Научись собирать головоломки с нуля.
+            Понятные объяснения, наглядные схемы
+            и никаких лишних сложностей.
+        </p>
+
+        <div class="actions">
+            <a href="#catalog" class="button">
+                Выбрать инструкцию
+            </a>
+
+            <a href="#lesson" class="text-link">
+                Бесплатный урок →
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+
+        <div class="stage" id="stage"
+             aria-label="Интерактивная модель кубика">
+
+            <div class="cube" id="cube"></div>
+
+        </div>
+
+        <div class="cube-shadow"></div>
+
+        <div class="glass-label">
+            ↔ Вращай меня
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container benefits">
+
+    <article>
+        <div class="benefit-icon">01</div>
+        <h3>С полного нуля</h3>
+        <p>Не нужно заранее знать формулы и обозначения.</p>
+    </article>
+
+    <article>
+        <div class="benefit-icon">02</div>
+        <h3>Всё наглядно</h3>
+        <p>Цветные схемы помогают разобраться в движениях.</p>
+    </article>
+
+    <article>
+        <div class="benefit-icon">03</div>
+        <h3>Всегда под рукой</h3>
+        <p>Сохрани PDF на телефон или распечатай его.</p>
+    </article>
+
+</section>
+
+<section class="catalog container" id="catalog">
+
+    <div class="section-heading">
+        <span class="section-tag">КАТАЛОГ</span>
+        <h2>Выбери свою<br>головоломку.</h2>
+
+        <p>
+            Начни с классики или попробуй
+            что-нибудь посложнее.
+        </p>
+    </div>
+
+    <div class="product-grid">
+
+        <article class="product cube-product">
+
+            <div class="product-visual cube-background">
+
+                <span class="product-tag">
+                    Для начинающих
+                </span>
+
+                <div class="mini-cube-area">
+                    <div class="cube mini-cube"
+                         id="miniCube"></div>
+                </div>
+
+            </div>
+
+            <div class="product-content">
+
+                <div class="product-type">
+                    ЭЛЕКТРОННАЯ КНИГА · PDF
+                </div>
+
+                <h3>Кубик Рубика 3×3</h3>
+
+                <p>
+                    От знакомства с кубиком до первой
+                    самостоятельной сборки.
+                </p>
+
+                <ul class="features">
+                    <li>7 последовательных этапов</li>
+                    <li>Движения простыми словами</li>
+                    <li>Цветные схемы</li>
+                    <li>Разбор ошибок и шпаргалка</li>
+                    <li>Трекер достижений</li>
+                </ul>
+
+                <div class="purchase">
+                    <strong data-price="cube"></strong>
+
+                    <a class="button buy"
+                       data-buy="cube">
+                        Скоро
+                    </a>
+                </div>
+
+            </div>
+
+        </article>
+
+        <article class="product">
+
+            <div class="product-visual mega-background">
+
+                <span class="product-tag purple-tag">
+                    Следующий уровень
+                </span>
+
+                <div class="mega-3d-wrapper">
+
+    <div class="mega-3d-glow"></div>
+
+    <div class="mega-3d-shadow"></div>
+
+    <canvas
+        id="megaminx3D"
+        width="800"
+        height="800"
+        role="img"
+        aria-label="Вращающаяся объёмная модель мегаминкса">
+        Объёмная модель мегаминкса
+    </canvas>
+
+</div>
+                </svg>
+
+            </div>
+
+            <div class="product-content">
+
+                <div class="product-type">
+                    ЭЛЕКТРОННАЯ КНИГА · PDF
+                </div>
+
+                <h3>Мегаминкс</h3>
+
+                <p>
+                    Освой головоломку с двенадцатью
+                    гранями и выйди на новый уровень.
+                </p>
+
+                <ul class="features">
+                    <li>9 последовательных этапов</li>
+                    <li>Объяснение устройства головоломки</li>
+                    <li>Пошаговые схемы</li>
+                    <li>Разбор сложных ситуаций</li>
+                    <li>Шпаргалка для повторения</li>
+                </ul>
+
+                <div class="purchase">
+                    <strong data-price="megaminx"></strong>
+
+                    <a class="button buy"
+                       data-buy="megaminx">
+                        Скоро
+                    </a>
+                </div>
+                      div class="payment-info" id="cubePaymentInfo" hidden>
+
+                            <span class="payment-icon">✓</span>
+
+                                <span>
+                                            Разовая оплата через Lava.
+                                            PDF после подтверждения платежа.
+                                        </span>
+
+                          </div>
+            </div>
+
+        </article>
+
+    </div>
+
+    <article class="bundle">
+
+        <div class="bundle-decoration"></div>
+
+        <div class="bundle-content">
+
+            <span class="bundle-tag">
+                Выгоднее комплектом
+            </span>
+
+            <h3>CubeStep Complete<span>.</span></h3>
+
+            <p>
+                Две инструкции. Две головоломки.
+                Один комплект.
+            </p>
+
+            <div class="bundle-items">
+                <span>Кубик 3×3</span>
+                <span>+</span>
+                <span>Мегаминкс</span>
+            </div>
+
+        </div>
+
+        <div class="bundle-purchase">
+
+            <del id="oldPrice"></del>
+
+            <strong data-price="bundle"></strong>
+
+            <small id="saving"></small>
+
+            <a class="button buy"
+               data-buy="bundle">
+                Скоро
+            </a>
+
+        </div>
+
+    </article>
+
+</section>
+
+<section class="lesson container" id="lesson">
+
+    <div class="lesson-content">
+
+        <span class="section-tag">
+            БЕСПЛАТНЫЙ МИНИ-УРОК
+        </span>
+
+        <h2>Всё начинается<br>с ромашки.</h2>
+
+        <p>
+            Первый шаг к сборке кубика —
+            научиться находить нужные детали.
+            Попробуй прямо сейчас.
+        </p>
+
+        <ol class="lesson-steps">
+            <li>
+                <b>01</b>
+                <div>
+                    <strong>Найди жёлтый центр.</strong>
+                    <p>
+                        Держи кубик так, чтобы жёлтый
+                        центральный квадратик смотрел вверх.
+                    </p>
+                </div>
+            </li>
+
+            <li>
+                <b>02</b>
+                <div>
+                    <strong>Найди белые рёбра.</strong>
+                    <p>
+                        Это детали с двумя цветами,
+                        один из которых белый.
+                    </p>
+                </div>
+            </li>
+
+            <li>
+                <b>03</b>
+                <div>
+                    <strong>Собери ромашку.</strong>
+                    <p>
+                        Подними четыре белых ребра
+                        вокруг жёлтого центра.
+                        Углы пока не важны.
+                    </p>
+                </div>
+            </li>
+        </ol>
+
+        <a href="#catalog" class="text-link">
+            Перейти к полной инструкции →
+        </a>
+
+    </div>
+
+    <div class="daisy-card">
+
+        <span>ВИД СВЕРХУ</span>
+
+        <div class="daisy-grid">
+
+            <div></div>
+            <div class="white"></div>
+            <div></div>
+
+            <div class="white"></div>
+            <div class="yellow"></div>
+            <div class="white"></div>
+
+            <div></div>
+            <div class="white"></div>
+            <div></div>
+
+        </div>
+
+        <h3>Белая ромашка</h3>
+
+        <p>Серые клетки пока не важны.</p>
+
+    </div>
+
+</section>
+
+<section class="timer-section" id="timer">
+
+    <div class="timer-content container">
+
+        <span class="section-tag">CUBESTEP TIMER</span>
+
+        <h2>Побей свой рекорд.</h2>
+
+        <p>
+            Бесплатный таймер для твоих тренировок.
+        </p>
+
+        <div class="clock" id="clock">
+            00:00.000
+        </div>
+
+        <div class="timer-buttons">
+
+            <button class="button" id="startTimer">
+                Старт
+            </button>
+
+            <button class="reset-button" id="resetTimer">
+                Сбросить
+            </button>
+
+        </div>
+
+        <div class="record">
+            Личный рекорд:
+            <strong id="bestTime">—</strong>
+        </div>
+
+        <small>
+            Нажми пробел или используй кнопку.
+            Рекорд сохраняется в этом браузере.
+        </small>
+
+    </div>
+
+</section>
+
+<section class="faq container" id="faq">
+
+    <div class="section-heading">
+        <span class="section-tag">FAQ</span>
+        <h2>Остались вопросы?</h2>
+    </div>
+
+    <div class="faq-list">
+
+        <details>
+            <summary>
+                Я никогда не собирал кубик. Мне подойдёт?
+            </summary>
+            <p>
+                Да. Инструкция по кубику 3×3 начинается
+                со знакомства с деталями и простейшими
+                движениями. Заранее знать формулы не нужно.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                Что я получу после покупки?
+            </summary>
+            <p>
+                Электронную инструкцию в формате PDF.
+                Физическая головоломка в стоимость не входит.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                Где можно открыть инструкцию?
+            </summary>
+            <p>
+                На смартфоне, планшете или компьютере
+                с приложением для просмотра PDF.
+                Инструкцию также можно распечатать.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                Нужно ли платить каждый месяц?
+            </summary>
+            <p>
+                Нет. Инструкции приобретаются
+                за разовую оплату без подписки.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                Как проходит оплата?
+            </summary>
+            <p>
+                При покупке ты переходишь на страницу
+                платёжного сервиса Lava. После подтверждения
+                оплаты файл выдаётся через сервис.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                Сколько времени занимает обучение?
+            </summary>
+            <p>
+                Всё зависит от опыта и количества тренировок.
+                Можно изучать материал постепенно
+                и возвращаться к любому этапу.
+            </p>
+        </details>
+
+        <details>
+            <summary>
+                Можно ли начать сразу с мегаминкса?
+            </summary>
+            <p>
+                Можно, но мы рекомендуем сначала освоить
+                кубик 3×3. Многие принципы сборки похожи.
+            </p>
+        </details>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div>
+            <a href="#" class="logo">CubeStep<span>.</span></a>
+
+            <p>Сложные головоломки. Простые решения.</p>
+
+            <small>© 2026 CubeStep</small>
+        </div>
+
+        <div class="footer-links">
+            <a href="#catalog">Инструкции</a>
+            <a href="#lesson">Бесплатный урок</a>
+            <a href="#timer">Таймер</a>
+        </div>
+
+        <div class="footer-links">
+            <a id="emailLink" hidden>Поддержка</a>
+            <a id="youtubeLink" hidden>YouTube</a>
+            <a href="offer.html">Условия покупки</a>
+            <a href="privacy.html">Конфиденциальность</a>
+        </div>
+
+    </div>
+
+    <div class="container disclaimer">
+        CubeStep — независимый образовательный проект.
+        Все упомянутые товарные знаки принадлежат
+        соответствующим правообладателям.
+    </div>
+
+</footer>
+
+</body>
+</html>

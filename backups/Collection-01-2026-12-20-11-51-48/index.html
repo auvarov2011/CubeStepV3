@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>CubeStep Books</title>
+
+  <link rel="stylesheet" href="book.css">
+
+  <script defer src="assets/models.js"></script>
+
+  <script defer src="books.js"></script>
+
+
+<!-- CUBESTEP_BOOKS_20 -->
+
+<link rel="stylesheet" href="edition.css">
+
+<script defer src="illustrations.js"></script>
+
+<script defer src="library/cube-2x2.js"></script>
+<script defer src="library/cube-3x3.js"></script>
+<script defer src="library/pyraminx.js"></script>
+<script defer src="library/megaminx.js"></script>
+<script defer src="library/cube-4x4.js"></script>
+<script defer src="library/skewb.js"></script>
+<script defer src="library/bonuses.js"></script>
+
+</head>
+
+<body>
+
+  <header class="toolbar">
+
+    <div class="brand">
+      CubeStep<span>.</span>
+      <small>BOOKS</small>
+    </div>
+
+    <div class="controls">
+
+      <select id="bookSelect"
+              aria-label="Выбор инструкции">
+
+        <option value="starter">
+          Первые шаги — бесплатно
+        </option>
+
+        <option value="cube2">
+          Кубик Рубика 2×2
+        </option>
+
+        <option value="pyraminx">
+          Пираминкс
+        </option>
+
+        <option value="cube3">
+          Кубик Рубика 3×3 — план
+        </option>
+
+        <option value="skewb">
+          Скьюб — план
+        </option>
+
+        <option value="cube4">
+          Кубик Рубика 4×4 — план
+        </option>
+
+        <option value="megaminx">
+          Мегаминкс — план
+        </option>
+
+      </select>
+
+      <button id="check">
+        Проверить страницы
+      </button>
+
+      <button id="print" class="primary">
+        Экспорт PDF
+      </button>
+
+    </div>
+
+  </header>
+
+  <div class="information">
+
+    <strong id="bookName"></strong>
+
+    <span id="pageCount"></span>
+
+    <span id="diagnostics"></span>
+
+  </div>
+
+  <main id="book"></main>
+
+</body>
+
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — CubeStep</title>
+<meta name="description" content="Пошаговые инструкции по сборке головоломок. Обучение с нуля.">
+<link rel="stylesheet" href="../css/style.css">
+<script defer src="../js/app.js"></script>
+<link rel="stylesheet" href="../css/visual.css?v=31">
+<script defer src="../js/models.js?v=31"></script>
+<script defer src="../js/visual.js?v=31"></script>
+<link rel="stylesheet" href="../css/ambient.css?v=34">
+<link rel="stylesheet" href="../css/tools.css?v=34">
+<script defer src="../js/ambient.js?v=34"></script>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="../index.html">
+    CubeStep<span>.</span>
+  </a>
+
+  <nav>
+    <a href="../index.html">Главная</a>
+    <a href="../catalog/index.html">Каталог</a>
+    <a href="../timer/index.html">Таймер</a>
+    <a href="../algorithms/index.html">Формулы</a>
+  </nav>
+
+  <button id="theme" aria-label="Переключить тему">
+    ◐
+  </button>
+</header>
+
+<main>
+<section class="section">
+
+  <div class="eyebrow">CUBESTEP</div>
+
+  <h1 class="page-title">Каталог.</h1>
+
+  <p>Найди свою следующую головоломку.</p>
+
+  <div class="filters">
+    <input id="search"
+           placeholder="Поиск инструкций..."
+           aria-label="Поиск">
+
+    <select id="category" aria-label="Категория">
+      <option value="all">Все категории</option>
+      <option value="cube">Кубики</option>
+      <option value="other">Другие головоломки</option>
+      <option value="bundle">Комплекты</option>
+    </select>
+
+    <select id="availability" aria-label="Доступность">
+      <option value="all">Все статусы</option>
+      <option value="available">В продаже</option>
+      <option value="coming">Готовятся</option>
+      <option value="planned">Планируются</option>
+    </select>
+  </div>
+
+  <div class="cards">
+    <article class="card"
+         data-model="cube3"
+         data-category="cube"
+         data-status="available"
+         data-search="Кубик Рубика 3&#215;3 3x3 3х3 3 на 3 кубик рубика классический"
+         style="--accent:#0071E3">
+
+  <a class="visual"
+     href="../products/cube-3x3/index.html">
+    <span>3&#215;3</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 2/5
+    </div>
+
+    <h3>Кубик Рубика 3&#215;3</h3>
+
+    <p>С нуля до первой сборки.</p>
+
+    <a class="details"
+       href="../products/cube-3x3/index.html">
+      Подробнее →
+    </a>
+
+    <div class="purchase">
+  <strong class="price">149 ₽</strong>
+  <a class="button checkout"
+     href="https://app.lava.top/products/0f6a4a39-3429-46dc-99e2-58b70ab56c14"
+     target="_blank"
+     rel="noopener noreferrer">
+     Перейти к оплате →
+  </a>
+</div>
+<p class="payment-note">
+  Разовая оплата через Lava · Автоматическая выдача PDF
+</p>
+
+  </div>
+</article><article class="card"
+         data-model="megaminx"
+         data-category="other"
+         data-status="coming"
+         data-search="Мегаминкс мегаминкс megaminx додекаэдр 12 граней"
+         style="--accent:#8953ED">
+
+  <a class="visual"
+     href="../products/megaminx/index.html">
+    <span>Мегаминкс</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 4/5
+    </div>
+
+    <h3>Мегаминкс</h3>
+
+    <p>12 граней. Одна цель.</p>
+
+    <a class="details"
+       href="../products/megaminx/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция готовится к выпуску</div>
+
+  </div>
+</article><article class="card"
+         data-model="cube2"
+         data-category="cube"
+         data-status="planned"
+         data-search="Кубик Рубика 2&#215;2 2x2 2х2 2 на 2 маленький карманный кубик"
+         style="--accent:#FF9500">
+
+  <a class="visual"
+     href="../products/cube-2x2/index.html">
+    <span>2&#215;2</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 1/5
+    </div>
+
+    <h3>Кубик Рубика 2&#215;2</h3>
+
+    <p>Маленький кубик. Большое начало.</p>
+
+    <a class="details"
+       href="../products/cube-2x2/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция запланирована</div>
+
+  </div>
+</article><article class="card"
+         data-model="pyraminx"
+         data-category="other"
+         data-status="planned"
+         data-search="Пираминкс пираминкс пирамидка треугольник пирамида pyraminx"
+         style="--accent:#18B978">
+
+  <a class="visual"
+     href="../products/pyraminx/index.html">
+    <span>Пираминкс</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 1/5
+    </div>
+
+    <h3>Пираминкс</h3>
+
+    <p>Открой для себя новую форму.</p>
+
+    <a class="details"
+       href="../products/pyraminx/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция запланирована</div>
+
+  </div>
+</article><article class="card"
+         data-model="cube4"
+         data-category="cube"
+         data-status="planned"
+         data-search="Кубик Рубика 4&#215;4 4x4 4х4 4 на 4 большой кубик"
+         style="--accent:#FF453A">
+
+  <a class="visual"
+     href="../products/cube-4x4/index.html">
+    <span>4&#215;4</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 4/5
+    </div>
+
+    <h3>Кубик Рубика 4&#215;4</h3>
+
+    <p>Следующий уровень сложности.</p>
+
+    <a class="details"
+       href="../products/cube-4x4/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция запланирована</div>
+
+  </div>
+</article><article class="card"
+         data-model="skewb"
+         data-category="other"
+         data-status="planned"
+         data-search="Скьюб скьюб skewb угловой кубик"
+         style="--accent:#32ADE6">
+
+  <a class="visual"
+     href="../products/skewb/index.html">
+    <span>Скьюб</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 2/5
+    </div>
+
+    <h3>Скьюб</h3>
+
+    <p>Посмотри на кубик под другим углом.</p>
+
+    <a class="details"
+       href="../products/skewb/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция запланирована</div>
+
+  </div>
+</article><article class="card"
+         data-model="bundle"
+         data-category="bundle"
+         data-status="coming"
+         data-search="CubeStep Classic комплект набор classic 3x3 мегаминкс"
+         style="--accent:#DDA52A">
+
+  <a class="visual"
+     href="../products/classic/index.html">
+    <span>Classic</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 4/5
+    </div>
+
+    <h3>CubeStep Classic</h3>
+
+    <p>Две головоломки. Один комплект.</p>
+
+    <a class="details"
+       href="../products/classic/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция готовится к выпуску</div>
+
+  </div>
+</article>
+  </div>
+
+  <p id="empty" hidden>Ничего не найдено.</p>
+
+</section>
+</main>
+
+<footer>
+  <strong>CubeStep.</strong>
+  <p>Собери. Пойми. Повтори.</p>
+  <p>Цифровые инструкции в формате PDF.</p>
+</footer>
+
+</body>
+</html>

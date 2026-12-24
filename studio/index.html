@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CubeStep Studio</title>
+
+<style>
+* {
+  box-sizing:border-box;
+}
+
+:root {
+  --bg:#f4f5f9;
+  --card:#ffffff;
+  --text:#17191f;
+  --muted:#79808e;
+  --blue:#0071e3;
+  --border:#e6e8ef;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,
+  "Segoe UI",sans-serif;
+}
+
+button,input,select,textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover {
+  filter:brightness(.95);
+}
+
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
+  min-height:100vh;
+}
+
+aside {
+  padding:30px 18px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(25px);
+  border-right:1px solid var(--border);
+}
+
+.brand {
+  font-weight:800;
+  letter-spacing:-1.3px;
+  font-size:25px;
+  padding:0 12px;
+}
+
+.brand span {
+  color:var(--blue);
+}
+
+.version {
+  padding:8px 12px 35px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+nav {
+  display:grid;
+  gap:7px;
+}
+
+.nav {
+  text-align:left;
+  padding:14px 16px;
+  background:transparent;
+  border:0;
+  border-radius:14px;
+  color:#535c6d;
+  font-weight:500;
+}
+
+.nav:hover {
+  background:#f2f5fa;
+}
+
+.nav.active {
+  background:#e7f2ff;
+  color:#0071e3;
+  font-weight:650;
+}
+
+main {
+  padding:42px;
+  max-width:1500px;
+  width:100%;
+  margin:auto;
+  align-self:start;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:32px;
+}
+
+h1 {
+  font-size:36px;
+  letter-spacing:-1.5px;
+  margin:0 0 6px;
+}
+
+h2 {
+  font-size:23px;
+  letter-spacing:-.6px;
+  margin:0 0 20px;
+}
+
+p {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.small {
+  font-size:13px;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  background:var(--blue);
+  color:white;
+  padding:13px 19px;
+  border:none;
+  border-radius:13px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.secondary {
+  background:#e9edf4;
+  color:#3e485b;
+}
+
+.danger {
+  background:#fff0f0;
+  color:#d93232;
+}
+
+.success {
+  background:#14a66d;
+}
+
+.panel {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:25px;
+  padding:26px;
+  margin-bottom:22px;
+  box-shadow:0 8px 30px #151b2e03;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;
+  margin-bottom:25px;
+}
+
+.stat {
+  background:white;
+  padding:23px;
+  border-radius:22px;
+  border:1px solid var(--border);
+}
+
+.stat strong {
+  display:block;
+  font-size:38px;
+  letter-spacing:-1.5px;
+  margin-top:10px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.notice {
+  padding:18px 20px;
+  border-radius:16px;
+  background:#e8f3ff;
+  color:#165caa;
+  line-height:1.6;
+  margin-bottom:23px;
+}
+
+.row {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:17px 0;
+  border-bottom:1px solid #edf0f5;
+}
+
+.row:last-child {
+  border:0;
+}
+
+.product-icon {
+  display:grid;
+  place-items:center;
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  font-weight:750;
+  flex-shrink:0;
+  overflow:hidden;
+  font-size:13px;
+}
+
+.product-name {
+  flex:1;
+  min-width:140px;
+}
+
+.product-name strong {
+  display:block;
+  margin-bottom:4px;
+}
+
+.product-name small {
+  color:var(--muted);
+}
+
+.price {
+  font-weight:700;
+  min-width:70px;
+}
+
+.status {
+  display:inline-block;
+  font-size:12px;
+  padding:7px 11px;
+  border-radius:30px;
+  font-weight:600;
+}
+
+.available {
+  color:#08784b;
+  background:#e2f8ed;
+}
+
+.coming {
+  color:#a36b00;
+  background:#fff3d9;
+}
+
+.planned {
+  background:#e7f1ff;
+  color:#1166c9;
+}
+
+.hidden {
+  background:#eceef3;
+  color:#777;
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:17px;
+}
+
+.field label {
+  font-size:14px;
+  font-weight:600;
+}
+
+input,select,textarea {
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #dce1eb;
+  border-radius:12px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+
+input:focus,select:focus,textarea:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #0071e316;
+}
+
+textarea {
+  resize:vertical;
+  line-height:1.5;
+}
+
+input[type=color] {
+  height:48px;
+  padding:4px;
+}
+
+input[type=checkbox] {
+  width:auto;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 16px;
+}
+
+dialog {
+  width:min(760px,94vw);
+  max-height:90vh;
+  overflow:auto;
+  border:0;
+  padding:30px;
+  border-radius:25px;
+  color:var(--text);
+}
+
+dialog::backdrop {
+  background:#10192d70;
+  backdrop-filter:blur(8px);
+}
+
+.modal-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.modal-header h2 {
+  margin:0;
+}
+
+.check {
+  padding:13px 0;
+  border-bottom:1px solid #edf0f5;
+  line-height:1.5;
+}
+
+.ok {
+  color:#07945b;
+}
+
+.warning {
+  color:#b47800;
+}
+
+.error {
+  color:#ce3434;
+}
+
+[hidden] {
+  display:none !important;
+}
+
+@media(max-width:950px) {
+  .stats {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  aside {
+    position:static;
+    height:auto;
+  }
+
+  nav {
+    display:flex;
+    overflow:auto;
+  }
+
+  .nav {
+    white-space:nowrap;
+  }
+
+  .version {
+    padding-bottom:18px;
+  }
+
+  main {
+    padding:20px;
+  }
+
+  .row {
+    flex-wrap:wrap;
+  }
+}
+
+@media(max-width:550px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:19px;
+  }
+
+  .stat {
+    padding:16px;
+  }
+
+  .stat strong {
+    font-size:30px;
+  }
+
+  h1 {
+    font-size:29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside>
+  <div class="brand">CubeStep<span>.</span></div>
+  <div class="version">STUDIO · 3.0</div>
+
+  <nav>
+    <button class="nav active" data-tab="overview">
+      Обзор
+    </button>
+
+    <button class="nav" data-tab="products">
+      Товары
+    </button>
+
+    <button class="nav" data-tab="settings">
+      Настройки
+    </button>
+
+    <button class="nav" data-tab="check">
+      Проверка
+    </button>
+
+    <button class="nav" data-tab="export">
+      Экспорт
+    </button>
+  </nav>
+</aside>
+
+<main>
+
+<header>
+  <div>
+    <h1 id="pageTitle">Обзор</h1>
+    <div class="small" id="message">
+      Локальная панель управления
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn secondary" id="openFile">
+      Открыть проект
+    </button>
+
+    <button class="btn" id="saveFile" disabled>
+      Сохранить проект
+    </button>
+  </div>
+</header>
+
+<input type="file" id="file" accept=".json" hidden>
+
+<div class="notice" id="notice">
+  Для начала нажми «Открыть проект» и выбери
+  файл studio/data/products.json.
+</div>
+
+<section id="overview">
+
+  <div class="stats">
+    <div class="stat">
+      <span>Всего товаров</span>
+      <strong id="total">0</strong>
+    </div>
+
+    <div class="stat">
+      <span>В продаже</span>
+      <strong id="available">0</strong>
+    </div>
+
+    <div class="stat">
+      <span>Готовятся</span>
+      <strong id="coming">0</strong>
+    </div>
+
+    <div class="stat">
+      <span>Планируются</span>
+      <strong id="planned">0</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Товары проекта</h2>
+    <div id="overviewList"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Управление продажами</h2>
+    <p>
+      Реальные платежи, заказы, выдача PDF и выплаты
+      управляются через личный кабинет Lava.
+    </p>
+
+    <a href="https://lava.top/"
+       target="_blank"
+       rel="noopener noreferrer">
+      Открыть Lava →
+    </a>
+  </div>
+
+</section>
+
+<section id="products" hidden>
+
+  <div class="panel">
+    <div class="modal-header">
+      <h2>Все товары</h2>
+
+      <button class="btn" id="addProduct" disabled>
+        + Добавить товар
+      </button>
+    </div>
+
+    <input
+      id="search"
+      placeholder="Поиск по названию или ID..."
+    >
+
+    <div id="productList"></div>
+  </div>
+
+</section>
+
+<section id="settings" hidden>
+
+  <div class="panel">
+    <h2>Основные настройки</h2>
+
+    <div class="field">
+      <label>Название проекта</label>
+      <input id="brand">
+    </div>
+
+    <div class="field">
+      <label>Слоган</label>
+      <input id="slogan">
+    </div>
+
+    <div class="field">
+      <label>Адрес сайта</label>
+      <input id="siteUrl">
+    </div>
+
+    <div class="field">
+      <label>Публичная почта поддержки</label>
+      <input type="email" id="email">
+    </div>
+
+    <div class="field">
+      <label>Ссылка на YouTube-канал</label>
+      <input type="url" id="youtube">
+    </div>
+
+    <button class="btn" id="applySettings" disabled>
+      Применить настройки
+    </button>
+
+  </div>
+
+</section>
+
+<section id="check" hidden>
+  <div class="panel">
+    <h2>Проверка проекта</h2>
+    <div id="checkList"></div>
+  </div>
+</section>
+
+<section id="export" hidden>
+
+  <div class="panel">
+    <h2>Сохранение проекта</h2>
+
+    <p>
+      Сохрани актуальную базу товаров в папку
+      studio/data под именем products.json.
+    </p>
+
+    <p>
+      После сохранения запусти сборщик build.ps1.
+      Он сформирует публичные страницы сайта.
+    </p>
+
+    <button class="btn success" id="exportFile" disabled>
+      Скачать products.json
+    </button>
+  </div>
+
+  <div class="panel">
+    <h2>Безопасность</h2>
+
+    <p>
+      Никогда не загружай папку studio на публичный
+      хостинг. Не добавляй в базу товаров пароли,
+      API-ключи или платные PDF-файлы.
+    </p>
+  </div>
+
+</section>
+
+</main>
+
+</div>
+
+<dialog id="editor">
+
+<form id="productForm">
+
+  <div class="modal-header">
+    <h2 id="editorTitle">Редактирование</h2>
+
+    <button type="button"
+            class="btn secondary"
+            id="closeEditor">
+      ✕
+    </button>
+  </div>
+
+  <div class="grid">
+
+    <div class="field">
+      <label>ID товара</label>
+      <input id="pId"
+             required
+             pattern="[a-z0-9]+(-[a-z0-9]+)*">
+    </div>
+
+    <div class="field">
+      <label>Название</label>
+      <input id="pName" required>
+    </div>
+
+    <div class="field">
+      <label>Короткое название</label>
+      <input id="pShortName" required>
+    </div>
+
+    <div class="field">
+      <label>Цена, ₽</label>
+      <input id="pPrice"
+             type="number"
+             min="0"
+             required>
+    </div>
+
+    <div class="field">
+      <label>Категория</label>
+
+      <select id="pCategory">
+        <option value="cube">Кубики</option>
+        <option value="other">Другие головоломки</option>
+        <option value="bundle">Комплекты</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Статус</label>
+
+      <select id="pStatus">
+        <option value="available">В продаже</option>
+        <option value="coming">Готовится</option>
+        <option value="planned">Планируется</option>
+        <option value="hidden">Скрыт</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Сложность от 1 до 5</label>
+      <input id="pDifficulty"
+             type="number"
+             min="1"
+             max="5"
+             required>
+    </div>
+
+    <div class="field">
+      <label>Этапов сборки</label>
+      <input id="pStages"
+             type="number"
+             min="0"
+             required>
+    </div>
+
+    <div class="field">
+      <label>Цвет оформления</label>
+      <input id="pColor" type="color">
+    </div>
+
+    <div class="field">
+      <label>3D-модель</label>
+
+      <select id="pModel">
+        <option value="cube3">Кубик 3×3</option>
+        <option value="cube2">Кубик 2×2</option>
+        <option value="cube4">Кубик 4×4</option>
+        <option value="megaminx">Мегаминкс</option>
+        <option value="pyraminx">Пираминкс</option>
+        <option value="skewb">Скьюб</option>
+        <option value="bundle">Комплект</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="field">
+    <label>Подзаголовок</label>
+    <input id="pSubtitle">
+  </div>
+
+  <div class="field">
+    <label>Описание</label>
+    <textarea id="pDescription" rows="4"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Ссылка на оплату Lava</label>
+    <input id="pPaymentUrl"
+           type="url"
+           placeholder="https://app.lava.top/products/...">
+  </div>
+
+  <div class="field">
+    <label>Ключевые слова поиска</label>
+    <input id="pKeywords">
+  </div>
+
+  <div class="field">
+    <label>Содержание — каждый пункт с новой строки</label>
+    <textarea id="pContents" rows="6"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Предпросмотры — имена PNG/JPG, по одному в строке</label>
+    <textarea id="pPreview" rows="3"></textarea>
+  </div>
+
+  <div class="field">
+    <label>ID товаров комплекта — по одному в строке</label>
+    <textarea id="pIncludes" rows="3"></textarea>
+  </div>
+
+  <div class="field">
+    <label>
+      <input type="checkbox" id="pFeatured">
+      Рекомендуемый товар
+    </label>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn">
+      Сохранить товар
+    </button>
+
+    <button type="button"
+            class="btn danger"
+            id="deleteProduct">
+      Удалить
+    </button>
+  </div>
+
+</form>
+
+</dialog>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let data = null;
+let editIndex = -1;
+let dirty = false;
+
+const statuses = {
+  available: "В продаже",
+  coming: "Готовится",
+  planned: "Планируется",
+  hidden: "Скрыт"
+};
+
+const settings = [
+  "brand",
+  "slogan",
+  "siteUrl",
+  "email",
+  "youtube"
+];
+
+function isLava(url) {
+  try {
+    const u = new URL(url);
+
+    return u.protocol === "https:" &&
+      !u.username &&
+      !u.password &&
+      (u.hostname === "lava.top" ||
+       u.hostname.endsWith(".lava.top")) &&
+      u.pathname.startsWith("/products/") &&
+      u.pathname.length > 10;
+  } catch {
+    return false;
+  }
+}
+
+function lines(id) {
+  return $(id).value
+    .split("\n")
+    .map(x => x.trim())
+    .filter(Boolean);
+}
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+
+  if (text !== undefined) {
+    node.textContent = text;
+  }
+
+  if (className) {
+    node.className = className;
+  }
+
+  return node;
+}
+
+function changed() {
+  dirty = true;
+
+  $("message").textContent =
+    "Есть несохранённые изменения";
+
+  render();
+}
+
+function tab(name) {
+  document.querySelectorAll("main section")
+    .forEach(section => {
+      section.hidden = section.id !== name;
+    });
+
+  document.querySelectorAll(".nav")
+    .forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.tab === name
+      );
+
+      if (button.dataset.tab === name) {
+        $("pageTitle").textContent =
+          button.textContent.trim();
+      }
+    });
+
+  if (name === "check") {
+    checkProject();
+  }
+}
+
+document.querySelectorAll(".nav")
+  .forEach(button => {
+    button.onclick = () => tab(button.dataset.tab);
+  });
+
+$("openFile").onclick = () => {
+  if (
+    dirty &&
+    !confirm("Несохранённые изменения будут потеряны. Продолжить?")
+  ) {
+    return;
+  }
+
+  $("file").value = "";
+  $("file").click();
+};
+
+$("file").onchange = async event => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+
+    const project = JSON.parse(
+      text.replace(/^\uFEFF/, "")
+    );
+
+    if (
+      !project ||
+      !Array.isArray(project.products) ||
+      !project.products.every(
+        p => p &&
+          typeof p.id === "string" &&
+          typeof p.name === "string"
+      )
+    ) {
+      throw new Error("Неверный формат проекта");
+    }
+
+    data = project;
+    dirty = false;
+
+    $("notice").hidden = true;
+
+    $("message").textContent =
+      "Проект открыт: " + file.name;
+
+    [
+      "saveFile",
+      "exportFile",
+      "addProduct",
+      "applySettings"
+    ].forEach(id => {
+      $(id).disabled = false;
+    });
+
+    settings.forEach(id => {
+      $(id).value = data[id] || "";
+    });
+
+    render();
+    tab("overview");
+
+  } catch (error) {
+    alert("Ошибка открытия: " + error.message);
+  }
+};
+
+function productRow(product, index) {
+  const row = element("div", undefined, "row");
+
+  const icon = element(
+    "div",
+    product.shortName || "PDF",
+    "product-icon"
+  );
+
+  const color = /^#[0-9a-f]{6}$/i.test(product.color)
+    ? product.color
+    : "#0071E3";
+
+  icon.style.background = color + "18";
+  icon.style.color = color;
+
+  const name = element(
+    "div",
+    undefined,
+    "product-name"
+  );
+
+  name.append(
+    element("strong", product.name),
+    element("small", product.id)
+  );
+
+  const price = element(
+    "div",
+    product.price + " ₽",
+    "price"
+  );
+
+  const status = element(
+    "span",
+    statuses[product.status] || "Неизвестно",
+    "status " + product.status
+  );
+
+  const edit = element(
+    "button",
+    "Изменить",
+    "btn secondary"
+  );
+
+  edit.onclick = () => openEditor(index);
+
+  row.append(icon, name, price, status, edit);
+
+  return row;
+}
+
+function render() {
+  if (!data) return;
+
+  const products = data.products;
+
+  $("total").textContent = products.length;
+
+  ["available", "coming", "planned"]
+    .forEach(status => {
+      $(status).textContent = products.filter(
+        p => p.status === status
+      ).length;
+    });
+
+  $("overviewList").replaceChildren();
+  $("productList").replaceChildren();
+
+  const search = $("search").value
+    .trim()
+    .toLowerCase();
+
+  products.forEach((product, index) => {
+    $("overviewList").append(
+      productRow(product, index)
+    );
+
+    const text = (
+      product.name + " " +
+      product.id + " " +
+      (product.keywords || "")
+    ).toLowerCase();
+
+    if (text.includes(search)) {
+      $("productList").append(
+        productRow(product, index)
+      );
+    }
+  });
+
+  checkProject();
+}
+
+$("search").oninput = render;
+
+function openEditor(index = -1) {
+  if (!data) return;
+
+  editIndex = index;
+
+  const p = index >= 0
+    ? data.products[index]
+    : {
+        id: "",
+        name: "",
+        shortName: "",
+        category: "cube",
+        status: "planned",
+        color: "#0071e3",
+        difficulty: 1,
+        stages: 0,
+        price: 99,
+        model: "cube3",
+        contents: [],
+        preview: [],
+        includes: []
+      };
+
+  $("editorTitle").textContent =
+    index >= 0
+      ? "Редактирование товара"
+      : "Новый товар";
+
+  const fields = {
+    pId: "id",
+    pName: "name",
+    pShortName: "shortName",
+    pPrice: "price",
+    pCategory: "category",
+    pStatus: "status",
+    pDifficulty: "difficulty",
+    pStages: "stages",
+    pColor: "color",
+    pModel: "model",
+    pSubtitle: "subtitle",
+    pDescription: "description",
+    pPaymentUrl: "paymentUrl",
+    pKeywords: "keywords"
+  };
+
+  for (const [id, key] of Object.entries(fields)) {
+    $(id).value = p[key] ?? "";
+  }
+
+  $("pId").readOnly = index >= 0;
+
+  $("pContents").value =
+    (p.contents || []).join("\n");
+
+  $("pPreview").value =
+    (p.preview || []).join("\n");
+
+  $("pIncludes").value =
+    (p.includes || []).join("\n");
+
+  $("pFeatured").checked = !!p.featured;
+
+  $("deleteProduct").hidden = index < 0;
+
+  $("editor").showModal();
+}
+
+$("addProduct").onclick = () => openEditor();
+
+$("closeEditor").onclick = () => {
+  $("editor").close();
+};
+
+$("productForm").onsubmit = event => {
+  event.preventDefault();
+
+  const p = {
+    id: $("pId").value.trim(),
+    name: $("pName").value.trim(),
+    shortName: $("pShortName").value.trim(),
+    price: Number($("pPrice").value),
+    category: $("pCategory").value,
+    status: $("pStatus").value,
+    difficulty: Number($("pDifficulty").value),
+    stages: Number($("pStages").value),
+    color: $("pColor").value,
+    model: $("pModel").value,
+    subtitle: $("pSubtitle").value.trim(),
+    description: $("pDescription").value.trim(),
+    paymentUrl: $("pPaymentUrl").value.trim(),
+    keywords: $("pKeywords").value.trim(),
+    featured: $("pFeatured").checked,
+    contents: lines("pContents"),
+    preview: lines("pPreview"),
+    includes: lines("pIncludes")
+  };
+
+  if (!p.name || !p.shortName) {
+    alert("Заполни название товара.");
+    return;
+  }
+
+  if (data.products.some(
+    (item, i) => item.id === p.id && i !== editIndex
+  )) {
+    alert("Товар с таким ID уже существует.");
+    return;
+  }
+
+  if (
+    p.status === "available" &&
+    !isLava(p.paymentUrl)
+  ) {
+    alert(
+      "Для доступного товара нужна корректная ссылка Lava."
+    );
+    return;
+  }
+
+  if (p.preview.some(
+    file => !/^[a-z0-9_-]+\.(png|jpe?g|webp)$/i.test(file)
+  )) {
+    alert("Проверь имена изображений предпросмотра.");
+    return;
+  }
+
+  if (p.category === "bundle") {
+    if (
+      !p.includes.length ||
+      new Set(p.includes).size !== p.includes.length ||
+      p.includes.some(id =>
+        !data.products.some(item =>
+          item.id === id &&
+          item.id !== p.id &&
+          item.category !== "bundle"
+        )
+      )
+    ) {
+      alert("Проверь состав комплекта.");
+      return;
+    }
+  }
+
+  if (editIndex >= 0) {
+    data.products[editIndex] = {
+      ...data.products[editIndex],
+      ...p
+    };
+  } else {
+    data.products.push(p);
+  }
+
+  $("editor").close();
+
+  changed();
+};
+
+$("deleteProduct").onclick = () => {
+  if (editIndex < 0) return;
+
+  const p = data.products[editIndex];
+
+  if (data.products.some(
+    item => (item.includes || []).includes(p.id)
+  )) {
+    alert("Сначала убери товар из комплектов.");
+    return;
+  }
+
+  if (!confirm("Удалить товар «" + p.name + "»?")) {
+    return;
+  }
+
+  data.products.splice(editIndex, 1);
+
+  $("editor").close();
+
+  changed();
+};
+
+$("applySettings").onclick = () => {
+  if (!data) return;
+
+  if (!$("email").checkValidity()) {
+    alert("Проверь адрес электронной почты.");
+    return;
+  }
+
+  if (
+    $("youtube").value &&
+    !/^https:\/\/(www\.)?youtube\.com\//i.test(
+      $("youtube").value
+    )
+  ) {
+    alert("Укажи ссылку на YouTube.");
+    return;
+  }
+
+  settings.forEach(id => {
+    data[id] = $(id).value.trim();
+  });
+
+  changed();
+
+  alert("Настройки применены. Сохрани проект.");
+};
+
+function checkProject() {
+  const list = $("checkList");
+
+  list.replaceChildren();
+
+  if (!data) {
+    list.textContent = "Сначала открой проект.";
+    return;
+  }
+
+  let errors = 0;
+  let warnings = 0;
+
+  function check(type, text) {
+    if (type === "error") errors++;
+    if (type === "warning") warnings++;
+
+    const icon = {
+      ok: "✓ ",
+      error: "✕ ",
+      warning: "⚠ "
+    }[type];
+
+    list.append(
+      element("div", icon + text, "check " + type)
+    );
+  }
+
+  const ids = data.products.map(p => p.id);
+
+  if (new Set(ids).size !== ids.length) {
+    check("error", "Повторяющиеся ID товаров.");
+  } else {
+    check("ok", "Все ID товаров уникальны.");
+  }
+
+  data.products.forEach(p => {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id)) {
+      check("error", p.name + ": неверный ID.");
+    }
+
+    if (p.status === "available") {
+      if (!isLava(p.paymentUrl)) {
+        check("error", p.name + ": нет ссылки Lava.");
+      } else {
+        check("ok", p.name + ": формат ссылки Lava корректен.");
+      }
+
+      if (!(p.preview || []).length) {
+        check("warning", p.name + ": нет предпросмотра.");
+      }
+
+      if (p.category === "bundle") {
+        const members = p.includes || [];
+
+        if (
+          !members.length ||
+          members.some(id => !data.products.some(
+            item => item.id === id &&
+              item.category !== "bundle" &&
+              item.status === "available"
+          ))
+        ) {
+          check("error", p.name + ": не все инструкции готовы.");
+        }
+      }
+    }
+
+    if (!Number.isFinite(p.price) || p.price < 0) {
+      check("error", p.name + ": неверная цена.");
+    }
+  });
+
+  if (!data.email) {
+    check("warning", "Не указана почта поддержки.");
+  } else {
+    check("ok", "Почта поддержки указана.");
+  }
+
+  if (!data.youtube) {
+    check("warning", "YouTube-канал пока не добавлен.");
+  }
+
+  list.append(
+    element(
+      "p",
+      "Ошибок: " + errors +
+      " · Предупреждений: " + warnings
+    )
+  );
+
+  list.append(
+    element(
+      "p",
+      "Проверяется структура данных, а не реальная оплата.",
+      "small"
+    )
+  );
+}
+
+async function saveProject() {
+  if (!data) return;
+
+  const text = JSON.stringify(data, null, 2);
+
+  if ("showSaveFilePicker" in window) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: "products.json",
+        types: [{
+          description: "Проект CubeStep",
+          accept: {
+            "application/json": [".json"]
+          }
+        }]
+      });
+
+      const writer = await handle.createWritable();
+
+      await writer.write(text);
+      await writer.close();
+
+      dirty = false;
+
+      $("message").textContent = "Проект сохранён.";
+
+      return;
+
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+
+  const blob = new Blob(
+    [text],
+    {type: "application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "products.json";
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+  $("message").textContent =
+    "Перенеси скачанный файл в studio/data.";
+
+  alert(
+    "Перемести скачанный products.json в папку " +
+    "studio/data с заменой старого файла."
+  );
+}
+
+$("saveFile").onclick = saveProject;
+$("exportFile").onclick = saveProject;
+
+window.addEventListener("beforeunload", event => {
+  if (!dirty) return;
+
+  event.preventDefault();
+  event.returnValue = "";
+});
+
+</script>
+
+</body>
+</html>

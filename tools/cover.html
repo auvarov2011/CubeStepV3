@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CubeStep — Product Cover Studio</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f5f7;
+    color:#1d1d1f;
+    text-align:center;
+    padding:35px 18px 70px;
+}
+
+h1{
+    font-size:38px;
+    letter-spacing:-2px;
+    margin:0 0 10px;
+}
+
+h1 span{
+    color:#0071e3;
+}
+
+p{
+    color:#68758b;
+    font-size:15px;
+}
+
+canvas{
+    width:min(680px,100%);
+    height:auto;
+    display:block;
+    margin:28px auto;
+    border-radius:28px;
+    background:white;
+    box-shadow:0 25px 80px #14345c20;
+}
+
+button{
+    border:none;
+    background:#0071e3;
+    color:white;
+    padding:17px 28px;
+    border-radius:35px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    background:#0062c5;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.secondary{
+    color:#0071e3;
+    background:#e2edff;
+}
+
+.secondary:hover{
+    background:#cfdef7;
+}
+</style>
+</head>
+
+<body>
+
+<h1>CubeStep<span>.</span></h1>
+
+<p>Product Cover Studio • 2000 × 2000 px</p>
+
+<div class="controls">
+    <button class="secondary" onclick="draw(false)">
+        Светлая версия
+    </button>
+
+    <button class="secondary" onclick="draw(true)">
+        Тёмная версия
+    </button>
+</div>
+
+<canvas id="canvas" width="2000" height="2000"></canvas>
+
+<button onclick="download()">
+    Скачать обложку PNG
+</button>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+
+const ctx = canvas.getContext("2d");
+
+let darkMode = false;
+
+function rect(x,y,w,h,r,fill){
+
+    ctx.beginPath();
+
+    ctx.roundRect(x,y,w,h,r);
+
+    ctx.fillStyle=fill;
+
+    ctx.fill();
+}
+
+function text(
+    value,x,y,size,color,
+    weight=700,align="center",maxWidth=1800
+){
+
+    ctx.save();
+
+    ctx.font=`${weight} ${size}px Arial`;
+
+    ctx.fillStyle=color;
+
+    ctx.textAlign=align;
+
+    ctx.textBaseline="alphabetic";
+
+    ctx.fillText(value,x,y,maxWidth);
+
+    ctx.restore();
+}
+
+function glow(x,y,r,color){
+
+    const gradient=ctx.createRadialGradient(
+        x,y,0,x,y,r
+    );
+
+    gradient.addColorStop(0,color);
+
+    gradient.addColorStop(1,"rgba(100,160,255,0)");
+
+    ctx.fillStyle=gradient;
+
+    ctx.fillRect(0,0,2000,2000);
+}
+
+function glass(x,y,w,h,r){
+
+    ctx.save();
+
+    ctx.shadowColor=darkMode
+        ? "rgba(0,0,0,.15)"
+        : "rgba(40,80,150,.09)";
+
+    ctx.shadowBlur=32;
+
+    ctx.shadowOffsetY=12;
+
+    rect(
+        x,y,w,h,r,
+        darkMode
+        ? "rgba(255,255,255,.09)"
+        : "rgba(255,255,255,.74)"
+    );
+
+    ctx.shadowColor="transparent";
+
+    ctx.beginPath();
+
+    ctx.roundRect(x,y,w,h,r);
+
+    ctx.strokeStyle=darkMode
+        ? "rgba(255,255,255,.22)"
+        : "rgba(255,255,255,.95)";
+
+    ctx.lineWidth=3;
+
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function drawFace(
+    a,b,c,d,x,y,
+    color1,color2
+){
+
+    ctx.save();
+
+    ctx.setTransform(a,b,c,d,x,y);
+
+    rect(-5,-5,550,550,22,"#111722");
+
+    for(let row=0;row<3;row++){
+
+        for(let col=0;col<3;col++){
+
+            const px=col*180+7;
+
+            const py=row*180+7;
+
+            const base=ctx.createLinearGradient(
+                px,py,px+150,py+170
+            );
+
+            base.addColorStop(0,color1);
+
+            base.addColorStop(1,color2);
+
+            rect(px,py,166,166,18,base);
+
+            const shine=ctx.createLinearGradient(
+                px,py,px+110,py+160
+            );
+
+            shine.addColorStop(
+                0,"rgba(255,255,255,.23)"
+            );
+
+            shine.addColorStop(
+                .65,"rgba(255,255,255,0)"
+            );
+
+            rect(px,py,166,166,18,shine);
+
+            ctx.beginPath();
+
+            ctx.roundRect(px+3,py+3,160,160,16);
+
+            ctx.strokeStyle="rgba(255,255,255,.18)";
+
+            ctx.lineWidth=3;
+
+            ctx.stroke();
+        }
+    }
+
+    ctx.restore();
+}
+
+function cube(){
+
+    ctx.save();
+
+    ctx.filter="blur(43px)";
+
+    ctx.fillStyle=darkMode
+        ? "rgba(0,0,0,.6)"
+        : "rgba(29,68,136,.25)";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        1000,1510,460,70,
+        0,0,Math.PI*2
+    );
+
+    ctx.fill();
+
+    ctx.restore();
+
+    drawFace(
+        .89,.43,-.89,.43,
+        1000,595,
+        "#ffeb46","#ffc400"
+    );
+
+    drawFace(
+        .89,.43,0,.91,
+        519.4,827.2,
+        "#23dc8e","#00aa62"
+    );
+
+    drawFace(
+        .89,-.43,0,.91,
+        1000,1059.4,
+        "#ff9b3b","#ff6517"
+    );
+}
+
+function badge(x,w,label){
+
+    glass(x,1635,w,125,63);
+
+    text(
+        label,
+        x+w/2,
+        1714,
+        43,
+        darkMode?"#dceaff":"#184b91",
+        700,
+        "center",
+        w-35
+    );
+}
+
+function draw(dark){
+
+    darkMode=dark;
+
+    ctx.setTransform(1,0,0,1,0,0);
+
+    ctx.clearRect(0,0,2000,2000);
+
+    const bg=ctx.createLinearGradient(
+        0,0,1800,2000
+    );
+
+    if(dark){
+
+        bg.addColorStop(0,"#070a12");
+
+        bg.addColorStop(.5,"#10182c");
+
+        bg.addColorStop(1,"#080b15");
+
+    }else{
+
+        bg.addColorStop(0,"#ffffff");
+
+        bg.addColorStop(.52,"#f0f6ff");
+
+        bg.addColorStop(1,"#e5efff");
+    }
+
+    ctx.fillStyle=bg;
+
+    ctx.fillRect(0,0,2000,2000);
+
+    if(dark){
+
+        glow(350,900,1050,"#0049a979");
+
+        glow(1650,1050,1000,"#6332b875");
+
+        glow(1000,850,850,"#0269d45c");
+
+    }else{
+
+        glow(350,950,1100,"#bce7ff");
+
+        glow(1650,950,1000,"#d9d2ff");
+
+        glow(1000,1100,900,"#bfdbff");
+    }
+
+    const main=dark?"#ffffff":"#151820";
+
+    const muted=dark?"#b3c5e0":"#54647d";
+
+    const blue=dark?"#69b6ff":"#0071e3";
+
+    ctx.save();
+
+    ctx.font="800 76px Arial";
+
+    ctx.fillStyle=main;
+
+    ctx.textAlign="left";
+
+    ctx.fillText("CubeStep",115,165);
+
+    const logoWidth=ctx.measureText("CubeStep").width;
+
+    ctx.fillStyle=blue;
+
+    ctx.fillText(".",115+logoWidth,165);
+
+    ctx.restore();
+
+    glass(1480,80,405,110,55);
+
+    text(
+        "PDF  •  3×3",
+        1682,152,45,blue,700
+    );
+
+    text(
+        "Кубик Рубика",
+        1000,380,185,main,800,
+        "center",1780
+    );
+
+    text(
+        "С нуля до первой сборки",
+        1000,495,76,muted,400,
+        "center",1700
+    );
+
+    cube();
+
+    badge(115,490,"7 этапов");
+
+    badge(630,740,"Для начинающих");
+
+    badge(1395,490,"Шпаргалка");
+
+    text(
+        "Собери. Пойми. Повтори.",
+        1000,1895,54,muted,600
+    );
+}
+
+function download(){
+
+    canvas.toBlob(blob=>{
+
+        if(!blob) return;
+
+        const url=URL.createObjectURL(blob);
+
+        const link=document.createElement("a");
+
+        link.href=url;
+
+        link.download=darkMode
+            ? "CubeStep-3x3-Dark.png"
+            : "CubeStep-3x3-Light.png";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(()=>{
+            URL.revokeObjectURL(url);
+        },10000);
+
+    },"image/png");
+}
+
+draw(false);
+
+</script>
+
+</body>
+</html>

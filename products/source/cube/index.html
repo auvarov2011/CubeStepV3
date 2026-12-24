@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<title>CubeStep — Кубик Рубика 3×3</title>
+
+<style>
+    
+:root {
+    --accent: #0071e3;
+    --dark: #15171c;
+    --muted: #536176;
+    --bluebg: #edf5ff;
+    --green: #117b45;
+    --greenbg: #eaf8f0;
+    --orange: #985400;
+    --orangebg: #fff5df;
+    --red: #b42332;
+    --redbg: #fff0f1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #dfe5ee;
+    color: var(--dark);
+    font-size: 12.2pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 16px;
+    text-align: center;
+    background: #10151dee;
+    color: white;
+    backdrop-filter: blur(20px);
+}
+
+button {
+    background: var(--accent);
+    border: 0;
+    color: white;
+    border-radius: 30px;
+    padding: 14px 26px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 15mm 16mm 13mm;
+    background: white;
+    box-shadow: 0 10px 40px #19304d18;
+    display: flex;
+    flex-direction: column;
+}
+
+header, footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 10pt;
+}
+
+header {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e3e9f0;
+    margin-bottom: 22px;
+}
+
+footer {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #e3e9f0;
+}
+
+.logo {
+    font-size: 19pt;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 30pt;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 17pt;
+    line-height: 1.2;
+    letter-spacing: -.4px;
+    margin: 20px 0 10px;
+}
+
+h3 {
+    font-size: 13pt;
+    margin-bottom: 5px;
+}
+
+p {
+    margin-bottom: 11px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+ul, ol {
+    padding-left: 24px;
+    margin-top: 8px;
+}
+
+.label {
+    color: var(--accent);
+    font-size: 10pt;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.lead {
+    font-size: 15pt;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.box {
+    border-radius: 17px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    background: var(--bluebg);
+    break-inside: avoid;
+}
+
+.box p:last-child {
+    margin-bottom: 0;
+}
+
+.box strong:first-child {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--accent);
+}
+
+.good {
+    background: var(--greenbg);
+}
+
+.good strong:first-child {
+    color: var(--green);
+}
+
+.warn {
+    background: var(--orangebg);
+}
+
+.warn strong:first-child {
+    color: var(--orange);
+}
+
+.error {
+    background: var(--redbg);
+}
+
+.error strong:first-child {
+    color: var(--red);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.card {
+    background: #f3f6fa;
+    padding: 14px;
+    border-radius: 17px;
+    text-align: center;
+    break-inside: avoid;
+}
+
+.card p {
+    font-size: 10.5pt;
+    color: var(--muted);
+    margin: 6px 0;
+}
+
+.card svg {
+    display: block;
+    width: 105px;
+    max-width: 100%;
+    margin: 8px auto 12px;
+}
+
+.card b {
+    display: block;
+    font-size: 12pt;
+}
+
+.formula {
+    font-size: 15pt;
+    font-weight: bold;
+    color: var(--accent);
+    letter-spacing: .5px;
+    margin: 10px 0;
+    break-inside: avoid;
+}
+
+.moves {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+    break-inside: avoid;
+}
+
+.move {
+    background: #f1f6fd;
+    padding: 11px 5px;
+    border-radius: 13px;
+    text-align: center;
+    min-height: 77px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.move small {
+    color: var(--accent);
+    display: block;
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+.move b {
+    display: block;
+    font-size: 11pt;
+}
+
+.move span {
+    display: block;
+    font-size: 10pt;
+    color: var(--muted);
+}
+
+.progress {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 19px;
+}
+
+.progress i {
+    height: 5px;
+    flex: 1;
+    background: #e7edf4;
+    border-radius: 5px;
+}
+
+.progress .filled {
+    background: var(--accent);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 11pt;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #edf5ff;
+    color: var(--accent);
+}
+
+tr {
+    break-inside: avoid;
+}
+
+.cover {
+    background:
+        radial-gradient(
+            circle at 80% 35%,
+            #cce7ff,
+            transparent 48%
+        ),
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #e9f2ff
+        );
+}
+
+.cover h1 {
+    font-size: 48pt;
+    letter-spacing: -3px;
+    margin: 35px 0 12px;
+}
+
+.cover .big {
+    color: var(--accent);
+}
+
+.cover-art {
+    width: 100%;
+    max-width: 400px;
+    margin: 26px auto;
+    display: block;
+}
+
+.pill {
+    display: inline-block;
+    background: #ffffffaa;
+    border: 1px solid white;
+    color: var(--accent);
+    font-size: 12pt;
+    font-weight: bold;
+    padding: 12px 18px;
+    border-radius: 30px;
+    margin: 4px;
+}
+
+.center {
+    text-align: center;
+}
+
+.small {
+    font-size: 10.5pt;
+    color: var(--muted);
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+}
+
+.checklist li::before {
+    content: "□";
+    color: var(--accent);
+    margin-right: 9px;
+    font-size: 15pt;
+}
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .toolbar {
+        display: none;
+    }
+
+    .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        min-height: 296mm;
+        break-after: page;
+    }
+
+    .page:last-child {
+        break-after: auto;
+    }
+
+    h1, h2, h3 {
+        break-after: avoid;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .page {
+        width: 100%;
+        min-height: auto;
+        margin: 12px auto;
+        padding: 24px;
+    }
+
+    .moves, .four {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .three {
+        grid-template-columns: 1fr;
+    }
+
+    .cover h1 {
+        font-size: 35pt;
+    }
+}
+/* ==========================================
+   CUBESTEP — PRINT OPTIMIZATION
+   Оптимизация учебника для печати A4
+   Версия 1.1
+========================================== */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background: white !important;
+        height: auto !important;
+    }
+
+    body {
+        font-size: 11.5pt !important;
+        line-height: 1.35 !important;
+
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #book {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+
+    .toolbar {
+        display: none !important;
+    }
+
+    .page {
+        box-sizing: border-box !important;
+
+        width: 210mm !important;
+        max-width: 210mm !important;
+
+        min-height: 295mm !important;
+        height: auto !important;
+
+        margin: 0 !important;
+
+        padding: 10mm 13mm 9mm !important;
+
+        background: white !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+
+        break-after: page !important;
+        page-break-after: always !important;
+
+        font-size: 11.5pt !important;
+        line-height: 1.35 !important;
+
+        overflow: visible !important;
+    }
+
+    .page:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+
+    .page:not(.cover) h1 {
+        font-size: 27pt !important;
+        line-height: 1.1 !important;
+        margin-bottom: 4mm !important;
+    }
+
+    .page:not(.cover) h2 {
+        font-size: 24pt !important;
+        line-height: 1.12 !important;
+        margin-top: 3mm !important;
+        margin-bottom: 3mm !important;
+    }
+
+    .page:not(.cover) h3 {
+        font-size: 15pt !important;
+        line-height: 1.2 !important;
+        margin-top: 2.5mm !important;
+        margin-bottom: 2mm !important;
+    }
+
+    .page p {
+        line-height: 1.35 !important;
+        margin-top: 1.5mm !important;
+        margin-bottom: 2.5mm !important;
+    }
+
+    .page .lead {
+        font-size: 13.5pt !important;
+        line-height: 1.35 !important;
+        margin-bottom: 4mm !important;
+    }
+
+    .page ul,
+    .page ol {
+        margin-top: 2mm !important;
+        margin-bottom: 3mm !important;
+    }
+
+    .page li {
+        margin-top: 1mm !important;
+        margin-bottom: 1mm !important;
+        line-height: 1.3 !important;
+    }
+
+    .page .box {
+        padding: 3.5mm 4mm !important;
+        margin-top: 3mm !important;
+        margin-bottom: 3mm !important;
+    }
+
+    .page .card {
+        padding: 3mm !important;
+    }
+
+    .page .formula {
+        padding: 3mm 4mm !important;
+        margin-top: 3mm !important;
+        margin-bottom: 3mm !important;
+    }
+
+    .page .grid,
+    .page .cards,
+    .page .moves {
+        gap: 3mm !important;
+        margin-top: 3mm !important;
+        margin-bottom: 3mm !important;
+    }
+
+    .page table {
+        margin-top: 3mm !important;
+        margin-bottom: 3mm !important;
+        font-size: 10.8pt !important;
+    }
+
+    .page td,
+    .page th {
+        padding: 2.4mm 3mm !important;
+        line-height: 1.25 !important;
+    }
+
+    .page svg,
+    .page img {
+        max-width: 100% !important;
+    }
+
+    .page header {
+        margin-bottom: 4mm !important;
+    }
+
+    .page footer {
+        padding-top: 3mm !important;
+    }
+
+    .page .box,
+    .page .card,
+    .page .formula,
+    .page tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .page p {
+        orphans: 2;
+        widows: 2;
+    }
+
+}
+</style>
+</head>
+<!-- CubeStep Automatic PDF Layout v1.2 -->
+
+<style>
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .toolbar,
+    .print-diagnostics {
+        display: none !important;
+    }
+
+    #book {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        max-width: none !important;
+    }
+
+    .pdf-sheet {
+        display: block !important;
+        position: relative !important;
+
+        width: 210mm !important;
+        height: 296mm !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        border: none !important;
+        box-shadow: none !important;
+
+        break-after: page !important;
+        page-break-after: always !important;
+
+        break-inside: avoid !important;
+
+        background: white !important;
+        overflow: visible !important;
+    }
+
+    .pdf-sheet:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+
+    .pdf-sheet > .page {
+        position: absolute !important;
+
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 210mm !important;
+        max-width: none !important;
+
+        height: auto !important;
+        min-height: 295mm !important;
+
+        box-sizing: border-box !important;
+
+        margin: 0 !important;
+
+        transform-origin: top left !important;
+
+        break-before: auto !important;
+        break-after: auto !important;
+        break-inside: auto !important;
+
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+        page-break-inside: auto !important;
+
+        box-shadow: none !important;
+        border-radius: 0 !important;
+
+        overflow: visible !important;
+    }
+
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    let prepared = false;
+
+    function preparePDF() {
+
+        if (prepared) return;
+
+        const pages = Array.from(
+            document.querySelectorAll("#book .page")
+        );
+
+        if (!pages.length) return;
+
+        prepared = true;
+
+        const ruler = document.createElement("div");
+
+        ruler.style.cssText = `
+            position:absolute;
+            visibility:hidden;
+            width:210mm;
+            height:295mm;
+            pointer-events:none;
+        `;
+
+        document.body.appendChild(ruler);
+
+        const targetHeight =
+            ruler.getBoundingClientRect().height;
+
+        const targetWidth =
+            ruler.getBoundingClientRect().width;
+
+        ruler.remove();
+
+        pages.forEach((page, index) => {
+
+            const sheet = document.createElement("div");
+
+            sheet.className = "pdf-sheet";
+
+            page.parentNode.insertBefore(sheet, page);
+
+            sheet.appendChild(page);
+
+            page.style.setProperty(
+                "transform",
+                "none",
+                "important"
+            );
+
+            const realHeight = Math.max(
+                page.scrollHeight,
+                page.getBoundingClientRect().height
+            );
+
+            const realWidth = Math.max(
+                page.scrollWidth,
+                page.getBoundingClientRect().width
+            );
+
+            let scale = Math.min(
+                1,
+                targetHeight / realHeight,
+                targetWidth / realWidth
+            );
+
+            if (scale < 1) {
+                scale *= 0.995;
+            }
+
+            const offsetX =
+                (targetWidth - realWidth * scale) / 2;
+
+            page.style.setProperty(
+                "transform",
+                `translateX(${offsetX}px) scale(${scale})`,
+                "important"
+            );
+
+            console.log(
+                "CubeStep | Страница " +
+                (index + 1) +
+                " | Масштаб: " +
+                (scale * 100).toFixed(1) +
+                "%"
+            );
+
+        });
+
+    }
+
+    function restorePDF() {
+
+        document.querySelectorAll(".pdf-sheet")
+            .forEach(sheet => {
+
+                const page = sheet.querySelector(".page");
+
+                if (!page) return;
+
+                page.style.removeProperty("transform");
+
+                sheet.parentNode.insertBefore(page, sheet);
+
+                sheet.remove();
+
+            });
+
+        prepared = false;
+
+    }
+
+    window.addEventListener(
+        "beforeprint",
+        preparePDF
+    );
+
+    window.addEventListener(
+        "afterprint",
+        restorePDF
+    );
+
+})();
+
+</script>
+<body>
+
+<div class="toolbar">
+    <button onclick="window.print()">
+        Сохранить учебник в PDF
+    </button>
+</div>
+
+<main id="book"></main>
+
+<script>
+
+const book = document.getElementById("book");
+
+const colors = {
+    x: "#cbd5e1",
+    w: "#ffffff",
+    y: "#ffda25",
+    g: "#20bc77",
+    b: "#2377ec",
+    r: "#f34450",
+    o: "#ff8b24",
+    a: "#55baff"
+};
+
+function face(pattern, arrow = "") {
+    let svg = `
+    <svg viewBox="0 0 120 120"
+        xmlns="http://www.w3.org/2000/svg">
+    <rect x="2" y="2" width="116" height="116"
+        rx="10" fill="#182438"/>`;
+
+    for (let i = 0; i < 9; i++) {
+        const x = 6 + (i % 3) * 37;
+        const y = 6 + Math.floor(i / 3) * 37;
+
+        svg += `
+        <rect x="${x}" y="${y}"
+            width="34" height="34" rx="5"
+            fill="${colors[pattern[i]] || colors.x}"/>`;
+    }
+
+    const arrows = {
+        R: "M97 101 L97 18 M86 31 L97 18 L108 31",
+        Ri: "M97 18 L97 101 M86 88 L97 101 L108 88",
+        U: "M101 23 L18 23 M31 12 L18 23 L31 34",
+        Ui: "M18 23 L101 23 M88 12 L101 23 L88 34",
+        L: "M23 18 L23 101 M12 88 L23 101 L34 88",
+        Li: "M23 101 L23 18 M12 31 L23 18 L34 31",
+        D: "M18 97 L101 97 M88 86 L101 97 L88 108",
+        Di: "M101 97 L18 97 M31 86 L18 97 L31 108",
+        F: "M32 77 A34 34 0 1 1 92 70 M80 59 L92 70 L104 56",
+        Fi: "M88 77 A34 34 0 1 0 28 70 M16 56 L28 70 L40 59"
+    };
+
+    if (arrows[arrow]) {
+        svg += `
+        <path d="${arrows[arrow]}"
+            stroke="#10264b"
+            stroke-width="5"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>`;
+    }
+
+    return svg + "</svg>";
+}
+
+function card(pattern, title, description, arrow = "") {
+    return `
+    <div class="card">
+        ${face(pattern, arrow)}
+        <b>${title}</b>
+        <p>${description}</p>
+    </div>`;
+}
+
+function box(title, text, type = "") {
+    return `
+    <div class="box ${type}">
+        <strong>${title}</strong>
+        <p>${text}</p>
+    </div>`;
+}
+
+function good(text) {
+    return box("✓ Проверь себя", text, "good");
+}
+
+function warn(text) {
+    return box("Обрати внимание", text, "warn");
+}
+
+function error(text) {
+    return box("Частая ошибка", text, "error");
+}
+
+function formula(text) {
+    return `<div class="formula">${text}</div>`;
+}
+
+function progress(step) {
+    return `
+    <div class="progress">
+        ${Array.from({length: 7}, (_, i) =>
+            `<i class="${i < step ? "filled" : ""}"></i>`
+        ).join("")}
+    </div>`;
+}
+
+const dictionary = {
+    "R": ["Правую", "вверх ↑"],
+    "R'": ["Правую", "вниз ↓"],
+    "U": ["Верхнюю", "влево ←"],
+    "U'": ["Верхнюю", "вправо →"],
+    "U2": ["Верхнюю", "дважды влево"],
+    "L": ["Левую", "вниз ↓"],
+    "L'": ["Левую", "вверх ↑"],
+    "F": ["Переднюю", "по часовой ↻"],
+    "F'": ["Переднюю", "обратно ↺"],
+    "F2": ["Переднюю", "два шага ↻"],
+    "D": ["Нижнюю", "вправо →"],
+    "D'": ["Нижнюю", "влево ←"]
+};
+
+function moves(sequence) {
+    return `
+    <div class="moves">
+        ${sequence.split(" ").map((move, index) => {
+            const data = dictionary[move];
+
+            return `
+            <div class="move">
+                <small>${index + 1} · ${move}</small>
+                <b>${data[0]}</b>
+                <span>${data[1]}</span>
+            </div>`;
+        }).join("")}
+    </div>`;
+}
+
+function page(label, title, content, step = 0) {
+    const number = book.children.length + 1;
+
+    book.insertAdjacentHTML("beforeend", `
+    <section class="page">
+        <header>
+            <div class="logo">CubeStep<span>.</span></div>
+            <div>КУБИК РУБИКА 3×3</div>
+        </header>
+
+        ${step ? progress(step) : ""}
+
+        <div class="label">${label}</div>
+        <h1>${title}</h1>
+
+        <div>${content}</div>
+
+        <footer>
+            <span>CubeStep. Собери. Пойми. Повтори.</span>
+            <span>${String(number).padStart(2, "0")}</span>
+        </footer>
+    </section>
+    `);
+}
+
+function cubeArt() {
+    function side(a, b, d, color) {
+        const ux = (b[0] - a[0]) / 3;
+        const uy = (b[1] - a[1]) / 3;
+        const vx = (d[0] - a[0]) / 3;
+        const vy = (d[1] - a[1]) / 3;
+
+        let output = `
+        <g transform="matrix(
+            ${ux} ${uy}
+            ${vx} ${vy}
+            ${a[0]} ${a[1]}
+        )">
+        <rect x="0" y="0" width="3" height="3"
+            fill="#142139"/>`;
+
+        for (let y = 0; y < 3; y++) {
+            for (let x = 0; x < 3; x++) {
+                output += `
+                <rect x="${x + .045}" y="${y + .045}"
+                    width=".91" height=".91"
+                    rx=".09" fill="${color}"/>`;
+            }
+        }
+
+        return output + "</g>";
+    }
+
+    return `
+    <svg class="cover-art"
+        viewBox="0 0 400 360"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <ellipse cx="200" cy="319"
+            rx="123" ry="17"
+            fill="#93b5df" opacity=".28"/>
+
+        ${side(
+            [200,25], [350,100], [50,100],
+            "#ffda25"
+        )}
+
+        ${side(
+            [50,100], [200,175], [50,250],
+            "#18ba74"
+        )}
+
+        ${side(
+            [200,175], [350,100], [200,325],
+            "#ff8326"
+        )}
+    </svg>`;
+}
+
+const P = "R U R' U'";
+const LEFT = "L' U' L U";
+const FISH = "R U R' U R U2 R'";
+const CORNERS = "U R U' L' U R' U' L";
+
+book.innerHTML = `
+<section class="page cover">
+
+    <div class="logo">CubeStep<span>.</span></div>
+
+    <div style="margin-top:32px"
+         class="label">Пошаговое обучение с нуля</div>
+
+    <h1>Собери свой<br>
+        <span class="big">первый кубик.</span>
+    </h1>
+
+    <p class="lead">
+        Кубик Рубика 3×3.<br>
+        Понятные движения вместо сложных объяснений.
+    </p>
+
+    ${cubeArt()}
+
+    <div class="center">
+        <span class="pill">7 этапов</span>
+        <span class="pill">Для начинающих</span>
+        <span class="pill">Со шпаргалкой</span>
+    </div>
+
+    <div style="margin-top:auto">
+        <h2>Собери. Пойми. Повтори.</h2>
+        <p class="small">
+            CubeStep · Учебное издание · 1.0
+        </p>
+    </div>
+
+</section>
+`;
+
+page(
+    "Быстрый старт",
+    "Начнём с самого простого.",
+    `
+    <p class="lead">
+        Не пытайся сразу собрать весь кубик.
+        Сначала научимся находить нужные детали.
+    </p>
+
+    <div class="grid three">
+
+        ${card(
+            "xxxxgxxxx",
+            "Центр",
+            "Один цвет. Находится посередине."
+        )}
+
+        ${card(
+            "xgxgxgxgx",
+            "Рёбра",
+            "Два цвета. Между уголками."
+        )}
+
+        ${card(
+            "gxgxxxgxg",
+            "Углы",
+            "Три цвета. По углам кубика."
+        )}
+
+    </div>
+
+    <p>
+        На схемах выделенные детали показаны
+        на одной стороне кубика. Посмотри на них
+        сбоку — у рёбер и углов есть другие цвета.
+    </p>
+
+    <h2>Как узнать, куда должна встать деталь?</h2>
+
+    <p>
+        Посмотри на её цвета. Бело-зелёное ребро
+        должно оказаться между белым и зелёным центрами.
+    </p>
+
+    <p>
+        Угол с белым, зелёным и оранжевым цветами —
+        между центрами этих трёх цветов.
+    </p>
+
+    ${box(
+        "Главное правило",
+        "Мы собираем не отдельные стороны, а детали. " +
+        "Цвета каждой детали должны совпасть с центрами."
+    )}
+
+    <h2>Небольшое задание</h2>
+
+    <ul class="checklist">
+        <li>Найди жёлтый центр.</li>
+        <li>Найди ребро с белым цветом.</li>
+        <li>Найди угол с белым цветом.</li>
+        <li>Посчитай цвета на каждой из этих деталей.</li>
+    </ul>
+
+    ${good(
+        "Ты отличаешь центр от ребра и угла. " +
+        "Этого достаточно, чтобы начать."
+    )}
+    `
+);
+
+page(
+    "Подготовка",
+    "Как держать кубик?",
+    `
+    <p>
+        Возьми кубик двумя руками. Найди жёлтый центр
+        и поверни кубик так, чтобы он смотрел вверх.
+    </p>
+
+    <div class="grid three">
+
+        ${card(
+            "xxxxyxxxx",
+            "Верх",
+            "Жёлтый центр"
+        )}
+
+        ${card(
+            "xxxxgxxxx",
+            "Перед",
+            "Сторона перед тобой"
+        )}
+
+        ${card(
+            "xxxxwxxxx",
+            "Низ",
+            "Белый центр"
+        )}
+
+    </div>
+
+    ${box(
+        "Запомни положение",
+        "С первого по шестой этап жёлтый центр смотрит " +
+        "вверх, белый — вниз. На последнем этапе " +
+        "мы один раз перевернём кубик."
+    )}
+
+    <h2>Что такое один шаг?</h2>
+
+    <p>
+        Медленно поверни одну сторону кубика.
+        Когда все квадратики снова ровно совместятся,
+        остановись. Это один шаг.
+    </p>
+
+    <h2>Что такое два шага?</h2>
+
+    <p>
+        Сделай одно и то же движение два раза подряд.
+    </p>
+
+    <h2>Что означает серый цвет?</h2>
+
+    <p>
+        Серые квадратики на наших схемах могут быть
+        любого цвета. Сейчас их учитывать не нужно.
+    </p>
+
+    ${warn(
+        "Поворот отдельного слоя и поворот всего кубика " +
+        "в руках — разные действия. Мы всегда будем " +
+        "отдельно указывать, когда нужно повернуть кубик целиком."
+    )}
+
+    <p class="small">
+        Если у тебя нестандартная раскраска, выбери
+        основной цвет вместо белого, а противоположный
+        ему цвет используй вместо жёлтого.
+    </p>
+    `
+);
+
+page(
+    "Первые движения",
+    "Четыре главных движения.",
+    `
+    <p>
+        Все четыре картинки показывают кубик спереди.
+        Голубым выделен слой, который нужно повернуть.
+    </p>
+
+    <div class="grid">
+
+        ${card(
+            "xxaxxaxxa",
+            "1. Правую вверх",
+            "Подними правый столбец. R",
+            "R"
+        )}
+
+        ${card(
+            "aaaxxxxxx",
+            "2. Верхнюю влево",
+            "Сдвинь верхний ряд влево. U",
+            "U"
+        )}
+
+        ${card(
+            "xxaxxaxxa",
+            "3. Правую вниз",
+            "Опусти правый столбец. R′",
+            "Ri"
+        )}
+
+        ${card(
+            "aaaxxxxxx",
+            "4. Верхнюю вправо",
+            "Сдвинь верхний ряд вправо. U′",
+            "Ui"
+        )}
+
+    </div>
+
+    <h2>Это называется пиф-паф</h2>
+
+    ${formula(P)}
+
+    <p>
+        Проговори вслух: вверх — влево —
+        вниз — вправо.
+    </p>
+
+    ${box(
+        "Попробуй прямо сейчас",
+        "Сфотографируй кубик. Выполни четыре движения " +
+        "шесть раз подряд, не меняя положение кубика в руках."
+    )}
+
+    ${good(
+        "Кубик должен вернуться в то же состояние, " +
+        "с которого ты начал. Если он был перемешан, " +
+        "он снова станет точно так же перемешан."
+    )}
+    `
+);
+
+page(
+    "Дополнительные движения",
+    "Остальные повороты.",
+    `
+    <div class="grid three">
+
+        ${card(
+            "axxaxxaxx",
+            "Левую вверх",
+            "L′",
+            "Li"
+        )}
+
+        ${card(
+            "axxaxxaxx",
+            "Левую вниз",
+            "L",
+            "L"
+        )}
+
+        ${card(
+            "aaaaa"+ "aaaa",
+            "Переднюю вправо",
+            "Как стрелки часов. F",
+            "F"
+        )}
+
+        ${card(
+            "aaaaaaaaa",
+            "Переднюю обратно",
+            "Против стрелок часов. F′",
+            "Fi"
+        )}
+
+        ${card(
+            "xxxxxxaaa",
+            "Нижнюю вправо",
+            "D",
+            "D"
+        )}
+
+        ${card(
+            "xxxxxxaaa",
+            "Нижнюю влево",
+            "D′",
+            "Di"
+        )}
+
+    </div>
+
+    <h2>Левый пиф-паф</h2>
+
+    ${moves(LEFT)}
+
+    ${formula(LEFT)}
+
+    <p>
+        Это знакомая комбинация, но выполненная
+        зеркально, с левой стороны.
+    </p>
+
+    ${box(
+        "Буквы необязательно запоминать сразу",
+        "У каждой основной формулы будут подсказки " +
+        "обычными словами. Буквы пригодятся тебе позже."
+    )}
+
+    ${warn(
+        "Переднюю сторону поворачивай так, будто " +
+        "перед тобой циферблат часов. При движении F " +
+        "верх передней стороны уходит вправо."
+    )}
+    `
+);
+
+page(
+    "Карта обучения",
+    "Семь этапов до результата.",
+    `
+    <p class="lead">
+        Проходи этапы по очереди. После каждого
+        проверяй, что получилось.
+    </p>
+
+    <table>
+        <tr>
+            <th>№</th>
+            <th>Этап</th>
+            <th>Результат</th>
+        </tr>
+        <tr>
+            <td>01</td>
+            <td>Белый крест</td>
+            <td>Четыре ребра на своих местах.</td>
+        </tr>
+        <tr>
+            <td>02</td>
+            <td>Белые углы</td>
+            <td>Первый слой полностью собран.</td>
+        </tr>
+        <tr>
+            <td>03</td>
+            <td>Второй слой</td>
+            <td>Два нижних ряда собраны.</td>
+        </tr>
+        <tr>
+            <td>04</td>
+            <td>Жёлтый крест</td>
+            <td>Жёлтые рёбра смотрят вверх.</td>
+        </tr>
+        <tr>
+            <td>05</td>
+            <td>Рёбра на места</td>
+            <td>Боковые цвета совпадают.</td>
+        </tr>
+        <tr>
+            <td>06</td>
+            <td>Углы на места</td>
+            <td>Все детали находятся там, где нужно.</td>
+        </tr>
+        <tr>
+            <td>07</td>
+            <td>Последний поворот</td>
+            <td>Кубик собран.</td>
+        </tr>
+    </table>
+
+    <div class="grid three">
+
+        ${card(
+            "xwxwwwxwx",
+            "Сначала",
+            "Белый крест снизу"
+        )}
+
+        ${card(
+            "xxxgggggg",
+            "Затем",
+            "Два готовых слоя"
+        )}
+
+        ${card(
+            "ggggggggg",
+            "В конце",
+            "Все стороны одного цвета"
+        )}
+
+    </div>
+
+    ${warn(
+        "Не нужно учить всё за один раз. Закончи один " +
+        "этап, проверь результат и только потом переходи дальше."
+    )}
+    `
+);
+
+page(
+    "Этап 01 / 07",
+    "Собираем ромашку.",
+    `
+    <p>
+        Держи кубик жёлтым центром вверх.
+        Найди четыре ребра с белым цветом.
+    </p>
+
+    <div class="grid">
+
+        ${card(
+            "xxxxyxxxx",
+            "С чего начинаем",
+            "Смотрим сверху"
+        )}
+
+        ${card(
+            "xwxwywxwx",
+            "Что нужно получить",
+            "Четыре белых лепестка"
+        )}
+
+    </div>
+
+    <h2>Первый случай. Белый квадратик сбоку</h2>
+
+    <p>
+        Найди белое ребро в среднем слое.
+        Поверни весь кубик так, чтобы белый
+        квадратик смотрел на тебя.
+    </p>
+
+    <div class="grid">
+
+        ${card(
+            "xxxxgwxxx",
+            "Справа от центра",
+            "Правую сторону вверх. R"
+        )}
+
+        ${card(
+            "xxxwgxxxx",
+            "Слева от центра",
+            "Левую сторону вверх. L′"
+        )}
+
+    </div>
+
+    ${warn(
+        "Перед подъёмом проверь место наверху. " +
+        "Если справа или слева уже есть белый лепесток, " +
+        "поверни верхний слой и освободи нужное место."
+    )}
+
+    ${good(
+        "Белый квадратик оказался рядом с жёлтым центром. " +
+        "Если все четыре лепестка уже на месте, " +
+        "переходи к белому кресту."
+    )}
+    `,
+    1
+);
+
+page(
+    "Этап 01 / 07",
+    "Где остальные лепестки?",
+    `
+    <h2>Белая наклейка смотрит вниз</h2>
+
+    <p>
+        Поверни кубик целиком вокруг вертикальной оси,
+        чтобы нужное ребро находилось спереди снизу.
+        Освободи место спереди наверху.
+    </p>
+
+    ${moves("F2")}
+
+    <p>
+        Поверни переднюю сторону два раза.
+        Белая наклейка окажется сверху.
+    </p>
+
+    <h2>Белая наклейка спереди снизу</h2>
+
+    <p>
+        Сначала освободи переднее верхнее место.
+        Поверни переднюю сторону против стрелок часов.
+        Ребро окажется в среднем слое справа.
+    </p>
+
+    ${formula("F′ → проверить место → R")}
+
+    <p>
+        Если правое верхнее место занято лепестком,
+        освободи его верхним слоем.
+        Затем подними правую сторону.
+    </p>
+
+    <h2>Белая наклейка спереди сверху</h2>
+
+    <p>
+        Поверни переднюю сторону по стрелкам часов.
+        Белое ребро окажется справа в среднем слое.
+    </p>
+
+    ${formula("F → проверить место → R")}
+
+    <p>
+        Освободи правое верхнее место при необходимости
+        и подними правую сторону.
+    </p>
+
+    ${box(
+        "Не пытайся сохранить случайные совпадения",
+        "Сейчас важны только четыре белых лепестка. " +
+        "Другие цвета и углы пока могут находиться где угодно."
+    )}
+
+    ${good(
+        "Сверху четыре белых ребра вокруг жёлтого центра."
+    )}
+    `,
+    1
+);
+
+page(
+    "Этап 01 / 07",
+    "Из ромашки в белый крест.",
+    `
+    <p>
+        У каждого белого лепестка есть второй цвет.
+        Именно он подскажет место детали.
+    </p>
+
+    <div class="grid">
+
+        ${card(
+            "xgx xgxxxx".replace(/ /g,""),
+            "До поворота",
+            "Зелёное ребро над зелёным центром"
+        )}
+
+        ${card(
+            "xxxxgxxgx",
+            "После поворота",
+            "Зелёное ребро под центром"
+        )}
+
+    </div>
+
+    <ol>
+        <li>Выбери любой белый лепесток.</li>
+        <li>Посмотри на его боковой цвет.</li>
+        <li>
+            Поворачивай верхний слой, пока этот цвет
+            не окажется над центром такого же цвета.
+        </li>
+        <li>
+            Поверни кубик целиком этой стороной к себе.
+        </li>
+        <li>
+            Поверни переднюю сторону два раза.
+        </li>
+        <li>Повтори для оставшихся лепестков.</li>
+    </ol>
+
+    <div class="grid">
+
+        ${card(
+            "xwxwwwxwx",
+            "Белый крест",
+            "Вид снизу"
+        )}
+
+        ${card(
+            "xxxxrxxrx",
+            "Совпадение цветов",
+            "Пример красной стороны"
+        )}
+
+    </div>
+
+    ${good(
+        "Снизу получился белый крест. " +
+        "На всех четырёх боковых сторонах нижний " +
+        "средний квадратик совпадает с центром."
+    )}
+
+    ${error(
+        "Если белый крест есть, но цвета сбоку не совпадают, " +
+        "подними неправильно установленные рёбра обратно " +
+        "двумя поворотами соответствующих сторон и повтори."
+    )}
+    `,
+    1
+);
+
+page(
+    "Этап 02 / 07",
+    "Собираем белые углы.",
+    `
+    <p>
+        Белый крест остаётся снизу. Найди наверху
+        угол с белым цветом.
+    </p>
+
+    <h2>Определяем место уголка</h2>
+
+    <p>
+        Например, на нашем углу есть белый,
+        зелёный и оранжевый цвета.
+    </p>
+
+    <ol>
+        <li>Найди зелёный и оранжевый центры.</li>
+        <li>
+            Поверни весь кубик так, чтобы один из них
+            смотрел на тебя, второй находился справа.
+        </li>
+        <li>
+            Верхним слоем подведи нужный угол
+            прямо над его местом.
+        </li>
+    </ol>
+
+    <div class="grid">
+
+        ${card(
+            "xxaxgxxxx",
+            "Где угол сейчас",
+            "Спереди справа сверху"
+        )}
+
+        ${card(
+            "xxxxgxxxa",
+            "Куда он должен попасть",
+            "Спереди справа снизу"
+        )}
+
+    </div>
+
+    <h2>Вспоминаем пиф-паф</h2>
+
+    ${moves(P)}
+
+    ${box(
+        "Не меняй положение кубика",
+        "Пока устанавливаешь один угол, передняя " +
+        "сторона должна оставаться передней."
+    )}
+
+    ${warn(
+        "Подводи угол над его местом по двум дополнительным " +
+        "цветам, а не только по наличию белой наклейки."
+    )}
+    `,
+    2
+);
+
+page(
+    "Этап 02 / 07",
+    "Сколько раз повторять?",
+    `
+    <p>
+        Найди положение белой наклейки на выбранном углу.
+        Выполняй только полные пиф-пафы.
+    </p>
+
+    <table>
+        <tr>
+            <th>Где находится угол</th>
+            <th>Куда смотрит белый</th>
+            <th>Повторов</th>
+        </tr>
+
+        <tr>
+            <td>Сверху над местом</td>
+            <td>Вправо</td>
+            <td><b>1</b></td>
+        </tr>
+
+        <tr>
+            <td>Сверху над местом</td>
+            <td>Вверх</td>
+            <td><b>3</b></td>
+        </tr>
+
+        <tr>
+            <td>Сверху над местом</td>
+            <td>На тебя</td>
+            <td><b>5</b></td>
+        </tr>
+
+        <tr>
+            <td>Внизу на своём месте</td>
+            <td>Вправо</td>
+            <td><b>2</b></td>
+        </tr>
+
+        <tr>
+            <td>Внизу на своём месте</td>
+            <td>На тебя</td>
+            <td><b>4</b></td>
+        </tr>
+    </table>
+
+    ${formula(P)}
+
+    <h2>Если угол находится на чужом месте</h2>
+
+    <p>
+        Поставь неправильный угол спереди справа снизу.
+        Сделай один пиф-паф. Угол выйдет наверх.
+        Найди его настоящее место и установи заново.
+    </p>
+
+    <div class="grid">
+
+        ${card(
+            "wwwwwwwww",
+            "Вид снизу",
+            "Вся сторона белая"
+        )}
+
+        ${card(
+            "xxxxgxggg",
+            "Вид спереди",
+            "Нижний ряд совпадает с центром"
+        )}
+
+    </div>
+
+    ${good(
+        "Белая сторона собрана, а нижние ряды всех " +
+        "четырёх боковых сторон совпадают со своими центрами."
+    )}
+    `,
+    2
+);
+
+page(
+    "Этап 03 / 07",
+    "Собираем второй слой.",
+    `
+    <p>
+        Нам нужны четыре ребра без жёлтого цвета.
+        Начни с любого такого ребра в верхнем слое.
+    </p>
+
+    <ol>
+        <li>Посмотри на оба цвета ребра.</li>
+        <li>Убедись, что среди них нет жёлтого.</li>
+        <li>
+            Вращай верхний слой, пока боковой цвет
+            ребра не совпадёт с центром под ним.
+        </li>
+        <li>Поверни весь кубик этой стороной к себе.</li>
+        <li>Посмотри на цвет ребра сверху.</li>
+    </ol>
+
+    <div class="grid">
+
+        ${card(
+            "xgxxgxggg",
+            "Передняя сторона",
+            "Ребро совпало с центром"
+        )}
+
+        ${card(
+            "xxxgggggg",
+            "Результат этапа",
+            "Два готовых нижних ряда"
+        )}
+
+    </div>
+
+    ${box(
+        "Как выбрать направление?",
+        "Если верхний цвет ребра совпадает с правым " +
+        "центром — отправляем ребро вправо. Если с левым " +
+        "центром — отправляем влево."
+    )}
+
+    <h2>Пример</h2>
+
+    <p>
+        Спереди зелёный центр. На выбранном ребре
+        зелёный цвет смотрит на тебя, оранжевый — вверх.
+    </p>
+
+    <p>
+        Если оранжевый центр находится справа,
+        выбирай вставку вправо.
+    </p>
+
+    ${warn(
+        "На следующей странице используй только одну " +
+        "из двух комбинаций, подходящую твоему случаю."
+    )}
+    `,
+    3
+);
+
+page(
+    "Этап 03 / 07",
+    "Вправо или влево?",
+    `
+    <h2>Вставка вправо</h2>
+
+    <p>
+        Верхний цвет ребра совпадает с центром справа.
+        Не поворачивай весь кубик во время комбинации.
+    </p>
+
+    ${moves("U R U' R' U' F' U F")}
+
+    ${formula("U R U′ R′ U′ F′ U F")}
+
+    <h2>Вставка влево</h2>
+
+    <p>
+        Верхний цвет ребра совпадает с центром слева.
+    </p>
+
+    ${moves("U' L' U L U F U' F'")}
+
+    ${formula("U′ L′ U L U F U′ F′")}
+
+    ${box(
+        "Наверху остались только жёлтые рёбра?",
+        "Найди неправильное ребро среднего слоя. " +
+        "Поставь его спереди справа и выполни вставку " +
+        "вправо с любым верхним ребром. Нужное ребро " +
+        "выйдет наверх. Теперь установи его правильно."
+    )}
+
+    ${good(
+        "Белая сторона полностью собрана. На всех " +
+        "боковых сторонах два нижних ряда совпадают с центрами."
+    )}
+    `,
+    3
+);
+
+page(
+    "Этап 04 / 07",
+    "Собираем жёлтый крест.",
+    `
+    <p>
+        Посмотри на кубик сверху. Учитывай только
+        жёлтый центр и четыре ребра.
+        Цвет углов пока не важен.
+    </p>
+
+    <div class="grid four">
+
+        ${card(
+            "xxxxyxxxx",
+            "Точка",
+            "Нет жёлтых рёбер"
+        )}
+
+        ${card(
+            "xyxyyxxxx",
+            "Уголок",
+            "Сзади и слева"
+        )}
+
+        ${card(
+            "xxxyyyxxx",
+            "Линия",
+            "Слева и справа"
+        )}
+
+        ${card(
+            "xyxyyyxyx",
+            "Крест",
+            "Этап завершён"
+        )}
+
+    </div>
+
+    <h2>Основная комбинация</h2>
+
+    ${moves("F R U R' U' F'")}
+
+    ${formula("F → пиф-паф → F′")}
+
+    <h2>Как выбрать положение</h2>
+
+    <p>
+        <b>Линия.</b> Расположи её горизонтально.
+        Выполни комбинацию один раз.
+    </p>
+
+    <p>
+        <b>Уголок.</b> Расположи жёлтые рёбра сзади
+        и слева. Выполни комбинацию. Посмотри на новый
+        рисунок и действуй по нему.
+    </p>
+
+    <p>
+        <b>Точка.</b> Выполни комбинацию с любой
+        передней стороной. Снова посмотри на рисунок.
+    </p>
+
+    ${good(
+        "Четыре жёлтых ребра смотрят вверх. " +
+        "Боковые цвета пока могут не совпадать."
+    )}
+
+    ${warn(
+        "Вид сверху на схемах: нижний край картинки " +
+        "находится ближе к тебе, верхний — дальше от тебя."
+    )}
+    `,
+    4
+);
+
+page(
+    "Этап 05 / 07",
+    "Расставляем рёбра креста.",
+    `
+    <p>
+        Жёлтый крест уже есть. Теперь необходимо
+        совместить его боковые цвета с центрами.
+    </p>
+
+    <p>
+        Поворачивай только верхний слой.
+        Проверь все четыре его положения.
+        Найди положение с четырьмя или двумя совпадениями.
+    </p>
+
+    <h2>Если совпали все четыре</h2>
+
+    <p>Ничего делать не нужно. Переходи к этапу 6.</p>
+
+    <h2>Если совпали два соседних</h2>
+
+    <p>
+        Поверни кубик целиком так, чтобы
+        правильные рёбра оказались сзади и справа.
+    </p>
+
+    ${moves("R U R' U R U2 R' U")}
+
+    ${formula("R U R′ U R U2 R′ U")}
+
+    <h2>Если совпали два противоположных</h2>
+
+    <p>
+        Расположи правильные рёбра слева и справа.
+        Выполни следующую комбинацию:
+    </p>
+
+    ${moves("R U R' U R U2 R' U2")}
+
+    <p>
+        Теперь снова найди два соседних совпадения.
+        Поставь их сзади и справа и выполни
+        комбинацию для соседних рёбер.
+    </p>
+
+    ${good(
+        "Все четыре боковые наклейки жёлтого креста " +
+        "совпадают с соответствующими центрами."
+    )}
+    `,
+    5
+);
+
+page(
+    "Этап 06 / 07",
+    "Расставляем углы.",
+    `
+    <p>
+        Сейчас нам нужно поставить каждый угол
+        между центрами его цветов.
+    </p>
+
+    ${box(
+        "Важно",
+        "Жёлтая наклейка может смотреть вбок. " +
+        "На этом этапе мы проверяем только место детали."
+    )}
+
+    <h2>Как проверить угол?</h2>
+
+    <p>
+        Допустим, перед тобой зелёный центр,
+        справа оранжевый, сверху жёлтый.
+        Между ними должен находиться угол с этими
+        тремя цветами в любом порядке.
+    </p>
+
+    <h2>Если один угол уже на месте</h2>
+
+    <p>
+        Поверни кубик целиком, чтобы правильный угол
+        находился спереди справа сверху.
+    </p>
+
+    ${moves(CORNERS)}
+
+    ${formula(CORNERS)}
+
+    <p>
+        Проверь остальные углы. Если они ещё не
+        на местах, повтори комбинацию в том же положении.
+    </p>
+
+    <h2>Если правильных углов нет</h2>
+
+    <p>
+        Выполни комбинацию из любого положения,
+        сохраняя жёлтый центр сверху.
+        Снова найди правильный угол и поставь
+        его спереди справа сверху.
+    </p>
+
+    ${warn(
+        "Для выбора передней стороны поворачивай " +
+        "весь кубик, а не верхний слой отдельно."
+    )}
+
+    ${good(
+        "Все четыре угла находятся между центрами " +
+        "своих цветов. Как они повёрнуты, пока неважно."
+    )}
+    `,
+    6
+);
+
+page(
+    "Этап 07 / 07",
+    "Последний этап.",
+    `
+    <p class="lead">
+        Осталось развернуть жёлтые уголки.
+        Это самый важный момент всей сборки.
+    </p>
+
+    ${box(
+        "Переверни кубик один раз",
+        "Теперь белый центр находится сверху, " +
+        "а жёлтый — снизу."
+    )}
+
+    <div class="grid">
+
+        ${card(
+            "xxxxwxxxx",
+            "Верх",
+            "Белый центр"
+        )}
+
+        ${card(
+            "xxxxyxxxx",
+            "Низ",
+            "Жёлтый центр"
+        )}
+
+    </div>
+
+    <ol>
+        <li>
+            Найди снизу угол, жёлтая наклейка
+            которого смотрит вбок.
+        </li>
+        <li>
+            Нижним слоем подведи его в положение
+            спереди справа снизу.
+        </li>
+        <li>Сделай два полных пиф-пафа.</li>
+        <li>Посмотри, куда теперь смотрит жёлтый цвет.</li>
+        <li>
+            Если жёлтый ещё не смотрит вниз,
+            сделай ещё два полных пиф-пафа.
+        </li>
+    </ol>
+
+    ${moves(P)}
+
+    ${error(
+        "Не поворачивай кубик целиком между углами. " +
+        "Для перехода к следующему углу разрешено " +
+        "поворачивать только нижний слой."
+    )}
+    `,
+    7
+);
+
+page(
+    "Этап 07 / 07",
+    "Не останавливайся на середине.",
+    `
+    <h2>Сколько пиф-пафов выполнить?</h2>
+
+    <table>
+        <tr>
+            <th>Жёлтая наклейка</th>
+            <th>Действие</th>
+        </tr>
+        <tr>
+            <td>Смотрит вправо</td>
+            <td>Два пиф-пафа</td>
+        </tr>
+        <tr>
+            <td>Смотрит на тебя</td>
+            <td>Четыре пиф-пафа</td>
+        </tr>
+        <tr>
+            <td>Смотрит вниз</td>
+            <td>Угол уже готов</td>
+        </tr>
+    </table>
+
+    ${warn(
+        "Верхние слои могут временно перемешаться. " +
+        "Это нормально! Не пытайся отдельно " +
+        "исправлять белую сторону."
+    )}
+
+    <h2>Переходим к следующему углу</h2>
+
+    <p>
+        Как только жёлтая наклейка смотрит вниз,
+        поверни только нижний слой и подведи следующий
+        неправильный угол в то же рабочее положение.
+    </p>
+
+    <div class="grid">
+
+        ${card(
+            "xxxxxxaaa",
+            "Нижнюю вправо",
+            "D",
+            "D"
+        )}
+
+        ${card(
+            "xxxxxxaaa",
+            "Нижнюю влево",
+            "D′",
+            "Di"
+        )}
+
+    </div>
+
+    <p>
+        Когда все жёлтые наклейки будут направлены вниз,
+        доверни нижний слой до совпадения боковых цветов.
+    </p>
+
+    ${good(
+        "На каждой стороне все девять квадратиков " +
+        "одного цвета. Кубик собран!"
+    )}
+    `,
+    7
+);
+
+page(
+    "Диагностика",
+    "Если что-то не получается.",
+    `
+    <h2>Белая сторона собрана, но цвета сбоку разные</h2>
+
+    <p>
+        Проверь белый крест, затем углы.
+        Каждая деталь должна находиться между
+        центрами своих цветов.
+    </p>
+
+    <h2>После формулы разрушился предыдущий этап</h2>
+
+    <p>
+        Проверь направление последнего движения,
+        положение кубика и количество повторов.
+        Завершай каждую комбинацию полностью.
+    </p>
+
+    <h2>Во втором слое застряло неправильное ребро</h2>
+
+    <p>
+        Поставь его спереди справа и выполни
+        вставку вправо. Затем установи вышедшее
+        наверх ребро правильно.
+    </p>
+
+    <h2>На последнем этапе всё перемешалось</h2>
+
+    <p>
+        Если ты ещё не закончил поворачивать углы,
+        не пытайся исправлять остальные слои.
+        Закончи этап, сохраняя положение кубика.
+    </p>
+
+    ${box(
+        "Возможно ли неправильное положение деталей?",
+        "Один перевёрнутый элемент при полностью " +
+        "собранных остальных деталях или простая " +
+        "перестановка только двух деталей могут " +
+        "означать механическое нарушение сборки кубика.",
+        "warn"
+    )}
+
+    ${error(
+        "Не выворачивай уголки силой и не поддевай " +
+        "детали инструментами. Сначала перепроверь " +
+        "все этапы. Если проблема сохраняется, " +
+        "обратись к инструкции производителя или специалисту."
+    )}
+    `
+);
+
+page(
+    "Практика",
+    "Как научиться собирать быстрее?",
+    `
+    <p class="lead">
+        Сначала точность. Скорость придёт с практикой.
+    </p>
+
+    <h2>01. Не пытайся сразу поставить рекорд</h2>
+
+    <p>
+        Первые сборки выполняй медленно.
+        Твоя задача — понять, почему каждая
+        деталь занимает именно это место.
+    </p>
+
+    <h2>02. Проговаривай движения</h2>
+
+    <p>
+        Например: правую вверх, верхнюю влево,
+        правую вниз, верхнюю вправо.
+    </p>
+
+    <h2>03. Учись находить следующую деталь</h2>
+
+    <p>
+        Когда комбинация уже знакома, попробуй
+        замечать следующую нужную деталь заранее.
+    </p>
+
+    <h2>04. Тренируй проблемные этапы</h2>
+
+    <p>
+        Не обязательно каждый раз начинать с нуля.
+        Разбери по отдельности движения, в которых
+        чаще всего ошибаешься.
+    </p>
+
+    <h2>05. Веди собственную статистику</h2>
+
+    <p>
+        Сравнивай сегодняшний результат со вчерашним,
+        а не с результатами профессиональных спидкуберов.
+    </p>
+
+    ${box(
+        "Небольшой эксперимент",
+        "Собери кубик, отложи инструкцию и попробуй " +
+        "вспомнить первые два этапа самостоятельно. " +
+        "Если понадобится подсказка — это нормально."
+    )}
+
+    ${good(
+        "Главный результат — ты понимаешь, что " +
+        "делаешь, а не просто повторяешь движения."
+    )}
+    `
+);
+
+page(
+    "Трекер прогресса",
+    "Мои достижения.",
+    `
+    <ul class="checklist">
+        <li>Я понимаю устройство кубика.</li>
+        <li>Я отличаю рёбра от углов.</li>
+        <li>Я умею выполнять пиф-паф.</li>
+        <li>Я собрал белую ромашку.</li>
+        <li>Я собрал правильный белый крест.</li>
+        <li>Я собрал первый слой.</li>
+        <li>Я собрал второй слой.</li>
+        <li>Я собрал жёлтый крест.</li>
+        <li>Я расставил жёлтые рёбра.</li>
+        <li>Я расставил углы.</li>
+        <li>Я полностью собрал кубик.</li>
+        <li>Я собрал кубик без подсказок.</li>
+        <li>Я собрал кубик быстрее пяти минут.</li>
+        <li>Я собрал кубик быстрее двух минут.</li>
+        <li>Я собрал кубик быстрее минуты.</li>
+    </ul>
+
+    <h2>Мои результаты</h2>
+
+    <table>
+        <tr>
+            <th>Дата</th>
+            <th>Время</th>
+            <th>Что улучшить</th>
+        </tr>
+
+        ${Array.from({length: 6}, () => `
+            <tr>
+                <td>____________</td>
+                <td>____________</td>
+                <td>________________________</td>
+            </tr>
+        `).join("")}
+    </table>
+
+    ${box(
+        "Твой личный рекорд",
+        "Дата: ____________________ Время: ____________________"
+    )}
+    `
+);
+
+page(
+    "Шпаргалка",
+    "Вся сборка на одном листе.",
+    `
+    <p class="small">
+        Этапы 1–6: жёлтый центр сверху.
+        Этап 7: белый центр сверху.
+    </p>
+
+    <table>
+        <tr>
+            <th>Этап</th>
+            <th>Что делать</th>
+            <th>Комбинация</th>
+        </tr>
+
+        <tr>
+            <td>1. Крест</td>
+            <td>
+                Ромашка → совместить боковой цвет
+                с центром → опустить лепесток.
+            </td>
+            <td>F2</td>
+        </tr>
+
+        <tr>
+            <td>2. Углы</td>
+            <td>
+                Угол сверху над своим местом.
+                Белый вправо / вверх / на тебя.
+            </td>
+            <td>
+                (R U R′ U′)<br>
+                ×1 / ×3 / ×5
+            </td>
+        </tr>
+
+        <tr>
+            <td>3. Вправо</td>
+            <td>
+                Ребро без жёлтого.
+                Верхний цвет совпадает с правым центром.
+            </td>
+            <td>U R U′ R′<br>U′ F′ U F</td>
+        </tr>
+
+        <tr>
+            <td>3. Влево</td>
+            <td>
+                Верхний цвет совпадает с левым центром.
+            </td>
+            <td>U′ L′ U L<br>U F U′ F′</td>
+        </tr>
+
+        <tr>
+            <td>4. Крест</td>
+            <td>
+                Линия горизонтально.
+                Уголок сзади слева.
+                После комбинации проверить рисунок.
+            </td>
+            <td>F R U R′ U′ F′</td>
+        </tr>
+
+        <tr>
+            <td>5. Рёбра</td>
+            <td>
+                Два совпадения сзади и справа.
+                Для противоположных — сначала
+                вариант с U2 в конце.
+            </td>
+            <td>R U R′ U<br>R U2 R′ U</td>
+        </tr>
+
+        <tr>
+            <td>6. Углы</td>
+            <td>
+                Правильный угол спереди справа сверху.
+                Если нет — сначала выполнить один раз.
+            </td>
+            <td>U R U′ L′<br>U R′ U′ L</td>
+        </tr>
+
+        <tr>
+            <td>7. Финал</td>
+            <td>
+                Белый вверх. Рабочий угол снизу справа
+                спереди. Между углами только нижний слой.
+            </td>
+            <td>
+                (R U R′ U′)<br>×2 или ×4
+            </td>
+        </tr>
+    </table>
+
+    ${box(
+        "Пиф-паф",
+        "Правую вверх → верхнюю влево → " +
+        "правую вниз → верхнюю вправо."
+    )}
+
+    <p class="small">
+        R — правую вверх · R′ — вниз ·
+        U — верхнюю влево · U′ — вправо.<br>
+        L′ — левую вверх · L — вниз ·
+        F — переднюю по часовой · F′ — обратно.
+    </p>
+    `
+);
+
+</script>
+
+</body>
+</html>

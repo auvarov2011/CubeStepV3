@@ -1,0 +1,12 @@
+# системное
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# редакторы
+.vscode/
+.idea/
+
+# зависимости и логи
+node_modules/
+*.log

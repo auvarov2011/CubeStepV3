@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Головоломки с нуля — CubeStep</title>
+<meta name="description" content="Пошаговые инструкции по сборке головоломок. Обучение с нуля.">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/app.js"></script>
+<link rel="stylesheet" href="css/visual.css?v=31">
+<script defer src="js/models.js?v=31"></script>
+<script defer src="js/visual.js?v=31"></script>
+<link rel="stylesheet" href="css/ambient.css?v=34">
+<link rel="stylesheet" href="css/tools.css?v=34">
+<script defer src="js/ambient.js?v=34"></script>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html">
+    CubeStep<span>.</span>
+  </a>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog/index.html">Каталог</a>
+    <a href="timer/index.html">Таймер</a>
+    <a href="algorithms/index.html">Формулы</a>
+  </nav>
+
+  <button id="theme" aria-label="Переключить тему">
+    ◐
+  </button>
+</header>
+
+<main>
+<section class="hero">
+
+  <div class="hero-copy">
+    <div class="eyebrow">CUBESTEP · VISUAL LEARNING</div>
+
+    <h1>
+      Собери.<br>
+      Пойми.<br>
+      <span>Повтори.</span>
+    </h1>
+
+    <p>
+      Научись собирать головоломки с нуля.
+      Понятные объяснения и наглядные схемы.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button" href="catalog/index.html">
+        Открыть каталог →
+      </a>
+
+      <a class="ghost-button" href="timer/index.html">
+        Таймер сборки
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-symbol">3×3</div>
+  </div>
+
+</section>
+
+<section class="section" id="catalog">
+
+  <div class="eyebrow">ИНСТРУКЦИИ</div>
+
+  <h2>Выбери головоломку.</h2>
+
+  <div class="cards">
+    <article class="card"
+         data-model="cube3"
+         data-category="cube"
+         data-status="available"
+         data-search="Кубик Рубика 3&#215;3 3x3 3х3 3 на 3 кубик рубика классический"
+         style="--accent:#0071E3">
+
+  <a class="visual"
+     href="products/cube-3x3/index.html">
+    <span>3&#215;3</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 2/5
+    </div>
+
+    <h3>Кубик Рубика 3&#215;3</h3>
+
+    <p>С нуля до первой сборки.</p>
+
+    <a class="details"
+       href="products/cube-3x3/index.html">
+      Подробнее →
+    </a>
+
+    <div class="purchase">
+  <strong class="price">149 ₽</strong>
+  <a class="button checkout"
+     href="https://app.lava.top/products/0f6a4a39-3429-46dc-99e2-58b70ab56c14"
+     target="_blank"
+     rel="noopener noreferrer">
+     Перейти к оплате →
+  </a>
+</div>
+<p class="payment-note">
+  Разовая оплата через Lava · Автоматическая выдача PDF
+</p>
+
+  </div>
+</article><article class="card"
+         data-model="megaminx"
+         data-category="other"
+         data-status="coming"
+         data-search="Мегаминкс мегаминкс megaminx додекаэдр 12 граней"
+         style="--accent:#8953ED">
+
+  <a class="visual"
+     href="products/megaminx/index.html">
+    <span>Мегаминкс</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 4/5
+    </div>
+
+    <h3>Мегаминкс</h3>
+
+    <p>12 граней. Одна цель.</p>
+
+    <a class="details"
+       href="products/megaminx/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция готовится к выпуску</div>
+
+  </div>
+</article><article class="card"
+         data-model="cube2"
+         data-category="cube"
+         data-status="planned"
+         data-search="Кубик Рубика 2&#215;2 2x2 2х2 2 на 2 маленький карманный кубик"
+         style="--accent:#FF9500">
+
+  <a class="visual"
+     href="products/cube-2x2/index.html">
+    <span>2&#215;2</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 1/5
+    </div>
+
+    <h3>Кубик Рубика 2&#215;2</h3>
+
+    <p>Маленький кубик. Большое начало.</p>
+
+    <a class="details"
+       href="products/cube-2x2/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция запланирована</div>
+
+  </div>
+</article><article class="card"
+         data-model="pyraminx"
+         data-category="other"
+         data-status="planned"
+         data-search="Пираминкс пираминкс пирамидка треугольник пирамида pyraminx"
+         style="--accent:#18B978">
+
+  <a class="visual"
+     href="products/pyraminx/index.html">
+    <span>Пираминкс</span>
+  </a>
+
+  <div class="card-content">
+
+    <div class="meta">
+      PDF · Сложность 1/5
+    </div>
+
+    <h3>Пираминкс</h3>
+
+    <p>Открой для себя новую форму.</p>
+
+    <a class="details"
+       href="products/pyraminx/index.html">
+      Подробнее →
+    </a>
+
+    <div class="pending">Инструкция запланирована</div>
+
+  </div>
+</article>
+  </div>
+
+  <a class="details" href="catalog/index.html">
+    Посмотреть весь каталог →
+  </a>
+
+</section>
+
+<section class="section" id="tools">
+
+  <div class="eyebrow">БЕСПЛАТНО</div>
+
+  <h2>Инструменты, а не только магазин.</h2>
+
+  <p class="tool-lead">
+    Сайтом можно пользоваться и без покупки: замеряй время сборки,
+    тренируй формулы и держи прогресс под рукой.
+  </p>
+
+  <div class="tools-grid">
+
+    <a class="tools-card" href="timer/index.html" style="--accent:#0071e3">
+      <div class="tools-icon">◷</div>
+      <h3>Таймер спидкубера</h3>
+      <p>
+        Скрамблы для шести головоломок, инспекция, средние по WCA
+        и история попыток прямо в браузере.
+      </p>
+      <span class="tools-link">Открыть таймер →</span>
+    </a>
+
+    <a class="tools-card" href="algorithms/index.html" style="--accent:#8953ed">
+      <div class="tools-icon">R</div>
+      <h3>Шпаргалка формул</h3>
+      <p>
+        Нотация движений и формулы всех семи этапов сборки 3×3.
+        Нажми на алгоритм — и он уже в буфере обмена.
+      </p>
+      <span class="tools-link">Открыть шпаргалку →</span>
+    </a>
+
+    <a class="tools-card" href="catalog/index.html" style="--accent:#18b978">
+      <div class="tools-icon">▤</div>
+      <h3>Полные инструкции</h3>
+      <p>
+        Подробные PDF с картинками: каждый этап, частые ошибки
+        и проверка результата.
+      </p>
+      <span class="tools-link">Смотреть каталог →</span>
+    </a>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>Как получить инструкцию?</h2>
+
+  <div class="steps">
+
+    <article>
+      <strong>01</strong>
+      <h3>Выбери</h3>
+      <p>Найди подходящую головоломку.</p>
+    </article>
+
+    <article>
+      <strong>02</strong>
+      <h3>Оплати</h3>
+      <p>Разовая оплата через Lava.</p>
+    </article>
+
+    <article>
+      <strong>03</strong>
+      <h3>Скачай</h3>
+      <p>Получи PDF после подтверждения оплаты.</p>
+    </article>
+
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <strong>CubeStep.</strong>
+  <p>Собери. Пойми. Повтори.</p>
+  <p>Цифровые инструкции в формате PDF.</p>
+</footer>
+
+</body>
+</html>
