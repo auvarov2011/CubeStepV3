@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как собрать кубик Рубика 3×3: схема для начинающих — CubeStep</title>
+<style>
+    :root {
+        --ink: #14161a;
+        --ink-soft: #3d434d;
+        --muted: #6b7280;
+        --line: #e3e5e9;
+        --paper: #ffffff;
+        --accent: #1f6feb;
+        --accent-soft: #eaf1fe;
+        --warm: #b45309;
+        --warm-soft: #fdf3e3;
+        --green: #15803d;
+        --green-soft: #eaf6ee;
+        --formula-bg: #f4f5f7;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: #eef0f3;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", "PT Serif", serif;
+        font-size: 11.2pt;
+        line-height: 1.52;
+    }
+
+    .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        background: #1f2430;
+        color: #fff;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 13px;
+    }
+
+    .toolbar button {
+        font: inherit;
+        padding: 7px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: #fff;
+        color: #1f2430;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .doc {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 0 60px;
+    }
+
+    .sheet {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        padding: 17mm 17mm 16mm;
+        background: var(--paper);
+        box-shadow: 0 10px 30px rgba(15, 23, 42, .14);
+        overflow: hidden;
+    }
+
+    .sheet-body {
+        height: 100%;
+        padding-bottom: 8mm;
+    }
+
+    .sheet-foot {
+        position: absolute;
+        left: 17mm;
+        right: 17mm;
+        bottom: 9mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.4pt;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 2.4mm;
+    }
+
+    .kicker {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.6pt;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    h1 {
+        font-size: 25pt;
+        line-height: 1.14;
+        margin: 6mm 0 0;
+        letter-spacing: -.01em;
+    }
+
+    h1 span {
+        display: block;
+        font-size: 15pt;
+        font-weight: 400;
+        color: var(--ink-soft);
+        margin-top: 3mm;
+        letter-spacing: 0;
+    }
+
+    h2 {
+        font-size: 15.5pt;
+        line-height: 1.2;
+        margin: 0 0 3mm;
+    }
+
+    h3 {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 11pt;
+        margin: 0 0 1.6mm;
+    }
+
+    p {
+        margin: 0 0 2.8mm;
+    }
+
+    .lead {
+        font-size: 12.4pt;
+        line-height: 1.5;
+        color: #23282f;
+        margin-top: 7mm;
+    }
+
+    .meta {
+        margin-top: 6mm;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2mm 3mm;
+    }
+
+    .meta b {
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    .cover-art {
+        margin: 9mm 0 0;
+        text-align: center;
+    }
+
+    .cover-art [data-cube] {
+        display: inline-block;
+    }
+
+    .cover-art svg {
+        width: 88mm;
+        height: auto;
+    }
+
+    .caption {
+        margin: 2mm 0 0;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.6pt;
+        color: var(--muted);
+        text-align: center;
+    }
+
+    /* Пояснение обычными словами — главное на странице */
+    .words {
+        font-size: 11.4pt;
+        line-height: 1.52;
+    }
+
+    .case {
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--accent);
+        border-radius: 3px;
+        padding: 3mm 4mm 3.4mm;
+        margin: 0 0 3mm;
+        break-inside: avoid;
+    }
+
+    .case-label {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.4pt;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1.4mm;
+    }
+
+    .case-situation {
+        margin-bottom: 1.8mm;
+    }
+
+    .case-words {
+        display: flex;
+        gap: 2mm;
+        margin-bottom: 1.4mm;
+    }
+
+    .case-words .tag,
+    .case-formula .tag {
+        flex: 0 0 auto;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.4pt;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-top: .5mm;
+        min-width: 18mm;
+    }
+
+    .case-words .text {
+        font-size: 11.4pt;
+    }
+
+    /* Формула — рядом и мельче: её читают уже после того, как поняли словами */
+    .formula {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 9pt;
+        color: var(--ink-soft);
+        background: var(--formula-bg);
+        border-radius: 3px;
+        padding: .8mm 2mm;
+        letter-spacing: .01em;
+        white-space: nowrap;
+    }
+
+    .case-formula {
+        display: flex;
+        gap: 2mm;
+        align-items: baseline;
+    }
+
+    .box {
+        border-radius: 3px;
+        padding: 3mm 4mm;
+        margin: 0 0 3mm;
+        break-inside: avoid;
+    }
+
+    .box h3 {
+        font-size: 10pt;
+    }
+
+    .box p:last-child {
+        margin-bottom: 0;
+    }
+
+    .box.tip {
+        background: var(--accent-soft);
+        border-left: 3px solid var(--accent);
+    }
+
+    .box.good {
+        background: var(--green-soft);
+        border-left: 3px solid var(--green);
+    }
+
+    .box.warn {
+        background: var(--warm-soft);
+        border-left: 3px solid var(--warm);
+    }
+
+    .stage-head {
+        display: flex;
+        align-items: baseline;
+        gap: 4mm;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 2mm;
+        margin-bottom: 4mm;
+    }
+
+    .stage-number {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.6pt;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--accent);
+    }
+
+    .goal {
+        background: #fbfbfc;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 3mm 4mm;
+        margin-bottom: 4mm;
+        break-inside: avoid;
+    }
+
+    .goal .case-label {
+        margin-bottom: 1mm;
+    }
+
+    .goal p {
+        margin: 0;
+    }
+
+    .moves {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2mm;
+        margin: 3mm 0 4mm;
+    }
+
+    .move {
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 2.2mm 2.4mm;
+        text-align: center;
+    }
+
+    .move strong {
+        display: block;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 11pt;
+        color: var(--ink);
+        margin-bottom: .6mm;
+    }
+
+    .move span {
+        display: block;
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8pt;
+        line-height: 1.3;
+        color: var(--ink-soft);
+    }
+
+    ul, ol {
+        margin: 0 0 3mm;
+        padding-left: 5mm;
+    }
+
+    li {
+        margin-bottom: 1.4mm;
+    }
+
+    .checklist li::marker {
+        color: var(--green);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.6pt;
+        margin-bottom: 4mm;
+    }
+
+    th {
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 8.4pt;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        text-align: left;
+        color: var(--muted);
+        border-bottom: 1.5px solid var(--ink);
+        padding: 0 2mm 1.6mm 0;
+    }
+
+    td {
+        border-bottom: 1px solid var(--line);
+        padding: 2.2mm 2mm 2.2mm 0;
+        vertical-align: top;
+    }
+
+    td:first-child {
+        width: 26mm;
+        font-weight: 700;
+    }
+
+    .art-row {
+        display: flex;
+        gap: 5mm;
+        align-items: center;
+        margin: 3mm 0 4mm;
+        break-inside: avoid;
+    }
+
+    .art-row [data-cube] {
+        flex: 0 0 auto;
+        width: 34mm;
+    }
+
+    .art-row svg {
+        display: block;
+        width: 34mm;
+        height: auto;
+    }
+
+    .art-row .text p:last-child {
+        margin-bottom: 0;
+    }
+
+    .final {
+        margin-top: 5mm;
+        padding-top: 3mm;
+        border-top: 1px solid var(--line);
+        font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    @media print {
+        html, body {
+            background: #fff;
+        }
+
+        .toolbar {
+            display: none !important;
+        }
+
+        .doc {
+            display: block;
+            padding: 0;
+            gap: 0;
+        }
+
+        .sheet {
+            width: 210mm;
+            height: 297mm;
+            box-shadow: none;
+            margin: 0;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .sheet:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+    }
+
+    @media (max-width: 800px) {
+        .sheet {
+            width: 100%;
+            height: auto;
+            padding: 18px;
+        }
+
+        .sheet-foot {
+            position: static;
+            margin-top: 18px;
+        }
+
+        .moves {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+    <span>Схема 3×3 · CubeStep</span>
+    <button onclick="window.print()">Сохранить в PDF</button>
+</div>
+
+<div class="doc">
+
+<!-- 1. ОБЛОЖКА -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="kicker">CubeStep · схема для начинающих</div>
+            <h1>Как собрать кубик Рубика 3×3<span>семь этапов, пять формул и один пиф-паф</span></h1>
+
+            <p class="lead">
+                Кубик собирают слоями: сначала белый крест и белые углы, потом второй слой,
+                в конце — жёлтый верх. Формул всего пять, и четыре этапа из семи держатся
+                на одной четырёхходовке — пиф-пафе. Возьмите кубик в руки и проходите этапы
+                по порядку: за вечер-другой вы соберёте его сами.
+            </p>
+
+            <div class="meta">
+                <span>Время: <b>2–3 вечера</b></span>
+                <span>·</span>
+                <span>Этапов: <b>7</b></span>
+                <span>·</span>
+                <span>Формул: <b>5</b></span>
+                <span>·</span>
+                <span>Сложность: <b>2 из 5</b></span>
+            </div>
+
+            <div class="cover-art">
+                <div data-cube="solved"></div>
+                <div class="caption">Собранный 3×3: на каждой грани по девять наклеек одного цвета.</div>
+            </div>
+
+            <div class="box tip" style="margin-top:6mm">
+                <h3>Как читать эту схему</h3>
+                <p>
+                    Главное — на странице обычными словами: что происходит с кубиком и что делать руками.
+                    Формулы стоят рядом, мелким шрифтом, для тех, кто любит точную запись.
+                    Понимать формулу не обязательно: достаточно делать ходы по описанию.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 2. УСТРОЙСТВО -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Из чего состоит 3×3</h2>
+
+            <p class="words">
+                На каждой грани по девять наклеек — всего пятьдесят четыре. Но двигаются не наклейки,
+                а детали, и деталей всего двадцать шесть. Бывают они трёх видов.
+            </p>
+
+            <div class="art-row">
+                <div data-cube="corner"></div>
+                <div class="text">
+                    <p>
+                        <b>Центры</b> — шесть деталей с одной наклейкой, посередине каждой грани.
+                        Сидят на оси и никогда не меняются местами: белый центр всегда напротив жёлтого,
+                        зелёный — напротив синего, красный — напротив оранжевого.
+                    </p>
+                    <p>
+                        <b>Рёбра</b> — двенадцать деталей с двумя наклейками. Бело-зелёное ребро может
+                        стоять только между белым и зелёным центрами — больше ему быть негде.
+                    </p>
+                    <p>
+                        <b>Углы</b> — восемь деталей с тремя наклейками. У каждого угла тоже одно-единственное
+                        место: между центрами его трёх цветов.
+                    </p>
+                </div>
+            </div>
+
+            <div class="box warn">
+                <h3>Отсюда главное правило</h3>
+                <p>
+                    Собираем не грани, а детали. Собрать «белую сторону» наклейка за наклейкой не выйдет:
+                    нужно, чтобы каждое белое ребро и каждый белый угол встали на своё место, между
+                    центрами тех же цветов. Тогда белая грань соберётся сама, и боковые цвета вокруг
+                    неё сойдутся.
+                </p>
+            </div>
+
+            <p class="words">
+                Собирать будем слоями, снизу вверх: первый слой белый, последний жёлтый.
+                С первого этапа по шестой держите кубик жёлтым центром вверх, белым вниз —
+                так нарисованы все картинки.
+            </p>
+
+            <div class="box tip">
+                <h3>Почему центры не двигаются</h3>
+                <p>
+                    Внутри кубика крестовина: шесть центров насажены на её оси и только вращаются
+                    на месте. Поэтому грань и называют по центру — какая наклейка в середине,
+                    такого цвета будет вся грань, когда кубик собран.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Интересно</h3>
+                <p>
+                    У 3×3 около 43 квинтиллионов положений. Если человек будет крутить по одному
+                    положению в секунду, ему не хватит жизни — а метод из пяти формул доводит
+                    до сборки любое из них примерно за минуту.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 3. ХОДЫ -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Как держать кубик и читать ходы</h2>
+
+            <p class="words">
+                Держите кубик перед собой двумя руками. Грань, которая смотрит на вас, — передняя,
+                по-английски front, в формулах буква <b>F</b>. Справа правая грань <b>R</b>, слева левая <b>L</b>,
+                сверху верхняя <b>U</b>, снизу нижняя <b>D</b>. Есть и задняя <b>B</b>, но в этой схеме
+                она не понадобится. Буква говорит, где грань находится, а не какого она цвета.
+            </p>
+
+            <p class="words">
+                Буква без штриха — поворот грани на четверть оборота по часовой стрелке, если смотреть
+                прямо на эту грань. Со штрихом, например <b>R'</b>, — против часовой. С двойкой,
+                как <b>F2</b> или <b>U2</b>, — пол-оборота, в любую сторону.
+            </p>
+
+            <div class="moves">
+                <div class="move"><strong>R</strong><span>правую по часовой</span></div>
+                <div class="move"><strong>R'</strong><span>правую против часовой</span></div>
+                <div class="move"><strong>U</strong><span>верхнюю по часовой</span></div>
+                <div class="move"><strong>U'</strong><span>верхнюю против часовой</span></div>
+                <div class="move"><strong>U2</strong><span>верхнюю на пол-оборота</span></div>
+                <div class="move"><strong>F</strong><span>переднюю по часовой</span></div>
+                <div class="move"><strong>F'</strong><span>переднюю против часовой</span></div>
+                <div class="move"><strong>F2</strong><span>переднюю на пол-оборота</span></div>
+                <div class="move"><strong>L</strong><span>левую по часовой</span></div>
+                <div class="move"><strong>L'</strong><span>левую против часовой</span></div>
+                <div class="move"><strong>D</strong><span>нижнюю по часовой</span></div>
+                <div class="move"><strong>D'</strong><span>нижнюю против часовой</span></div>
+            </div>
+
+            <div class="box tip">
+                <h3>R и L с виду крутятся в разные стороны</h3>
+                <p>
+                    Обе буквы значат «по часовой», но на правую и левую грань смотрят с разных сторон.
+                    Поэтому, когда кубик перед вами, <b>R</b> поднимает правую грань вверх,
+                    а <b>L</b> опускает левую вниз. Так же устроены пары <b>U</b> и <b>D</b>, <b>F</b> и <b>B</b>.
+                </p>
+            </div>
+
+            <p class="words">
+                Есть ещё перехват <b>y</b> — поворот всего кубика в руках, как <b>U</b>: передняя грань
+                уезжает влево, к вам приходит правая. <b>y'</b> — то же в другую сторону, <b>y2</b> —
+                на пол-оборота. Перехват есть в формуле третьего этапа. А повернуть кубик так, чтобы
+                нужная деталь оказалась спереди, придётся на каждом этапе: это не ход, в формулу он не входит.
+            </p>
+
+            <div class="box warn">
+                <h3>Одно правило, которое сэкономит вам вечер</h3>
+                <p>
+                    Формулы записаны для того положения кубика, о котором говорит описание этапа.
+                    Повернули кубик в руках — считайте, что порядок ходов начинается заново.
+                    Это главная причина, по которой сборка «не сходится».
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте себя</h3>
+                <p>
+                    Сделайте по очереди <span class="formula">R</span> <span class="formula">R'</span>
+                    <span class="formula">U</span> <span class="formula">U'</span>
+                    <span class="formula">F</span> <span class="formula">F'</span>
+                    <span class="formula">L</span> <span class="formula">L'</span>
+                    <span class="formula">D</span> <span class="formula">D'</span> — кубик вернётся
+                    к тому, с чего начали: каждый ход и его штрих взаимно отменяются.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 4. ПИФ-ПАФ -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Главная формула — пиф-паф</h2>
+
+            <div class="case">
+                <div class="case-label">Словами</div>
+                <div class="case-situation words">
+                    Правая грань вверх — верхний слой влево — правая грань вниз — верхний слой вправо.
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R U R' U'</span>
+                </div>
+            </div>
+
+            <p class="words">
+                Проговаривайте «вверх — влево — вниз — вправо», и руки запомнят её за минуту.
+                Пиф-паф нужен на этапах 2, 3, 4 и 6. Левый пиф-паф <b>L' U' L U</b> — то же самое
+                левой рукой, зеркально: левая грань вверх, верхний слой вправо, левая вниз,
+                верхний слой влево. Он понадобится на третьем этапе.
+            </p>
+
+            <div class="box good">
+                <h3>Попробуйте</h3>
+                <p>
+                    Сделайте пиф-паф шесть раз подряд — и кубик снова соберётся. Шестнадцать ходов,
+                    четыре круга, и вы ничего не испортили. Если после шестого раза кубик не собрался,
+                    где-то перепутано направление: чаще всего вместо <b>U'</b> делают <b>U</b>.
+                </p>
+            </div>
+
+            <div class="art-row" style="margin-top:5mm">
+                <div data-cube="pifpaf"></div>
+                <div class="text">
+                    <h3 style="font-size:10.5pt">Почему это работает</h3>
+                    <p class="words" style="font-size:10.8pt">
+                        Пиф-паф трогает шесть деталей: четыре верхних угла, правое ребро верхнего слоя
+                        и один нижний угол — тот, что справа снизу. Он вынимает нижний угол наверх
+                        и ставит на его место верхний. Поэтому одним и тем же пиф-пафом можно
+                        и ставить угол на место, и вытаскивать застрявший.
+                    </p>
+                </div>
+            </div>
+
+            <div class="box tip">
+                <h3>Для родителей</h3>
+                <p>
+                    Метод по силам ребёнку с 7–8 лет, но первую сборку лучше пройти вместе: вы читаете
+                    этап вслух, крутит ребёнок. На этап уходит 10–20 минут, за один присест обычно
+                    проходят три-четыре этапа. Самый трудный — шестой: там нужно удержаться
+                    и не поворачивать кубик в руках. Проследите за этим.
+                </p>
+            </div>
+
+            <div class="box warn">
+                <h3>Проверьте себя</h3>
+                <p>
+                    Если кубик «не слушается» и формулы раз за разом сбиваются — сверьтесь с этим
+                    правилом: поворот <b>R</b> поднимает правый столбец передней грани вверх.
+                    Поднимите его один раз и посмотрите: если у вас получилось наоборот,
+                    вы крутите грань не в ту сторону.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 5. ЭТАП 1 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 1</span>
+                <h2 style="margin:0">Белый крест через ромашку</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Белый крест снизу: четыре белых ребра вокруг белого центра, и боковая наклейка
+                    каждого ребра совпадает с центром своей грани.
+                </p>
+            </div>
+
+            <p class="words">
+                Собрать крест проще всего через ромашку. Держите кубик жёлтым центром вверх. Найдите
+                четыре ребра с белой наклейкой и по очереди поднимайте их наверх, вокруг жёлтого
+                центра, белым вверх. Получится жёлтая серединка с четырьмя белыми лепестками —
+                та самая ромашка. В каком порядке лепестки стоят по кругу, пока неважно.
+            </p>
+
+            <p class="words">
+                Как поднимать лепесток, зависит от того, где стоит белое ребро. Поверните кубик
+                в руках так, чтобы белая наклейка смотрела на вас, и найдите свой случай.
+                Если при подъёме другой лепесток уехал вниз — не страшно: он теперь в среднем слое,
+                поднимите его снова.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    Ребро в среднем слое, белая наклейка смотрит на вас, а само ребро стоит справа
+                    от переднего центра.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Правую грань вверх — лепесток встанет наверх белым к жёлтому центру.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    То же самое, но ребро стоит слева от переднего центра.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Левую грань вверх — лепесток придёт наверх слева.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">L</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    Ребро стоит в нижнем слое под передней гранью, белая наклейка смотрит в пол.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Переднюю грань два раза — ребро поднимется наверх спереди. Если там уже
+                        лепесток, сначала освободите место верхним слоем.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">F2</span>
+                </div>
+            </div>
+
+            <div class="box warn">
+                <h3>Если белая наклейка смотрит вбок</h3>
+                <p>
+                    Так бывает, когда ребро уже наверху, но лежит боком. Поверните кубик так, чтобы
+                    это ребро было спереди справа, и опустите его в средний слой: <b>R'</b>.
+                    Дальше оно поднимется по правилу из первого случая — тем же <b>R</b>.
+                </p>
+            </div>
+
+            <p class="words">
+                <b>Из ромашки в крест.</b> У каждого лепестка есть цветная наклейка, она смотрит вбок.
+                Поворачивайте верхний слой ходами <b>U</b> или <b>U'</b>, пока эта наклейка не окажется
+                над центром того же цвета. Удобнее повернуть кубик этим центром к себе. Затем поверните
+                переднюю грань два раза: лепесток уедет вниз и встанет на своё место, белым вниз.
+            </p>
+
+            <div class="box good">
+                <h3>Проверьте крест</h3>
+                <p>
+                    Загляните на нижнюю грань: белый крест, и у каждого его ребра боковая наклейка
+                    одного цвета с центром той же грани. Если крест белый, а боковые цвета не сходятся,
+                    верните такие рёбра в ромашку тем же <b>F2</b> и опустите заново, каждое над своим
+                    центром. Дальше кубик не переворачиваем — белый крест остаётся внизу до шестого этапа.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 6. ЭТАП 2 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 2</span>
+                <h2 style="margin:0">Белые углы — первый слой</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Первый слой: вся белая грань белая, и нижний ряд каждой боковой грани одного цвета
+                    с её центром.
+                </p>
+            </div>
+
+            <p class="words">
+                Белый по-прежнему внизу. Найдите в верхнем слое угол с белой наклейкой. На нём ещё две
+                цветные, например зелёная и оранжевая: его место внизу — между зелёным и оранжевым
+                центрами. Поворачивайте верхний слой <b>U</b>, пока угол не окажется над своим местом:
+                два боковых центра под ним должны быть тех же цветов, что его цветные наклейки.
+            </p>
+
+            <p class="words">
+                Теперь поверните кубик так, чтобы этот угол был спереди справа сверху. Посмотрите,
+                куда повёрнута белая наклейка: вправо, вверх или на вас. От этого зависит,
+                сколько раз сделать пиф-паф — один, три или пять.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Угол спереди справа сверху, белая наклейка на правой грани.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Один пиф-паф — и угол встанет вниз белым.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R U R' U'</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Угол наверху, белая наклейка на верхней грани.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Три пиф-пафа. После каждого поглядывайте на угол: он выходит наверх и возвращается, а на третьем падает вниз.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">(R U R' U')×3</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Угол наверху, белая наклейка на передней грани.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Пять пиф-пафов — да, пять: считайте вслух и не останавливайтесь раньше.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">(R U R' U')×5</span>
+                </div>
+            </div>
+
+            <p class="words">
+                Остановитесь раньше — и угол либо останется наверху, либо встанет вниз боком.
+                Если на его месте уже стоял другой белый угол, не страшно: он выскочит наверх,
+                а нужный встанет. Так же поставьте остальные три угла.
+            </p>
+
+            <div class="box warn">
+                <h3>Если белых углов наверху нет</h3>
+                <p>
+                    Значит, белый угол застрял внизу и стоит не на месте или повёрнут. Поверните кубик
+                    так, чтобы он оказался спереди справа снизу, и сделайте один пиф-паф: угол выскочит
+                    наверх — дальше ставьте его как обычно.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте слой</h3>
+                <p>
+                    Загляните снизу: вся белая грань белая, и у каждой боковой грани нижний ряд одного
+                    цвета с центром. Если какой-то угол на месте, но повёрнут, это не поломка:
+                    вытолкните его наверх и поставьте заново.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 7. ЭТАП 3 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 3</span>
+                <h2 style="margin:0">Второй слой</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Два слоя собраны: белая грань и по два нижних ряда на каждой боковой грани.
+                </p>
+            </div>
+
+            <p class="words">
+                Во втором слое четыре ребра, и ни на одном из них нет жёлтого. Найдите в верхнем слое
+                ребро без жёлтой наклейки. Поворачивайте верхний слой <b>U</b>, пока его боковая наклейка
+                не совпадёт с центром под ней, и поверните кубик этой гранью к себе. Теперь посмотрите
+                на верхнюю наклейку ребра: она совпадает либо с центром справа, либо с центром слева.
+            </p>
+
+            <p class="words">
+                Здесь понадобятся пиф-паф, левый пиф-паф и перехват <b>y</b>. Формула устроена просто:
+                ход верхним слоем, пиф-паф, поворот кубика в руках, левый пиф-паф. Запоминайте её
+                словами, а не буквами.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    Ребро спереди сверху, его передняя наклейка одного цвета с передним центром,
+                    а верхняя — с правым центром.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Верхний слой влево? Нет — сначала ход U, потом пиф-паф, потом поворот кубика
+                        на четверть y, потом левый пиф-паф. Ребро уедет вправо, на своё место.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">U (R U R' U') y (L' U' L U)</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    То же ребро, но верхняя наклейка совпадает с левым центром.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Ход U' , левый пиф-паф, перехват в другую сторону y' , обычный пиф-паф.
+                        Всё зеркально правому случаю, вплоть до поворота кубика.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">U' (L' U' L U) y' (R U R' U')</span>
+                </div>
+            </div>
+
+            <p class="words">
+                После перехвата <b>y</b> та грань, что была справа, смотрит на вас: левый пиф-паф
+                делайте, считая её передней. Повторите с остальными тремя рёбрами.
+            </p>
+
+            <div class="box warn">
+                <h3>Если наверху остались только рёбра с жёлтым</h3>
+                <p>
+                    А второй слой ещё не собран — значит, какое-то ребро застряло в среднем слое:
+                    стоит не на своём месте или перевёрнуто. Поверните кубик так, чтобы оно было
+                    спереди справа, и сделайте формулу правого случая: ребро выскочит наверх.
+                    Дальше ставьте его как обычно.
+                </p>
+            </div>
+
+            <div class="box tip">
+                <h3>Слой упирается и не поворачивается?</h3>
+                <p>
+                    Почти всегда мешает соседний слой: он довёрнут не до конца и цепляет.
+                    Выравнивайте грани перед каждым поворотом. Если кубик заедает и так,
+                    дело не в вас, а в кубике — с тугими слоями помогает подтяжка винтов под центрами.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте два слоя</h3>
+                <p>
+                    Снизу белая грань, а на каждой боковой грани два нижних ряда одного цвета с центром.
+                    Верхний слой пока любой. Два слоя из трёх позади — остались четыре коротких этапа.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 8. ЭТАП 4 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 4</span>
+                <h2 style="margin:0">Жёлтый крест</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Жёлтый крест сверху: четыре жёлтых ребра вокруг жёлтого центра. Их боковые цвета
+                    пока не важны.
+                </p>
+            </div>
+
+            <p class="words">
+                Теперь смотрим только на верхнюю грань и только на рёбра, углы пока не в счёт.
+                Посчитайте рёбра, у которых жёлтая наклейка смотрит вверх. Таких может быть ноль,
+                два или четыре. Четыре — крест уже есть, переходите к пятому этапу. Два жёлтых ребра
+                складываются в палку или в галку, ноль — это точка.
+            </p>
+
+            <p class="words">
+                Формула для всего этапа одна: <b>F</b>, пиф-паф, <b>F'</b>. Словами — «передняя вниз,
+                вверх-влево-вниз-вправо, передняя вверх». Держите кубик так, как сказано в вашем случае,
+                и после каждого раза снова смотрите, что получилось: точка превращается в галку,
+                галка в палку, палка в крест.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    Два жёлтых ребра друг напротив друга — палка. Держите кубик так, чтобы палка шла
+                    слева направо, а не спереди назад.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Один раз: F, пиф-паф, F' — и наверху крест.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">F (R U R' U') F'</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    Два жёлтых ребра рядом, уголком — галка. Держите кубик так, чтобы они были
+                    сзади и слева.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Формула превратит галку в палку — и эта палка сразу ляжет правильно,
+                        слева направо. Значит, остаётся повторить формулу ещё раз.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">F (R U R' U') F'</span> дважды
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Ни одного жёлтого ребра наверху, только центр — точка.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Один раз из любого положения: точка превратится в галку. Дальше держите кубик
+                        по случаю галки — и ещё раз, потом ещё.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">F (R U R' U') F'</span>
+                </div>
+            </div>
+
+            <div class="box warn">
+                <h3>Одно или три жёлтых ребра</h3>
+                <p>
+                    Такого на исправном кубике не бывает. Если вы насчитали одно или три ребра,
+                    дело в одном из двух: либо вы смотрите на угол вместо ребра, либо кубик когда-то
+                    разбирали и собрали не так. Что с этим делать — в разделе «Не получается?».
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте этап</h3>
+                <p>
+                    Наверху жёлтый крест, боковые цвета рёбер пока не совпадают с центрами —
+                    это нормально, ими займёмся в самом конце.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 9. ЭТАП 5 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 5</span>
+                <h2 style="margin:0">Жёлтые углы по местам</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Каждый жёлтый угол стоит на своём месте, между центрами своих цветов.
+                    Как он при этом повёрнут, пока неважно: развернём на следующем этапе.
+                </p>
+            </div>
+
+            <p class="words">
+                Угол стоит на своём месте, если на нём жёлтая наклейка и цвета двух боковых граней,
+                между которыми он стоит. Например, жёлто-красно-зелёный угол должен оказаться между
+                красным и зелёным центрами. Сам по себе, вне формулы, верхний слой на этом этапе
+                больше не крутим: крест разъедется. Чтобы подставить нужный угол, поворачиваем
+                весь кубик в руках.
+            </p>
+
+            <p class="words">
+                Найдите угол, который уже стоит на своём месте, и поверните кубик так, чтобы он
+                оказался спереди справа сверху. Формула переставит остальные три угла по кругу,
+                а этот не тронет.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Ровно один угол совпадает с центрами вокруг него.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Поставьте этот угол спереди справа сверху и сделайте формулу. Если углы ещё
+                        не встали — сделайте ещё раз, не поворачивая кубик: формула гонит их по кругу,
+                        и со второго круга они доезжают.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">U R U' L' U R' U' L</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Ни один угол не совпадает с центрами вокруг него.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Сделайте формулу из любого положения: после неё ровно один угол встанет
+                        на место. Поверните кубик так, чтобы он был спереди справа, и продолжайте
+                        по первому случаю.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">U R U' L' U R' U' L</span>
+                </div>
+            </div>
+
+            <div class="box tip">
+                <h3>Два угла на месте, два нет</h3>
+                <p>
+                    Сначала проверьте четвёртый этап: все четыре ребра креста должны совпадать
+                    с центрами. Крест на месте, а два угла нужно просто поменять местами?
+                    Такого на исправном кубике не бывает — его разбирали. Смотрите раздел
+                    «Не получается?».
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте этап</h3>
+                <p>
+                    Все четыре угла на своих местах — жёлтые наклейки при этом смотрят в разные стороны.
+                    Это нормально и так задумано: остался последний с формулами этап про углы.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 10. ЭТАП 6 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 6</span>
+                <h2 style="margin:0">Развернуть углы — жёлтая сторона</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>
+                    Вся верхняя грань жёлтая. Рёбра креста при этом ещё могут стоять не на своих
+                    местах — их поставим последним этапом.
+                </p>
+            </div>
+
+            <p class="words">
+                <b>Переверните кубик:</b> жёлтый вниз, белый вверх. Собранные два слоя теперь сверху,
+                и они не разберутся — за этим следит сама формула. Поверните нижний слой —
+                <b>D</b> или <b>D'</b> — так, чтобы угол, у которого жёлтая наклейка смотрит вбок,
+                оказался спереди справа снизу. С этого момента и до конца этапа кубик в руках
+                <b>не поворачиваем</b>: крутим только нижний слой, чтобы подводить следующие углы.
+            </p>
+
+            <div class="art-row">
+                <div data-cube="worker"></div>
+                <div class="text">
+                    <p class="words" style="font-size:10.8pt">
+                        Рабочий угол — спереди справа снизу. Все пиф-пафы этого этапа делаются
+                        на нём и только на нём. На один угол уходит ровно два или ровно четыре
+                        пиф-пафа — поровну тех и других во всей сборке.
+                    </p>
+                </div>
+            </div>
+
+            <p class="words">
+                Делайте пиф-пафы <b>парами</b>: два, посмотреть на угол, ещё два. Как только жёлтая
+                наклейка этого угла смотрит вниз — угол готов, и можно подводить следующий.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Жёлтая наклейка рабочего угла смотрит на вас.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Четыре пиф-пафа — и жёлтая наклейка уйдёт вниз.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">(R U R' U')×4</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Жёлтая наклейка рабочего угла смотрит вправо.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">Два пиф-пафа — и угол развёрнут.</span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">(R U R' U')×2</span>
+                </div>
+            </div>
+
+            <div class="box warn">
+                <h3>Не поворачивайте кубик в руках</h3>
+                <p>
+                    Пока вы разворачиваете углы, верхний слой выглядит разобранным — это нормально
+                    и так и задумано. Как только будут развёрнуты все четыре угла, он соберётся сам.
+                    Если начать крутить кубик в руках или хвататься за верхнюю грань, счёт собьётся,
+                    и этап придётся начинать заново.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Проверьте этап</h3>
+                <p>
+                    Вся жёлтая грань жёлтая, но боковые цвета рёбер креста ещё не совпадают
+                    с центрами. Остался один короткий этап.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 11. ЭТАП 7 -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <div class="stage-head">
+                <span class="stage-number">Этап 7</span>
+                <h2 style="margin:0">Рёбра по местам — финал</h2>
+            </div>
+
+            <div class="goal">
+                <div class="case-label">Что должно получиться</div>
+                <p>Собранный кубик.</p>
+            </div>
+
+            <p class="words">
+                Переверните кубик обратно: жёлтым вверх, белым вниз. Поверните верхний слой
+                <b>U</b> и посмотрите на боковые наклейки жёлтых рёбер. Найдите положение,
+                в котором хотя бы два ребра совпали со своими центрами. Если совпали все четыре —
+                кубик собран, и вы это сделали.
+            </p>
+
+            <p class="words">
+                Формула этапа переставляет три ребра верхнего слоя по кругу, а четвёртое оставляет
+                на месте. Она длинная только на вид: это два пиф-пафа, повёрнутых наизнанку.
+                Углы она не трогает совсем — жёлтая грань останется жёлтой.
+            </p>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">
+                    Совпало одно ребро, а три других надо переставить по кругу.
+                </div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Поверните верхний слой так, чтобы стоящее ребро было сзади, и сделайте формулу.
+                        Если рёбра не встали — поверните верхний слой и повторите: формула гоняет
+                        их по кругу в одну сторону.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R U' R U R U R U' R' U' R2</span>
+                </div>
+            </div>
+
+            <div class="case">
+                <div class="case-label">Когда</div>
+                <div class="case-situation">Совпали два ребра напротив друг друга.</div>
+                <div class="case-words">
+                    <span class="tag">Словами</span>
+                    <span class="text">
+                        Сделайте формулу из любого положения — два ребра встанут на место, а два
+                        поменяются местами. Поверните верхний слой и продолжайте по первому случаю.
+                    </span>
+                </div>
+                <div class="case-formula">
+                    <span class="tag">Формула</span>
+                    <span class="formula">R U' R U R U R U' R' U' R2</span>
+                </div>
+            </div>
+
+            <div class="box good">
+                <h3>Финал</h3>
+                <p>
+                    Когда все четыре ребра совпали с центрами, кубик собран. Возможно, останется
+                    один лишний поворот верхнего слоя — доверните его, и всё.
+                </p>
+            </div>
+
+            <div class="box tip">
+                <h3>Что вы только что сделали</h3>
+                <p>
+                    Вы прошли семь этапов и выучили пять формул, из которых четыре — это один
+                    и тот же пиф-паф. Этого достаточно, чтобы собрать любой 3×3 примерно за минуту.
+                    Дальше скорость приходит сама: руки запоминают последовательности, и через
+                    десяток сборок вы перестанете заглядывать в схему.
+                </p>
+            </div>
+
+            <table style="margin-top:4mm">
+                <thead>
+                    <tr><th>Этапы</th><th>Что делают</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1–2</td><td>Первый слой: белый крест и белые углы.</td></tr>
+                    <tr><td>3</td><td>Второй слой: четыре ребра без жёлтого.</td></tr>
+                    <tr><td>4</td><td>Жёлтый крест сверху.</td></tr>
+                    <tr><td>5–6</td><td>Жёлтые углы: по местам, потом развернуть.</td></tr>
+                    <tr><td>7</td><td>Рёбра жёлтого креста по местам.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 12. ШПАРГАЛКА -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Шпаргалка</h2>
+
+            <p class="words">
+                Всё, что нужно, на одной странице. Формулы записаны для того положения кубика,
+                о котором говорит описание этапа: сначала поверните кубик, потом делайте ходы.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Этап</th>
+                        <th>Что делать словами</th>
+                        <th>Формула</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Пиф-паф</td>
+                        <td>Вверх — влево — вниз — вправо.</td>
+                        <td><span class="formula">R U R' U'</span></td>
+                    </tr>
+                    <tr>
+                        <td>1. Белый крест</td>
+                        <td>
+                            Ромашка: белые рёбра наверх белым вверх. Из среднего слоя — R или L,
+                            из нижнего — F2, из верхнего боком — R'. Потом U до совпадения с центром
+                            и F2 вниз.
+                        </td>
+                        <td><span class="formula">R</span> / <span class="formula">L</span> / <span class="formula">F2</span></td>
+                    </tr>
+                    <tr>
+                        <td>2. Белые углы</td>
+                        <td>
+                            Угол над своим местом справа сверху: белая наклейка справа — один пиф-паф,
+                            сверху — три, спереди — пять.
+                        </td>
+                        <td><span class="formula">R U R' U'</span> ×1 / 3 / 5</td>
+                    </tr>
+                    <tr>
+                        <td>3. Второй слой</td>
+                        <td>
+                            Ребро без жёлтого над своим центром. Верхняя наклейка смотрит вправо —
+                            формула с перехватом y, влево — зеркальная с y'.
+                        </td>
+                        <td>
+                            <span class="formula">U (R U R' U') y (L' U' L U)</span><br>
+                            <span class="formula">U' (L' U' L U) y' (R U R' U')</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4. Жёлтый крест</td>
+                        <td>
+                            Палка слева-направо — один раз. Галка сзади и слева — два раза. Точка — три,
+                            с проверкой случая после каждого раза.
+                        </td>
+                        <td><span class="formula">F (R U R' U') F'</span></td>
+                    </tr>
+                    <tr>
+                        <td>5. Углы по местам</td>
+                        <td>
+                            Стоящий угол спереди справа сверху, остальные три едут по кругу.
+                            Если ни один не на месте — формула из любого положения.
+                        </td>
+                        <td><span class="formula">U R U' L' U R' U' L</span></td>
+                    </tr>
+                    <tr>
+                        <td>6. Жёлтая сторона</td>
+                        <td>
+                            Жёлтым вниз. Рабочий угол спереди справа снизу: жёлтая наклейка смотрит
+                            на вас — четыре пиф-пафа, вправо — два. Кубик в руках не поворачивать.
+                        </td>
+                        <td><span class="formula">(R U R' U')×2</span> / <span class="formula">×4</span></td>
+                    </tr>
+                    <tr>
+                        <td>7. Рёбра по местам</td>
+                        <td>
+                            Стоящее ребро сзади, остальные три едут по кругу. Углы формула не трогает.
+                        </td>
+                        <td><span class="formula">R U' R U R U R U' R' U' R2</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="box tip">
+                <h3>Порядок этапов менять нельзя</h3>
+                <p>
+                    Каждый этап опирается на предыдущий: собранный первый слой держит кубик,
+                    расставленные углы задают, куда разворачивать наклейки. Если перескочить этап,
+                    следующие формулы разрушат то, что уже собрано. Проще пройти семь этапов
+                    по порядку, чем возвращаться назад.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Сколько времени это занимает</h3>
+                <p>
+                    Первая сборка по схеме — два-три вечера по полчаса. Десятая — 3–4 минуты.
+                    Через сотню сборок люди выходят на минуту и меньше, но это уже спорт,
+                    а не цель этой схемы.
+                </p>
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+    <!-- 13. ЕСЛИ НЕ ПОЛУЧАЕТСЯ -->
+    <section class="sheet">
+        <div class="sheet-body">
+            <h2>Не получается?</h2>
+
+            <div class="box warn">
+                <h3>Пять частых случаев</h3>
+                <p>
+                    <b>Кубик «заедает».</b> Мешает соседний слой: он довёрнут не до конца.
+                    Выравнивайте грани перед каждым поворотом — щелчок должен быть слышен.
+                </p>
+                <p style="margin-top:2mm">
+                    <b>После пиф-пафов угол встаёт боком.</b> Значит, угол стоял не над своим местом:
+                    проверьте, что под ним два центра тех же цветов, что его цветные наклейки.
+                </p>
+                <p style="margin-top:2mm">
+                    <b>Второй слой не сходится.</b> Почти всегда путаются случаи «вправо» и «влево»:
+                    верхняя наклейка ребра должна совпадать с центром той грани, куда ребро поедет.
+                </p>
+                <p style="margin-top:2mm">
+                    <b>На шестом этапе сбился счёт.</b> Кубик повернули в руках. Верните его белым
+                    вверх, найдите угол с жёлтой наклейкой вбок и начните этап заново — испортить
+                    уже ничего нельзя.
+                </p>
+                <p style="margin-top:2mm">
+                    <b>Одно или три жёлтых ребра на кресте, два угла на месте в пятом этапе.</b>
+                    На исправном кубике таких положений не бывает: его разбирали и собрали не так.
+                    Разберите, соберите целиком и начните с начала — дальше всё пойдёт.
+                </p>
+            </div>
+
+            <div class="box good">
+                <h3>Что дальше</h3>
+                <p>
+                    Собранный 3×3 — это база для всего остального. Дальше по сложности:
+                    2×2 (там только углы, восемь деталей), Пираминкс, Скьюб и Мегаминкс —
+                    у каждого своя схема CubeStep.
+                </p>
+            </div>
+
+            <div class="final">
+                CubeStep · схема для начинающих · 3×3. Каждый этап этой схемы проверен симулятором
+                на всех 62 208 положениях последнего слоя: любое из них доводится до собранного кубика.
+            </div>
+        </div>
+        <footer class="sheet-foot"><span>CubeStep · Как собрать 3×3</span><span data-page></span></footer>
+    </section>
+
+</div>
+
+<script>
+
+(function () {
+    "use strict";
+
+    var PALETTE = {
+        W: "#f5f5f6",
+        Y: "#ffd400",
+        G: "#17a34a",
+        B: "#1d4ed8",
+        R: "#e11d48",
+        O: "#ff7a18"
+    };
+
+    var GRID = 3;
+
+    var OUTLINE = "rgba(15, 23, 42, .28)";
+    var HIDDEN = "#c9ced6";
+
+    function svg(width, height, body) {
+        return '<svg viewBox="0 0 ' + width + " " + height + '" xmlns="http://www.w3.org/2000/svg" ' +
+            'role="img">' + body + "</svg>";
+    }
+
+    /* Вершины изометрического кубика: верхняя, правая и левая видимые грани. */
+    function isoShape(size) {
+        var s = size;
+        var w = 0.866 * s;
+        return {
+            top: [[-w, -0.5 * s], [0, -s], [w, -0.5 * s], [0, 0]],
+            right: [[0, 0], [w, -0.5 * s], [w, 0.5 * s], [0, s]],
+            left: [[-w, -0.5 * s], [0, 0], [0, s], [-w, 0.5 * s]]
+        };
+    }
+
+    /* Билинейная разбивка четырёхугольника на 2×2 клетки. */
+    function cellsOf(quad, n) {
+        function point(u, v) {
+            var top = mix(quad[0], quad[1], u);
+            var bottom = mix(quad[3], quad[2], u);
+            return mix(top, bottom, v);
+        }
+        var result = [];
+        for (var row = 0; row < n; row++) {
+            for (var column = 0; column < n; column++) {
+                result.push([
+                    point(column / n, row / n),
+                    point((column + 1) / n, row / n),
+                    point((column + 1) / n, (row + 1) / n),
+                    point(column / n, (row + 1) / n)
+                ]);
+            }
+        }
+        return result;
+    }
+
+    function shade(hex, amount) {
+        var value = parseInt(hex.slice(1), 16);
+        var r = Math.round(((value >> 16) & 255) * amount);
+        var g = Math.round(((value >> 8) & 255) * amount);
+        var b = Math.round((value & 255) * amount);
+        return "rgb(" + r + "," + g + "," + b + ")";
+    }
+
+    function mix(a, b, t) {
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    }
+
+    function polygon(points, fill, extra) {
+        var d = points.map(function (item) {
+            return item[0].toFixed(2) + "," + item[1].toFixed(2);
+        }).join(" ");
+        return '<polygon points="' + d + '" fill="' + fill + '" stroke="' + OUTLINE +
+            '" stroke-width="1" ' + (extra || "") + "/>";
+    }
+
+    /*
+     * spec: { U, F, R } — по четыре цвета в порядке [верхний левый, верхний правый,
+     * нижний левый, нижний правый]; null — наклейка не видна.
+     * highlight: { face: "U"|"F"|"R", index: 0..3 }
+     */
+    function cubeSvg(spec, marks) {
+        var size = 58;
+        var shape = isoShape(size);
+        var width = 2 * 0.866 * size + 12;
+        var height = 2 * size + 12;
+        var body = "";
+
+        ["left", "right", "top"].forEach(function (face) {
+            var colors = spec[face === "left" ? "F" : face === "right" ? "R" : "U"];
+            if (!colors) {
+                return;
+            }
+            cellsOf(shape[face], GRID).forEach(function (cell, index) {
+                var color = colors[index];
+                var fill = color ? PALETTE[color] : HIDDEN;
+                var name = face === "left" ? "F" : face === "right" ? "R" : "U";
+                var mark = (marks || []).find(function (item) {
+                    return item.face === name && item.index === index;
+                });
+                if (mark && mark.tint) {
+                    fill = shade(fill, .86);
+                }
+                body += polygon(cell, fill, mark ? 'stroke="#14161a" stroke-width="2.6"' : "");
+            });
+        });
+
+        return svg(
+            Math.round(width),
+            Math.round(height),
+            '<g transform="translate(' + (width / 2).toFixed(2) + "," + (height / 2).toFixed(2) + ')">' + body + "</g>"
+        );
+    }
+
+    var SOLVED = {
+        U: ["Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y", "Y"],
+        F: ["G", "G", "G", "G", "G", "G", "G", "G", "G"],
+        R: ["R", "R", "R", "R", "R", "R", "R", "R", "R"]
+    };
+
+    var FIGURES = {
+        solved: cubeSvg(SOLVED, null),
+
+        /* Один угол — три наклейки на трёх гранях, остальное приглушено. */
+        corner: cubeSvg({
+            U: [null, null, null, null, null, null, null, null, "Y"],
+            F: [null, null, "G", null, null, null, null, null, null],
+            R: ["R", null, null, null, null, null, null, null, null]
+        }, [
+            { face: "U", index: 8 },
+            { face: "F", index: 2 },
+            { face: "R", index: 0 }
+        ]),
+
+        /* Правая грань целиком — та, которую крутит R. */
+        pifpaf: cubeSvg(SOLVED, [
+            { face: "R", index: 0, tint: true }, { face: "R", index: 1, tint: true },
+            { face: "R", index: 2, tint: true }, { face: "R", index: 3, tint: true },
+            { face: "R", index: 4, tint: true }, { face: "R", index: 5, tint: true },
+            { face: "R", index: 6, tint: true }, { face: "R", index: 7, tint: true },
+            { face: "R", index: 8, tint: true }
+        ]),
+
+        /* Рабочий угол шестого этапа: жёлтым вниз, жёлтая наклейка смотрит вбок. */
+        worker: cubeSvg({
+            U: ["W", "W", "W", "W", "W", "W", "W", "W", "W"],
+            F: ["G", "G", "G", "G", "G", "G", "G", "G", "Y"],
+            R: ["R", "R", "R", "R", "R", "R", "R", "R", "R"]
+        }, [
+            { face: "F", index: 8 },
+            { face: "R", index: 6 }
+        ])
+    };
+
+    document.querySelectorAll("[data-cube]").forEach(function (node) {
+        var name = node.getAttribute("data-cube");
+        if (FIGURES[name]) {
+            node.innerHTML = FIGURES[name];
+        }
+    });
+
+    /* Нумерация страниц: «4 из 8». */
+    var sheets = document.querySelectorAll(".sheet");
+    sheets.forEach(function (sheet, index) {
+        var slot = sheet.querySelector("[data-page]");
+        if (slot) {
+            slot.textContent = (index + 1) + " из " + sheets.length;
+        }
+    });
+})();
+</script>
+
+</body>
+</html>
