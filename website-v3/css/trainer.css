@@ -254,3 +254,39 @@ body.dark .trainer-formula {
         transition: none;
     }
 }
+
+/* Блок про тренажёр на главной странице. */
+
+.trainer-teaser {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    align-items: stretch;
+    margin-top: 20px;
+}
+
+.trainer-teaser-item {
+    padding: 16px 18px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.trainer-teaser-item strong {
+    font-size: 15px;
+}
+
+.trainer-teaser-item span {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.trainer-teaser .button {
+    align-self: center;
+    padding: 14px 24px;
+    border-radius: 999px;
+}
